@@ -149,6 +149,20 @@
         background-color: #0d1629;
         transform: translateY(-3px);
       }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        .card-studio,
+        .card-studio:hover,
+        a,
+        button {
+          transition: none !important;
+          transform: none !important;
+        }
+      }
     </style>
   </head>
   <body
@@ -1219,30 +1233,39 @@
             </h3>
             <form class="space-y-4">
               <div>
-                <label class="block text-xs font-medium text-slate-400 mb-1.5"
+                <label
+                  for="depoimento-nome"
+                  class="block text-xs font-medium text-slate-400 mb-1.5"
                   >Seu Nome</label
                 >
                 <input
+                  id="depoimento-nome"
                   type="text"
                   placeholder="Ex: Carlos Mendes"
                   class="w-full bg-[#05080F] border border-[#192640] rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-sky-400 transition-colors"
                 />
               </div>
               <div>
-                <label class="block text-xs font-medium text-slate-400 mb-1.5"
+                <label
+                  for="depoimento-empresa"
+                  class="block text-xs font-medium text-slate-400 mb-1.5"
                   >Empresa ou Negócio</label
                 >
                 <input
+                  id="depoimento-empresa"
                   type="text"
                   placeholder="Ex: Auto Center Mendes"
                   class="w-full bg-[#05080F] border border-[#192640] rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-sky-400 transition-colors"
                 />
               </div>
               <div>
-                <label class="block text-xs font-medium text-slate-400 mb-1.5"
+                <label
+                  for="depoimento-comentario"
+                  class="block text-xs font-medium text-slate-400 mb-1.5"
                   >Comentário</label
                 >
                 <textarea
+                  id="depoimento-comentario"
                   rows="3"
                   placeholder="Conte como foi a experiência de criar seu site conosco..."
                   class="w-full bg-[#05080F] border border-[#192640] rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-sky-400 transition-colors"
