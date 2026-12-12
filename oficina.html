@@ -1,96 +1,649 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Oficina & Mecânica | Modelo Demonstrativo</title>
+<!doctype html>
+<html lang="pt-BR" class="scroll-smooth" style="scroll-padding-top: 88px">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Oficina &amp; Mecânica | Diagnóstico, Revisão e Orçamento (Modelo FM
+      WebDev)
+    </title>
+    <meta
+      name="description"
+      content="Manutenção automotiva preventiva e corretiva, diagnóstico computadorizado, suspensão, freios e revisão completa com orçamento rápido pelo WhatsApp."
+    />
+    <meta name="robots" content="noindex, nofollow" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS & Lucide Icons -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-</head>
-<body class="bg-slate-950 text-slate-100 font-sans antialiased">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              display: ["Plus Jakarta Sans", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      body {
+        background-color: #080b10;
+        color: #f1f5f9;
+      }
+
+      .hero-garage-bg {
+        background:
+          radial-gradient(
+            circle at 82% 22%,
+            rgba(59, 130, 246, 0.15),
+            rgba(8, 11, 16, 0) 45%
+          ),
+          radial-gradient(
+            circle at 15% 15%,
+            rgba(37, 99, 235, 0.09),
+            rgba(8, 11, 16, 0) 50%
+          ),
+          linear-gradient(180deg, #0c111a 0%, #080b10 100%);
+      }
+
+      .garage-card {
+        background-color: #101622;
+        border: 1px solid #1e293b;
+        transition:
+          border-color 0.2s ease,
+          transform 0.2s ease,
+          background-color 0.2s ease;
+      }
+
+      .garage-card:hover {
+        border-color: rgba(96, 165, 250, 0.5);
+        background-color: #141c2b;
+        transform: translateY(-2px);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        .garage-card,
+        .garage-card:hover,
+        a,
+        button {
+          transition: none !important;
+          transform: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="antialiased selection:bg-blue-500 selection:text-white">
+    <!-- Faixa Demonstrativa FM WebDev -->
+    <div
+      class="bg-slate-950 text-slate-300 text-xs py-2 px-4 border-b border-slate-800/90"
+    >
+      <div
+        class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2"
+      >
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-blue-400"></span>
+          <span
+            >Modelo Demonstrativo • Desenvolvido por
+            <strong class="text-white">FM WebDev</strong></span
+          >
+        </div>
+        <div class="flex items-center gap-4">
+          <a
+            href="index.html#modelos"
+            class="text-slate-400 hover:text-white transition-colors"
+            >Voltar ao Portfólio</a
+          >
+          <a
+            href="https://wa.me/5511933013125?text=Olá,%20vi%20o%20modelo%20profissional%20de%20Oficina%20e%20quero%20um%20site%20assim."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bg-blue-500 hover:bg-blue-400 text-slate-950 font-semibold px-3 py-1 rounded-md transition-colors"
+          >
+            Quero um site assim
+          </a>
+        </div>
+      </div>
+    </div>
 
     <!-- Header -->
-    <header class="fixed top-0 left-0 w-full z-50 bg-slate-950/90 backdrop-blur-md border-b border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <div class="flex items-center gap-2">
-                <i class="fa-solid fa-car text-blue-500 text-2xl"></i>
-                <span class="text-xl font-bold tracking-tight text-white">Oficina <span class="text-blue-500">& Mecânica</span></span>
-            </div>
-            <a href="https://wa.me/5511933013125?text=Olá,%20gostaria%20de%20pedir%20um%20orçamento%20na%20Oficina." target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold px-4 py-2.5 rounded-full shadow-lg transition-all flex items-center gap-2">
-                <i class="fa-brands fa-whatsapp text-base"></i> Pedir Orçamento
-            </a>
-        </div>
+    <header
+      class="sticky top-0 z-40 bg-[#080B10]/90 backdrop-blur-md border-b border-[#1E293B]"
+    >
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between"
+      >
+        <a href="#" class="flex items-center gap-3">
+          <div
+            class="w-10 h-10 rounded-xl bg-blue-500/15 border border-blue-500/30 text-blue-400 flex items-center justify-center"
+          >
+            <i data-lucide="wrench" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <span
+              class="font-display text-lg font-extrabold tracking-tight text-white block leading-none"
+            >
+              Oficina <span class="text-blue-400">&amp; Mecânica</span>
+            </span>
+            <span class="text-[11px] text-slate-400 mt-0.5 block"
+              >Diagnóstico, Revisão &amp; Auto Center</span
+            >
+          </div>
+        </a>
+
+        <nav
+          class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300"
+        >
+          <a href="#servicos" class="hover:text-blue-400 transition-colors"
+            >Serviços</a
+          >
+          <a href="#processo" class="hover:text-blue-400 transition-colors"
+            >Como Trabalhamos</a
+          >
+          <a href="#estrutura" class="hover:text-blue-400 transition-colors"
+            >Estrutura</a
+          >
+          <a href="#unidade" class="hover:text-blue-400 transition-colors"
+            >Unidade &amp; Mapa</a
+          >
+        </nav>
+
+        <a
+          href="https://wa.me/5511933013125?text=Olá,%20gostaria%20de%20pedir%20um%20orçamento%20para%20meu%20veículo."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition-colors inline-flex items-center gap-2"
+        >
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span>Pedir Orçamento</span>
+        </a>
+      </div>
     </header>
 
-    <!-- Hero com Fundo Sofisticado -->
-    <section class="relative bg-slate-950 text-white pt-36 pb-24 px-6 overflow-hidden">
-        <div class="absolute inset-0 z-0 opacity-20 bg-cover bg-center" style="background-image: url('oficina.jpg');"></div>
-        <div class="absolute inset-0 bg-gradient-to-b from-slate-950/80 via-slate-950/95 to-slate-950 z-0"></div>
+    <!-- Hero Section Assimétrica -->
+    <section
+      class="hero-garage-bg pt-14 pb-20 md:pt-20 md:pb-24 px-4 sm:px-6 lg:px-8 border-b border-[#1E293B]"
+    >
+      <div
+        class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center"
+      >
+        <!-- Coluna Esquerda -->
+        <div class="lg:col-span-7">
+          <div
+            class="inline-flex items-center gap-2 bg-blue-500/10 border border-blue-500/25 text-blue-300 text-xs font-semibold px-3.5 py-1.5 rounded-full mb-6"
+          >
+            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+            <span>Especialistas em confiança e diagnóstico técnico</span>
+          </div>
 
-        <div class="relative z-10 max-w-4xl mx-auto text-center">
-            <span class="inline-block px-4 py-1.5 mb-6 text-xs font-semibold tracking-wider text-blue-400 bg-blue-950/80 border border-blue-800/50 rounded-full uppercase">
-                Especialistas em Confiança
-            </span>
-            <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
-                Manutenção automotiva com <span class="text-blue-500">garantia e rapidez</span>
-            </h1>
-            <p class="text-lg sm:text-xl text-slate-300 max-w-2xl mx-auto mb-8">
-                Diagnóstico computadorizado, suspensão, freios, revisão geral e muito mais para o seu veículo rodar seguro.
-            </p>
+          <h1
+            class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.08]"
+          >
+            Manutenção automotiva com
+            <span class="text-blue-400">garantia e rapidez.</span>
+          </h1>
+
+          <p
+            class="mt-5 text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed"
+          >
+            Diagnóstico computadorizado, suspensão, freios, arrefecimento e
+            revisão completa para o seu carro rodar com segurança e sem
+            surpresas.
+          </p>
+
+          <div class="mt-8 flex flex-col sm:flex-row gap-3.5">
+            <a
+              href="https://wa.me/5511933013125?text=Olá,%20quero%20falar%20com%20o%20mecânico%20sobre%20um%20serviço."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-6 py-3.5 rounded-xl transition-colors inline-flex items-center justify-center gap-2"
+            >
+              <i data-lucide="message-circle" class="w-5 h-5"></i>
+              <span>Falar com o Mecânico</span>
+            </a>
+            <a
+              href="#servicos"
+              class="bg-[#101622] hover:bg-[#172032] border border-[#1E293B] text-white font-semibold px-6 py-3.5 rounded-xl transition-colors inline-flex items-center justify-center gap-2"
+            >
+              <span>Ver Serviços Técnicos</span>
+              <i data-lucide="arrow-down" class="w-4 h-4 text-blue-400"></i>
+            </a>
+          </div>
+
+          <!-- Indicadores -->
+          <div
+            class="mt-10 pt-7 border-t border-[#1E293B] grid grid-cols-3 gap-4 sm:gap-6"
+          >
             <div>
-                <a href="https://wa.me/5511933013125?text=Olá,%20gostaria%20de%20fazer%20um%20orçamento%20para%20o%20meu%20carro." target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-8 py-4 rounded-xl shadow-lg transition-all inline-flex items-center gap-2">
-                    <i class="fa-brands fa-whatsapp"></i> Falar com o Mecânico
-                </a>
+              <span
+                class="font-display text-xl sm:text-2xl font-extrabold text-white block"
+                >Scanner OBD</span
+              >
+              <span class="text-xs text-slate-400"
+                >Leitura de falhas e sensores</span
+              >
             </div>
+            <div>
+              <span
+                class="font-display text-xl sm:text-2xl font-extrabold text-white block"
+                >Orçamento Claro</span
+              >
+              <span class="text-xs text-slate-400"
+                >Aprovação antes de trocar peça</span
+              >
+            </div>
+            <div>
+              <span
+                class="font-display text-xl sm:text-2xl font-extrabold text-white block"
+                >Seg a Sáb</span
+              >
+              <span class="text-xs text-slate-400"
+                >08h às 18h (Sáb até 13h)</span
+              >
+            </div>
+          </div>
         </div>
+
+        <!-- Coluna Direita: Cartão Visual de Destaque -->
+        <div class="lg:col-span-5">
+          <div class="garage-card rounded-2xl overflow-hidden shadow-2xl">
+            <div class="h-56 sm:h-64 relative overflow-hidden bg-slate-900">
+              <img
+                src="oficina.jpg"
+                alt="Box de manutenção e ferramentas em oficina mecânica"
+                class="w-full h-full object-cover"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-[#101622] via-transparent to-transparent"
+              ></div>
+              <span
+                class="absolute top-3.5 left-3.5 bg-slate-950/90 border border-slate-800 text-blue-300 text-[11px] font-semibold px-3 py-1 rounded-full"
+              >
+                Atendimento presencial e agendamento
+              </span>
+            </div>
+
+            <div class="p-6 space-y-4">
+              <div
+                class="flex items-center justify-between border-b border-[#1E293B] pb-3.5"
+              >
+                <div>
+                  <p class="text-xs text-slate-400">
+                    Check-up de viagem e dia a dia
+                  </p>
+                  <h2 class="font-display text-lg font-bold text-white">
+                    Revisão Preventiva Completa
+                  </h2>
+                </div>
+                <span
+                  class="text-xs font-bold uppercase tracking-wider text-blue-300 bg-blue-500/15 border border-blue-500/30 px-2.5 py-1 rounded-md"
+                >
+                  Sob Avaliação
+                </span>
+              </div>
+
+              <div class="space-y-2.5 text-xs text-slate-300">
+                <div class="flex items-center justify-between">
+                  <span class="text-slate-400 inline-flex items-center gap-2"
+                    ><i
+                      data-lucide="gauge"
+                      class="w-3.5 h-3.5 text-blue-400"
+                    ></i>
+                    Itens inspecionados</span
+                  >
+                  <span>Óleo, filtros, freios, fluidos e correias</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-slate-400 inline-flex items-center gap-2"
+                    ><i
+                      data-lucide="camera"
+                      class="w-3.5 h-3.5 text-blue-400"
+                    ></i>
+                    Transparência</span
+                  >
+                  <span>Relatório e fotos do que precisa de troca</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-slate-400 inline-flex items-center gap-2"
+                    ><i
+                      data-lucide="credit-card"
+                      class="w-3.5 h-3.5 text-blue-400"
+                    ></i>
+                    Pagamento</span
+                  >
+                  <span>Pix, cartão parcelado e dinheiro</span>
+                </div>
+              </div>
+
+              <a
+                href="https://wa.me/5511933013125?text=Olá,%20gostaria%20de%20orçar%20uma%20Revisão%20Preventiva%20Completa."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full mt-2 bg-blue-600/20 hover:bg-blue-600 text-blue-200 hover:text-white border border-blue-500/35 font-semibold py-3 rounded-xl text-xs transition-colors flex items-center justify-center gap-2"
+              >
+                <span>Solicitar Orçamento de Revisão</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Destaques Rápidos -->
-    <section class="py-10 bg-slate-900 border-y border-slate-800">
-        <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
-            <div class="p-4 rounded-xl bg-slate-800/50 border border-slate-700/50">
-                <h3 class="text-lg font-bold text-white mb-1">⚡ Diagnóstico Rápido</h3>
-                <p class="text-sm text-slate-400">Scanner automotivo de última geração.</p>
+    <!-- Serviços Especializados -->
+    <section id="servicos" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="max-w-2xl mb-12">
+        <span class="text-xs font-bold uppercase tracking-wider text-blue-400"
+          >Especialidades Técnicas</span
+        >
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">
+          Manutenção mecânica e diagnóstico
+        </h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-2">
+          Selecione o serviço para abrir o WhatsApp com o assunto já preenchido.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="garage-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div
+              class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400 flex items-center justify-center mb-4"
+            >
+              <i data-lucide="cpu" class="w-5 h-5"></i>
             </div>
-            <div class="p-4 rounded-xl bg-slate-800/50 border border-slate-700/50">
-                <h3 class="text-lg font-bold text-white mb-1">🛡️ Peças de Qualidade</h3>
-                <p class="text-sm text-slate-400">Trabalhamos com marcas originais e garantia.</p>
-            </div>
-            <div class="p-4 rounded-xl bg-slate-800/50 border border-slate-700/50">
-                <h3 class="text-lg font-bold text-white mb-1">💳 Pagamento Facilitado</h3>
-                <p class="text-sm text-slate-400">Parcelamento em até 10x no cartão.</p>
-            </div>
+            <h3 class="font-display text-lg font-bold text-white mb-2">
+              Diagnóstico Computadorizado
+            </h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-5">
+              Leitura de códigos de falha, análise de sensores, corpo de
+              borboleta (TBI), marcha lenta e falhas de ignição.
+            </p>
+          </div>
+          <a
+            href="https://wa.me/5511933013125?text=Olá,%20preciso%20de%20Diagnóstico%20Computadorizado%20para%20meu%20carro."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-xs font-semibold text-blue-400 hover:text-blue-300 inline-flex items-center gap-1.5"
+          >
+            Orçar diagnóstico
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </a>
         </div>
+
+        <div class="garage-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div
+              class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400 flex items-center justify-center mb-4"
+            >
+              <i data-lucide="disc" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white mb-2">
+              Freios &amp; Segurança
+            </h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-5">
+              Troca de pastilhas, discos, fluido de freio, tambores e revisão de
+              ruídos ou trepidações na frenagem.
+            </p>
+          </div>
+          <a
+            href="https://wa.me/5511933013125?text=Olá,%20gostaria%20de%20um%20orçamento%20para%20revisão%20de%20Freios."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-xs font-semibold text-blue-400 hover:text-blue-300 inline-flex items-center gap-1.5"
+          >
+            Orçar freios <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+
+        <div class="garage-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div
+              class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400 flex items-center justify-center mb-4"
+            >
+              <i data-lucide="sliders" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white mb-2">
+              Suspensão &amp; Direção
+            </h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-5">
+              Amortecedores, batentes e coxins, bandejas, pivôs, terminais e
+              bieletas para eliminar batidas e instabilidade.
+            </p>
+          </div>
+          <a
+            href="https://wa.me/5511933013125?text=Olá,%20gostaria%20de%20um%20orçamento%20para%20Suspensão%20e%20Direção."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-xs font-semibold text-blue-400 hover:text-blue-300 inline-flex items-center gap-1.5"
+          >
+            Orçar suspensão
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+
+        <div class="garage-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div
+              class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400 flex items-center justify-center mb-4"
+            >
+              <i data-lucide="droplets" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white mb-2">
+              Troca de Óleo &amp; Filtros
+            </h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-5">
+              Lubrificante na especificação do fabricante, filtro de óleo,
+              filtro de ar, filtro de combustível e cabine.
+            </p>
+          </div>
+          <a
+            href="https://wa.me/5511933013125?text=Olá,%20gostaria%20de%20um%20orçamento%20para%20Troca%20de%20Óleo%20e%20Filtros."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-xs font-semibold text-blue-400 hover:text-blue-300 inline-flex items-center gap-1.5"
+          >
+            Orçar troca de óleo
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+
+        <div class="garage-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div
+              class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400 flex items-center justify-center mb-4"
+            >
+              <i data-lucide="thermometer" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white mb-2">
+              Sistema de Arrefecimento
+            </h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-5">
+              Teste de estanqueidade, radiador, bomba d'água, válvula
+              termostática, mangueiras e aditivo correto.
+            </p>
+          </div>
+          <a
+            href="https://wa.me/5511933013125?text=Olá,%20gostaria%20de%20um%20orçamento%20para%20Arrefecimento."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-xs font-semibold text-blue-400 hover:text-blue-300 inline-flex items-center gap-1.5"
+          >
+            Orçar arrefecimento
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+
+        <div class="garage-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div
+              class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400 flex items-center justify-center mb-4"
+            >
+              <i data-lucide="cog" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white mb-2">
+              Motor, Embreagem &amp; Correias
+            </h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-5">
+              Correia dentada, correia de acessórios, embreagem, velas, cabos e
+              reparos de vazamentos.
+            </p>
+          </div>
+          <a
+            href="https://wa.me/5511933013125?text=Olá,%20gostaria%20de%20um%20orçamento%20para%20Motor/Embreagem/Correias."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-xs font-semibold text-blue-400 hover:text-blue-300 inline-flex items-center gap-1.5"
+          >
+            Orçar serviço <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+      </div>
     </section>
 
-    <!-- Serviços -->
-    <section class="py-20 bg-slate-950">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-3xl font-bold text-center text-white mb-12">Nossos Serviços</h2>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800">
-                    <i class="fa-solid fa-gears text-blue-500 text-3xl mb-4"></i>
-                    <h3 class="font-bold text-lg text-white mb-2">Revisão Completa</h3>
-                    <p class="text-slate-400 text-sm">Troca de óleo, filtros, velas e verificação completa de fluidos.</p>
-                </div>
-                <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800">
-                    <i class="fa-solid fa-car-burst text-blue-500 text-3xl mb-4"></i>
-                    <h3 class="font-bold text-lg text-white mb-2">Suspensão e Direção</h3>
-                    <p class="text-slate-400 text-sm">Amortecedores, molas, alinhamento, balanças e terminais.</p>
-                </div>
-                <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800">
-                    <i class="fa-solid fa-triangle-exclamation text-blue-500 text-3xl mb-4"></i>
-                    <h3 class="font-bold text-lg text-white mb-2">Freios e Segurança</h3>
-                    <p class="text-slate-400 text-sm">Pastilhas, discos, fluido de freio e sistema ABS.</p>
-                </div>
-            </div>
+    <!-- Como Trabalhamos (3 Passos) -->
+    <section
+      id="processo"
+      class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-[#1E293B]"
+    >
+      <div class="max-w-2xl mb-12">
+        <span class="text-xs font-bold uppercase tracking-wider text-blue-400"
+          >Transparência do Início ao Fim</span
+        >
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">
+          Como funciona o atendimento
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="garage-card rounded-2xl p-6">
+          <span class="font-mono text-xs font-bold text-blue-400"
+            >01 / DIAGNÓSTICO</span
+          >
+          <h3 class="font-display text-lg font-bold text-white mt-3 mb-2">
+            Avaliação Precisa
+          </h3>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Ouvimos o seu relato, testamos o veículo e identificamos a causa
+            real do problema — sem troca de peça no chute.
+          </p>
         </div>
+
+        <div class="garage-card rounded-2xl p-6">
+          <span class="font-mono text-xs font-bold text-blue-400"
+            >02 / ORÇAMENTO</span
+          >
+          <h3 class="font-display text-lg font-bold text-white mt-3 mb-2">
+            Aprovação Prévia
+          </h3>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Você recebe o detalhamento de peças e mão de obra antes de qualquer
+            serviço ser executado no veículo.
+          </p>
+        </div>
+
+        <div class="garage-card rounded-2xl p-6">
+          <span class="font-mono text-xs font-bold text-blue-400"
+            >03 / ENTREGA</span
+          >
+          <h3 class="font-display text-lg font-bold text-white mt-3 mb-2">
+            Teste Final &amp; Garantia
+          </h3>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Conferimos o funcionamento após a manutenção e entregamos o carro
+            pronto com garantia de serviço.
+          </p>
+        </div>
+      </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="bg-slate-950 border-t border-slate-900 py-8 text-center text-slate-500 text-sm">
-        <p>&copy; 2026 Oficina & Mecânica. Todos os direitos reservados.</p>
+    <!-- Localização e Horários -->
+    <section
+      id="unidade"
+      class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-[#1E293B]"
+    >
+      <div
+        class="garage-card rounded-3xl p-8 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+      >
+        <div class="lg:col-span-7 space-y-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-400"
+            >Localização &amp; Horários</span
+          >
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">
+            Traga seu veículo ou agende um horário
+          </h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Mande uma mensagem no WhatsApp com o modelo/ano do carro e o sintoma
+            ou revisão desejada para agilizar seu atendimento.
+          </p>
+          <div class="space-y-2.5 text-sm text-slate-300 pt-1">
+            <p class="flex items-center gap-2.5">
+              <i
+                data-lucide="map-pin"
+                class="w-4 h-4 text-blue-400 flex-shrink-0"
+              ></i>
+              Av. das Nações, 840 — Centro, Diadema - SP
+            </p>
+            <p class="flex items-center gap-2.5">
+              <i
+                data-lucide="clock"
+                class="w-4 h-4 text-blue-400 flex-shrink-0"
+              ></i>
+              Segunda a Sexta: 08h às 18h • Sábado: 08h às 13h
+            </p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col gap-3">
+          <a
+            href="https://wa.me/5511933013125?text=Olá,%20gostaria%20de%20agendar%20ou%20orçar%20um%20serviço%20na%20oficina."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 px-6 rounded-xl text-center transition-colors inline-flex items-center justify-center gap-2"
+          >
+            <i data-lucide="message-circle" class="w-5 h-5"></i> Solicitar
+            Orçamento no WhatsApp
+          </a>
+          <a
+            href="index.html#modelos"
+            class="bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-200 font-semibold py-3 px-6 rounded-xl text-center transition-colors text-xs"
+          >
+            Voltar para Modelos FM WebDev
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer
+      class="bg-[#06080C] border-t border-[#1E293B] py-8 px-4 text-center text-xs text-slate-500"
+    >
+      <p>
+        <strong class="text-slate-300">Oficina &amp; Mecânica</strong> — Modelo
+        de demonstração desenvolvido por
+        <a href="index.html" class="text-blue-400 hover:underline">FM WebDev</a
+        >.
+      </p>
     </footer>
 
-</body>
+    <script>
+      lucide.createIcons();
+    </script>
+  </body>
 </html>
