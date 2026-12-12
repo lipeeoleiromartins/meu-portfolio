@@ -204,8 +204,11 @@
           <a href="#recursos" class="hover:text-white transition-colors"
             >Diferenciais</a
           >
-          <a href="#modelos" class="hover:text-white transition-colors"
+          <a href="#projetos-reais" class="hover:text-white transition-colors"
             >Projetos</a
+          >
+          <a href="#modelos" class="hover:text-white transition-colors"
+            >Modelos</a
           >
           <a href="#sobre" class="hover:text-white transition-colors"
             >Processo</a
@@ -265,9 +268,14 @@
           >Diferenciais</a
         >
         <a
-          href="#modelos"
+          href="#projetos-reais"
           class="mobile-link block text-sm font-medium text-slate-300 hover:text-sky-400 py-1.5"
           >Projetos</a
+        >
+        <a
+          href="#modelos"
+          class="mobile-link block text-sm font-medium text-slate-300 hover:text-sky-400 py-1.5"
+          >Modelos</a
         >
         <a
           href="#sobre"
@@ -425,7 +433,7 @@
           class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4"
         >
           <a
-            href="#modelos"
+            href="#projetos-reais"
             class="w-full sm:w-auto bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold px-7 py-3.5 rounded-xl transition-colors inline-flex items-center justify-center gap-2"
           >
             Ver Projetos e Modelos
@@ -610,9 +618,9 @@
       </div>
     </section>
 
-    <!-- Projetos Reais & Modelos Demonstrativos -->
+    <!-- 1. Projetos Reais no Ar -->
     <section
-      id="modelos"
+      id="projetos-reais"
       class="py-24 bg-[#070C16] border-t border-[#192640]/70 relative z-10"
     >
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -621,30 +629,30 @@
         >
           <div>
             <span
-              class="text-xs font-semibold uppercase tracking-wider text-sky-400"
-              >Portfólio & Demonstrações</span
+              class="text-xs font-semibold uppercase tracking-wider text-emerald-400"
+              >Projetos Entregues</span
             >
             <h2
               class="font-display text-3xl sm:text-4xl font-bold text-white mt-2"
             >
-              Sites no Ar & Modelos Prontos
+              Sites no Ar
             </h2>
             <p class="mt-2 text-slate-400 text-base">
-              Veja projetos reais já entregues e modelos demonstrativos por
-              segmento.
+              Projetos reais desenvolvidos e publicados em produção para
+              clientes.
             </p>
           </div>
           <a
-            href="aplicativos.html"
+            href="#modelos"
             class="text-sm font-semibold text-sky-400 hover:text-sky-300 inline-flex items-center gap-1.5"
           >
-            Ver também Aplicativos
-            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            Ir para Modelos Demonstrativos
+            <i data-lucide="arrow-down" class="w-4 h-4"></i>
           </a>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-7">
-          <!-- 1. Cliente Real: EBM Ferragens -->
+          <!-- Cliente Real: EBM Ferragens -->
           <div
             class="card-studio rounded-2xl overflow-hidden flex flex-col group border-emerald-500/30"
           >
@@ -720,8 +728,45 @@
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
 
-          <!-- 2. Modelo: Barbearia -->
+    <!-- 2. Modelos Demonstrativos por Segmento -->
+    <section
+      id="modelos"
+      class="py-24 bg-[#05080F] border-t border-[#192640]/70 relative z-10"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div
+          class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-4"
+        >
+          <div>
+            <span
+              class="text-xs font-semibold uppercase tracking-wider text-sky-400"
+              >Demonstrações Interativas</span
+            >
+            <h2
+              class="font-display text-3xl sm:text-4xl font-bold text-white mt-2"
+            >
+              Modelos Demonstrativos
+            </h2>
+            <p class="mt-2 text-slate-400 text-base">
+              Exemplos de estrutura e layout prontos para adaptar ao seu
+              segmento.
+            </p>
+          </div>
+          <a
+            href="aplicativos.html"
+            class="text-sm font-semibold text-sky-400 hover:text-sky-300 inline-flex items-center gap-1.5"
+          >
+            Ver também Aplicativos
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-7">
+          <!-- Modelo: Barbearia -->
           <div
             class="card-studio rounded-2xl overflow-hidden flex flex-col group"
           >
@@ -755,11 +800,11 @@
               <div>
                 <div class="flex flex-wrap items-center gap-2 mb-3">
                   <span
-                    class="text-[11px] font-medium text-slate-300 bg-[#05080F] border border-[#192640] px-2.5 py-0.5 rounded"
+                    class="text-[11px] font-medium text-slate-300 bg-[#0A1120] border border-[#192640] px-2.5 py-0.5 rounded"
                     >Tabela de Preços</span
                   >
                   <span
-                    class="text-[11px] font-medium text-slate-300 bg-[#05080F] border border-[#192640] px-2.5 py-0.5 rounded"
+                    class="text-[11px] font-medium text-slate-300 bg-[#0A1120] border border-[#192640] px-2.5 py-0.5 rounded"
                     >Agendamento</span
                   >
                 </div>
@@ -796,7 +841,7 @@
             </div>
           </div>
 
-          <!-- 3. Modelo: Oficina -->
+          <!-- Modelo: Oficina -->
           <div
             class="card-studio rounded-2xl overflow-hidden flex flex-col group"
           >
@@ -830,11 +875,11 @@
               <div>
                 <div class="flex flex-wrap items-center gap-2 mb-3">
                   <span
-                    class="text-[11px] font-medium text-slate-300 bg-[#05080F] border border-[#192640] px-2.5 py-0.5 rounded"
+                    class="text-[11px] font-medium text-slate-300 bg-[#0A1120] border border-[#192640] px-2.5 py-0.5 rounded"
                     >Localização GPS</span
                   >
                   <span
-                    class="text-[11px] font-medium text-slate-300 bg-[#05080F] border border-[#192640] px-2.5 py-0.5 rounded"
+                    class="text-[11px] font-medium text-slate-300 bg-[#0A1120] border border-[#192640] px-2.5 py-0.5 rounded"
                     >Orçamento Rápido</span
                   >
                 </div>
