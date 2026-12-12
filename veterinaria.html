@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="pt-BR" class="scroll-smooth" style="scroll-padding-top: 84px">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      VetCare Diadema | Clínica Veterinária, Vacinas e Banho & Tosa (Modelo FM
+      WebDev)
+    </title>
+    <meta
+      name="description"
+      content="Atendimento veterinário completo, vacinas, exames, cirurgias e banho & tosa com carinho e segurança. Agende pelo WhatsApp."
+    />
+    <meta name="robots" content="noindex, nofollow" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS & Lucide Icons -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              display: ["Plus Jakarta Sans", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        a,
+        button,
+        div {
+          transition: none !important;
+          transform: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body
+    class="bg-slate-50 text-slate-800 antialiased selection:bg-emerald-600 selection:text-white"
+  >
+    <!-- Barra Superior Demonstrativa FM WebDev -->
+    <div
+      class="bg-slate-950 text-slate-200 text-xs py-2.5 px-4 border-b border-slate-800"
+    >
+      <div
+        class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2"
+      >
+        <div class="flex items-center gap-2">
+          <span class="inline-block w-2 h-2 rounded-full bg-sky-400"></span>
+          <span
+            >Modelo Demonstrativo • Criado por
+            <strong class="text-white">FM WebDev</strong></span
+          >
+        </div>
+        <div class="flex items-center gap-4">
+          <a
+            href="index.html#modelos"
+            class="text-slate-300 hover:text-white underline underline-offset-2"
+            >Voltar ao Portfólio</a
+          >
+          <a
+            href="https://wa.me/5511933013125?text=Olá,%20vi%20o%20modelo%20de%20Clínica%20Veterinária%20e%20quero%20um%20site%20assim%20para%20meu%20negócio."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold px-3 py-1 rounded-lg transition-colors"
+          >
+            Quero um site assim
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header da Clínica -->
+    <header
+      class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80"
+    >
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between"
+      >
+        <a href="#" class="flex items-center gap-3">
+          <div
+            class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-sm"
+          >
+            <i data-lucide="heart-pulse" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <span
+              class="font-display text-lg font-extrabold text-slate-900 block leading-none"
+              >VetCare <span class="text-emerald-600">Pet</span></span
+            >
+            <span class="text-[11px] text-slate-500 font-medium"
+              >Clínica Veterinária & Bem-Estar</span
+            >
+          </div>
+        </a>
+
+        <nav
+          class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600"
+        >
+          <a href="#servicos" class="hover:text-emerald-600 transition-colors"
+            >Serviços</a
+          >
+          <a href="#estrutura" class="hover:text-emerald-600 transition-colors"
+            >Estrutura</a
+          >
+          <a href="#equipe" class="hover:text-emerald-600 transition-colors"
+            >Equipe</a
+          >
+          <a
+            href="#localizacao"
+            class="hover:text-emerald-600 transition-colors"
+            >Horários & Mapa</a
+          >
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <a
+            href="https://wa.me/5511933013125?text=Olá,%20gostaria%20de%20agendar%20uma%20consulta%20veterinária."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition-colors inline-flex items-center gap-2 shadow-sm"
+          >
+            <i data-lucide="calendar-check" class="w-4 h-4"></i> Agendar
+            Consulta
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section
+      class="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-emerald-50/80 via-white to-slate-50 border-b border-slate-200/60"
+    >
+      <div
+        class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center"
+      >
+        <div class="lg:col-span-6">
+          <div
+            class="inline-flex items-center gap-2 bg-emerald-100/80 text-emerald-800 text-xs font-semibold px-3.5 py-1.5 rounded-full mb-6"
+          >
+            <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i>
+            <span>Atendimento Clínico, Vacinas & Urgências</span>
+          </div>
+
+          <h1
+            class="font-display text-4xl sm:text-5xl font-extrabold text-slate-900 leading-[1.12] tracking-tight"
+          >
+            Cuidado completo e carinho para a saúde do seu
+            <span class="text-emerald-600">melhor amigo.</span>
+          </h1>
+
+          <p class="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed">
+            Consultas preventivas, vacinação importada, exames laboratoriais e
+            estética animal em um ambiente tranquilo, sem estresse para cães e
+            gatos.
+          </p>
+
+          <div class="mt-8 flex flex-col sm:flex-row gap-3.5">
+            <a
+              href="https://wa.me/5511933013125?text=Olá,%20quero%20agendar%20um%20horário%20para%20meu%20pet."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-6 py-3.5 rounded-xl transition-colors inline-flex items-center justify-center gap-2 shadow-sm"
+            >
+              <i data-lucide="message-circle" class="w-5 h-5"></i> Agendar pelo
+              WhatsApp
+            </a>
+            <a
+              href="#servicos"
+              class="bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-semibold px-6 py-3.5 rounded-xl transition-colors inline-flex items-center justify-center"
+            >
+              Conhecer Serviços
+            </a>
+          </div>
+
+          <!-- Diferenciais rápidos -->
+          <div
+            class="mt-10 pt-8 border-t border-slate-200 grid grid-cols-3 gap-4"
+          >
+            <div>
+              <span
+                class="font-display text-lg sm:text-xl font-bold text-slate-900 block"
+                >Cat Friendly</span
+              >
+              <span class="text-xs text-slate-500"
+                >Ala separada para felinos</span
+              >
+            </div>
+            <div>
+              <span
+                class="font-display text-lg sm:text-xl font-bold text-slate-900 block"
+                >Exames na Hora</span
+              >
+              <span class="text-xs text-slate-500">Diagnóstico ágil</span>
+            </div>
+            <div>
+              <span
+                class="font-display text-lg sm:text-xl font-bold text-slate-900 block"
+                >Seg a Sáb</span
+              >
+              <span class="text-xs text-slate-500"
+                >08h às 20h com hora marcada</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Foto Principal -->
+        <div class="lg:col-span-6">
+          <div
+            class="relative rounded-3xl overflow-hidden shadow-xl border border-slate-200 bg-white"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?auto=format&fit=crop&q=80&w=1000"
+              alt="Médica veterinária examinando cachorro"
+              class="w-full h-[380px] sm:h-[450px] object-cover"
+            />
+            <div
+              class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md p-4 rounded-2xl border border-slate-200/80 flex items-center justify-between gap-4 shadow-md"
+            >
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center flex-shrink-0"
+                >
+                  <i data-lucide="phone-call" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <p class="text-xs font-semibold text-slate-900">
+                    Precisa de orientação rápida?
+                  </p>
+                  <p class="text-xs text-slate-500">
+                    Triagem e dúvidas diretamente com nossa recepção
+                  </p>
+                </div>
+              </div>
+              <span
+                class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full flex-shrink-0"
+                >Aberto Hoje</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Serviços Veterinários -->
+    <section id="servicos" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="max-w-2xl mb-14">
+        <span
+          class="text-xs font-bold uppercase tracking-wider text-emerald-600"
+          >Especialidades</span
+        >
+        <h2
+          class="font-display text-3xl sm:text-4xl font-bold text-slate-900 mt-2"
+        >
+          Tudo o que seu pet precisa em um só lugar
+        </h2>
+        <p class="text-slate-600 text-base mt-3">
+          Protocolos atualizados de medicina preventiva, diagnóstico e estética
+          com acompanhamento individual.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div
+          class="bg-white rounded-2xl p-7 border border-slate-200/90 hover:border-emerald-400 transition-colors shadow-sm"
+        >
+          <div
+            class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-5"
+          >
+            <i data-lucide="stethoscope" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-display text-lg font-bold text-slate-900 mb-2">
+            Consultas & Check-up
+          </h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            Avaliação clínica completa para filhotes, adultos e pets idosos, com
+            plano preventivo personalizado.
+          </p>
+        </div>
+
+        <div
+          class="bg-white rounded-2xl p-7 border border-slate-200/90 hover:border-emerald-400 transition-colors shadow-sm"
+        >
+          <div
+            class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-5"
+          >
+            <i data-lucide="syringe" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-display text-lg font-bold text-slate-900 mb-2">
+            Vacinação Importada
+          </h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            V8/V10, Antirrábica, Gripe Canina, Giárdia e Tríplice/Quádrupla
+            Felina com controle rigoroso de refrigeração.
+          </p>
+        </div>
+
+        <div
+          class="bg-white rounded-2xl p-7 border border-slate-200/90 hover:border-emerald-400 transition-colors shadow-sm"
+        >
+          <div
+            class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-5"
+          >
+            <i data-lucide="microscope" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-display text-lg font-bold text-slate-900 mb-2">
+            Exames & Ultrassom
+          </h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            Hemograma, bioquímico, testes rápidos e ultrassonografia abdominal
+            sem precisar deslocar seu pet para outro local.
+          </p>
+        </div>
+
+        <div
+          class="bg-white rounded-2xl p-7 border border-slate-200/90 hover:border-emerald-400 transition-colors shadow-sm"
+        >
+          <div
+            class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-5"
+          >
+            <i data-lucide="activity" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-display text-lg font-bold text-slate-900 mb-2">
+            Cirurgias & Castração
+          </h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            Centro cirúrgico equipado com anestesia inalatória e monitoração
+            multiparamétrica durante todo o procedimento.
+          </p>
+        </div>
+
+        <div
+          class="bg-white rounded-2xl p-7 border border-slate-200/90 hover:border-emerald-400 transition-colors shadow-sm"
+        >
+          <div
+            class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-5"
+          >
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-display text-lg font-bold text-slate-900 mb-2">
+            Banho & Tosa Higiênica
+          </h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            Produtos hipoalergênicos, água morninha, secagem silenciosa e
+            acompanhamento veterinário disponível no local.
+          </p>
+        </div>
+
+        <div
+          class="bg-white rounded-2xl p-7 border border-slate-200/90 hover:border-emerald-400 transition-colors shadow-sm"
+        >
+          <div
+            class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-5"
+          >
+            <i data-lucide="pill" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-display text-lg font-bold text-slate-900 mb-2">
+            Farmácia & Nutrição
+          </h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            Antipulgas, vermífugos, medicamentos prescritos e rações
+            terapêuticas indicadas para cada fase da vida.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Estrutura & Diferenciais -->
+    <section
+      id="estrutura"
+      class="py-20 bg-white border-y border-slate-200/80 px-4 sm:px-6 lg:px-8"
+    >
+      <div
+        class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center"
+      >
+        <div class="lg:col-span-5">
+          <img
+            src="https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&q=80&w=900"
+            alt="Gato tranquilo em consulta veterinária"
+            class="rounded-3xl w-full h-[360px] object-cover shadow-md border border-slate-200"
+          />
+        </div>
+        <div class="lg:col-span-7">
+          <span
+            class="text-xs font-bold uppercase tracking-wider text-emerald-600"
+            >Ambiente Acolhedor</span
+          >
+          <h2 class="font-display text-3xl font-bold text-slate-900 mt-2 mb-4">
+            Recepção separada para cães e gatos
+          </h2>
+          <p class="text-slate-600 text-base leading-relaxed mb-6">
+            Sabemos que o barulho e o cheiro de outros animais deixam os gatos
+            estressados. Por isso, nossa clínica conta com sala de espera e
+            consultório exclusivos para felinos, tornando a consulta muito mais
+            tranquila.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+            <div
+              class="flex items-start gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200/70"
+            >
+              <i
+                data-lucide="check-circle-2"
+                class="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5"
+              ></i>
+              <span class="text-slate-700 font-medium"
+                >Lembrete automático de reforço de vacinas no WhatsApp</span
+              >
+            </div>
+            <div
+              class="flex items-start gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200/70"
+            >
+              <i
+                data-lucide="check-circle-2"
+                class="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5"
+              ></i>
+              <span class="text-slate-700 font-medium"
+                >Prontuário digital com histórico completo de exames</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Localização & Horários -->
+    <section
+      id="localizacao"
+      class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto"
+    >
+      <div
+        class="bg-slate-900 text-white rounded-3xl p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+      >
+        <div class="lg:col-span-7">
+          <span
+            class="text-xs font-bold uppercase tracking-wider text-emerald-400"
+            >Onde Estamos</span
+          >
+          <h2 class="font-display text-3xl font-bold mt-2 mb-4">
+            Agende sua visita sem fila de espera
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+            Atendemos com hora marcada para garantir pontualidade e calma para
+            você e seu pet. Estacionamento fácil na porta.
+          </p>
+          <div class="space-y-3 text-sm text-slate-300">
+            <p class="flex items-center gap-2.5">
+              <i data-lucide="map-pin" class="w-4 h-4 text-emerald-400"></i> Av.
+              Central, 450 — Centro, Diadema - SP
+            </p>
+            <p class="flex items-center gap-2.5">
+              <i data-lucide="clock" class="w-4 h-4 text-emerald-400"></i>
+              Segunda a Sexta: 08h às 20h • Sábado: 08h às 16h
+            </p>
+          </div>
+        </div>
+        <div class="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-3">
+          <a
+            href="https://wa.me/5511933013125?text=Olá,%20gostaria%20de%20agendar%20um%20atendimento%20na%20clínica%20veterinária."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold py-4 px-6 rounded-xl text-center transition-colors inline-flex items-center justify-center gap-2"
+          >
+            <i data-lucide="message-circle" class="w-5 h-5"></i> Agendar pelo
+            WhatsApp
+          </a>
+          <a
+            href="index.html#modelos"
+            class="bg-slate-800 hover:bg-slate-700 text-white font-semibold py-3.5 px-6 rounded-xl text-center transition-colors text-sm"
+          >
+            Voltar para Modelos FM WebDev
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer
+      class="bg-white border-t border-slate-200 py-8 px-4 text-center text-xs text-slate-500"
+    >
+      <p>
+        <strong>VetCare Pet</strong> — Página modelo desenvolvida por
+        <a
+          href="index.html"
+          class="text-emerald-700 font-semibold hover:underline"
+          >FM WebDev</a
+        >.
+      </p>
+    </footer>
+
+    <script>
+      lucide.createIcons();
+    </script>
+  </body>
+</html>
