@@ -199,7 +199,7 @@
 
         <!-- Menu Desktop -->
         <nav
-          class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300"
+          class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300"
         >
           <a href="#recursos" class="hover:text-white transition-colors"
             >Diferenciais</a
@@ -207,11 +207,13 @@
           <a href="#projetos-reais" class="hover:text-white transition-colors"
             >Projetos</a
           >
+          <a
+            href="#projetos-autorais"
+            class="hover:text-white transition-colors"
+            >Autorais</a
+          >
           <a href="#modelos" class="hover:text-white transition-colors"
             >Modelos</a
-          >
-          <a href="#sobre" class="hover:text-white transition-colors"
-            >Processo</a
           >
           <a
             href="aplicativos.html"
@@ -271,6 +273,11 @@
           href="#projetos-reais"
           class="mobile-link block text-sm font-medium text-slate-300 hover:text-sky-400 py-1.5"
           >Projetos</a
+        >
+        <a
+          href="#projetos-autorais"
+          class="mobile-link block text-sm font-medium text-slate-300 hover:text-sky-400 py-1.5"
+          >Projetos Autorais</a
         >
         <a
           href="#modelos"
@@ -643,10 +650,10 @@
             </p>
           </div>
           <a
-            href="#modelos"
+            href="#projetos-autorais"
             class="text-sm font-semibold text-sky-400 hover:text-sky-300 inline-flex items-center gap-1.5"
           >
-            Ir para Modelos Demonstrativos
+            Ir para Projetos Autorais
             <i data-lucide="arrow-down" class="w-4 h-4"></i>
           </a>
         </div>
@@ -732,10 +739,196 @@
       </div>
     </section>
 
-    <!-- 2. Modelos Demonstrativos por Segmento -->
+    <!-- 2. Projetos Autorais & Ferramentas Web -->
+    <section
+      id="projetos-autorais"
+      class="py-24 bg-[#05080F] border-t border-[#192640]/70 relative z-10"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div
+          class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-4"
+        >
+          <div>
+            <span
+              class="text-xs font-semibold uppercase tracking-wider text-sky-400"
+              >Criação Própria • FM WebDev</span
+            >
+            <h2
+              class="font-display text-3xl sm:text-4xl font-bold text-white mt-2"
+            >
+              Projetos Autorais
+            </h2>
+            <p class="mt-2 text-slate-400 text-base">
+              Ferramentas e aplicações web criadas do zero por Felipe Martins.
+            </p>
+          </div>
+          <a
+            href="#modelos"
+            class="text-sm font-semibold text-sky-400 hover:text-sky-300 inline-flex items-center gap-1.5"
+          >
+            Ver Modelos Demonstrativos
+            <i data-lucide="arrow-down" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+          <!-- Autoral 1: ContaCerta -->
+          <div
+            class="card-studio rounded-2xl overflow-hidden flex flex-col group border-sky-500/30"
+          >
+            <div
+              class="bg-[#05080F] px-4 py-3 border-b border-[#192640] flex items-center justify-between gap-2"
+            >
+              <div class="flex items-center gap-1.5 flex-shrink-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+              </div>
+              <span
+                class="text-[11px] font-mono text-slate-400 bg-[#0A1120] px-2.5 py-0.5 rounded border border-[#192640] truncate"
+                >contacerta-fmwebdev.vercel.app</span
+              >
+              <span
+                class="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-sky-400 bg-sky-500/10 border border-sky-500/20 px-2 py-0.5 rounded flex-shrink-0"
+              >
+                Autoral
+              </span>
+            </div>
+
+            <div class="h-52 overflow-hidden relative bg-[#05080F]">
+              <img
+                src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&q=80&w=800"
+                alt="Portal ContaCerta de calculadoras financeiras e trabalhistas"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-3">
+                  <span
+                    class="text-[11px] font-medium text-sky-300 bg-sky-500/10 border border-sky-500/20 px-2.5 py-0.5 rounded"
+                    >Projeto Autoral</span
+                  >
+                  <span
+                    class="text-[11px] font-medium text-slate-300 bg-[#0A1120] border border-[#192640] px-2.5 py-0.5 rounded"
+                    >Calculadoras Web</span
+                  >
+                </div>
+                <h3 class="font-display text-lg font-bold text-white mb-2">
+                  ContaCerta
+                </h3>
+                <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                  Portal autoral de calculadoras financeiras e trabalhistas
+                  desenvolvido para consultas rápidas e práticas no navegador.
+                </p>
+              </div>
+              <div
+                class="flex items-center justify-between gap-3 pt-4 border-t border-[#192640]"
+              >
+                <a
+                  href="https://contacerta-fmwebdev.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-semibold px-4 py-2.5 rounded-xl transition-colors inline-flex items-center gap-1.5"
+                >
+                  Abrir ContaCerta
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+                <a
+                  href="https://wa.me/5511933013125?text=Olá,%20vi%20o%20projeto%20autoral%20ContaCerta%20e%20quero%20uma%20ferramenta%20web%20assim."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-xs font-medium text-slate-300 hover:text-white transition-colors"
+                >
+                  Quero uma ferramenta assim
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Autoral 2: TempoCerto -->
+          <div
+            class="card-studio rounded-2xl overflow-hidden flex flex-col group border-sky-500/30"
+          >
+            <div
+              class="bg-[#05080F] px-4 py-3 border-b border-[#192640] flex items-center justify-between gap-2"
+            >
+              <div class="flex items-center gap-1.5 flex-shrink-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+              </div>
+              <span
+                class="text-[11px] font-mono text-slate-400 bg-[#0A1120] px-2.5 py-0.5 rounded border border-[#192640] truncate"
+                >tempo-certo-la4w.vercel.app</span
+              >
+              <span
+                class="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-sky-400 bg-sky-500/10 border border-sky-500/20 px-2 py-0.5 rounded flex-shrink-0"
+              >
+                Autoral
+              </span>
+            </div>
+
+            <div class="h-52 overflow-hidden relative bg-[#05080F]">
+              <img
+                src="https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?auto=format&fit=crop&q=80&w=800"
+                alt="Aplicação web TempoCerto para clima e planejamento"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-3">
+                  <span
+                    class="text-[11px] font-medium text-sky-300 bg-sky-500/10 border border-sky-500/20 px-2.5 py-0.5 rounded"
+                    >Projeto Autoral</span
+                  >
+                  <span
+                    class="text-[11px] font-medium text-slate-300 bg-[#0A1120] border border-[#192640] px-2.5 py-0.5 rounded"
+                    >Clima &amp; Planejamento</span
+                  >
+                </div>
+                <h3 class="font-display text-lg font-bold text-white mb-2">
+                  TempoCerto
+                </h3>
+                <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                  Aplicação web autoral voltada a consulta de clima, organização
+                  de planos e compartilhamento rápido com outras pessoas.
+                </p>
+              </div>
+              <div
+                class="flex items-center justify-between gap-3 pt-4 border-t border-[#192640]"
+              >
+                <a
+                  href="https://tempo-certo-la4w.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-semibold px-4 py-2.5 rounded-xl transition-colors inline-flex items-center gap-1.5"
+                >
+                  Abrir TempoCerto
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+                <a
+                  href="https://wa.me/5511933013125?text=Olá,%20vi%20o%20projeto%20autoral%20TempoCerto%20e%20quero%20uma%20aplicação%20web%20assim."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-xs font-medium text-slate-300 hover:text-white transition-colors"
+                >
+                  Quero uma aplicação assim
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Modelos Demonstrativos por Segmento -->
     <section
       id="modelos"
-      class="py-24 bg-[#05080F] border-t border-[#192640]/70 relative z-10"
+      class="py-24 bg-[#070C16] border-t border-[#192640]/70 relative z-10"
     >
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div
