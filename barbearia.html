@@ -1,109 +1,765 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Barbearia & Estilo | Modelo Demonstrativo</title>
+<!doctype html>
+<html lang="pt-BR" class="scroll-smooth" style="scroll-padding-top: 88px">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Barbearia & Estilo | Cortes, Barba e Agendamento (Modelo FM WebDev)
+    </title>
+    <meta
+      name="description"
+      content="Barbearia moderna com corte degradê, barba na toalha quente, combos e agendamento rápido pelo WhatsApp."
+    />
+    <meta name="robots" content="noindex, nofollow" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS & Lucide Icons -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-</head>
-<body class="bg-zinc-950 text-zinc-100 font-sans antialiased">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              display: ["Plus Jakarta Sans", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      body {
+        background-color: #090b0e;
+        color: #f4f4f5;
+      }
+
+      .hero-barber-bg {
+        background:
+          radial-gradient(
+            circle at 82% 22%,
+            rgba(245, 158, 11, 0.14),
+            rgba(9, 11, 14, 0) 45%
+          ),
+          radial-gradient(
+            circle at 15% 15%,
+            rgba(217, 119, 6, 0.08),
+            rgba(9, 11, 14, 0) 50%
+          ),
+          linear-gradient(180deg, #0d1015 0%, #090b0e 100%);
+      }
+
+      .barber-card {
+        background-color: #11151c;
+        border: 1px solid #222834;
+        transition:
+          border-color 0.2s ease,
+          transform 0.2s ease,
+          background-color 0.2s ease;
+      }
+
+      .barber-card:hover {
+        border-color: rgba(245, 158, 11, 0.45);
+        background-color: #151a23;
+        transform: translateY(-2px);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        .barber-card,
+        .barber-card:hover,
+        a,
+        button {
+          transition: none !important;
+          transform: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="antialiased selection:bg-amber-500 selection:text-zinc-950">
+    <!-- Faixa Demonstrativa FM WebDev -->
+    <div
+      class="bg-zinc-950 text-zinc-300 text-xs py-2 px-4 border-b border-zinc-800/90"
+    >
+      <div
+        class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2"
+      >
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+          <span
+            >Modelo Demonstrativo • Desenvolvido por
+            <strong class="text-white">FM WebDev</strong></span
+          >
+        </div>
+        <div class="flex items-center gap-4">
+          <a
+            href="index.html#modelos"
+            class="text-zinc-400 hover:text-white transition-colors"
+            >Voltar ao Portfólio</a
+          >
+          <a
+            href="https://wa.me/5511933013125?text=Olá,%20vi%20o%20modelo%20profissional%20de%20Barbearia%20e%20quero%20um%20site%20assim."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold px-3 py-1 rounded-md transition-colors"
+          >
+            Quero um site assim
+          </a>
+        </div>
+      </div>
+    </div>
 
     <!-- Header -->
-    <header class="fixed top-0 left-0 w-full z-50 bg-zinc-950/90 backdrop-blur-md border-b border-zinc-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <div class="flex items-center gap-2">
-                <i class="fa-solid fa-scissors text-amber-500 text-2xl"></i>
-                <span class="text-xl font-bold tracking-tight text-white">Barbearia <span class="text-amber-500">& Estilo</span></span>
-            </div>
-            <a href="https://wa.me/5511933013125?text=Olá,%20gostaria%20de%20agendar%20um%20horário%20na%20Barbearia." target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold px-4 py-2.5 rounded-full shadow-lg transition-all flex items-center gap-2">
-                <i class="fa-brands fa-whatsapp text-base"></i> Agendar Horário
-            </a>
-        </div>
+    <header
+      class="sticky top-0 z-40 bg-[#090B0E]/90 backdrop-blur-md border-b border-[#222834]"
+    >
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between"
+      >
+        <a href="#" class="flex items-center gap-3">
+          <div
+            class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center"
+          >
+            <i data-lucide="scissors" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <span
+              class="font-display text-lg font-extrabold tracking-tight text-white block leading-none"
+            >
+              Barbearia <span class="text-amber-400">&amp; Estilo</span>
+            </span>
+            <span class="text-[11px] text-zinc-400 mt-0.5 block"
+              >Corte, Barba &amp; Cuidado Masculino</span
+            >
+          </div>
+        </a>
+
+        <nav
+          class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-300"
+        >
+          <a href="#servicos" class="hover:text-amber-400 transition-colors"
+            >Serviços &amp; Preços</a
+          >
+          <a href="#diferenciais" class="hover:text-amber-400 transition-colors"
+            >Experiência</a
+          >
+          <a href="#equipe" class="hover:text-amber-400 transition-colors"
+            >Barbeiros</a
+          >
+          <a href="#unidade" class="hover:text-amber-400 transition-colors"
+            >Unidade</a
+          >
+        </nav>
+
+        <a
+          href="https://wa.me/5511933013125?text=Olá,%20gostaria%20de%20agendar%20um%20horário%20na%20barbearia."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="bg-amber-500 hover:bg-amber-400 text-zinc-950 text-sm font-semibold px-4 py-2.5 rounded-xl transition-colors inline-flex items-center gap-2"
+        >
+          <i data-lucide="calendar-check" class="w-4 h-4"></i>
+          <span>Agendar Horário</span>
+        </a>
+      </div>
     </header>
 
-    <!-- Hero com Fundo Sofisticado -->
-    <section class="relative bg-zinc-950 text-white pt-36 pb-24 px-6 overflow-hidden">
-        <div class="absolute inset-0 z-0 opacity-25 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1600&q=80');"></div>
-        <div class="absolute inset-0 bg-gradient-to-b from-zinc-950/80 via-zinc-950/95 to-zinc-950 z-0"></div>
+    <!-- Hero Section Assimétrica -->
+    <section
+      class="hero-barber-bg pt-14 pb-20 md:pt-20 md:pb-24 px-4 sm:px-6 lg:px-8 border-b border-[#222834]"
+    >
+      <div
+        class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center"
+      >
+        <!-- Coluna Esquerda -->
+        <div class="lg:col-span-7">
+          <div
+            class="inline-flex items-center gap-2 bg-amber-500/10 border border-amber-500/25 text-amber-300 text-xs font-semibold px-3.5 py-1.5 rounded-full mb-6"
+          >
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            <span>Tradição de barbearia clássica com acabamento moderno</span>
+          </div>
 
-        <div class="relative z-10 max-w-4xl mx-auto text-center">
-            <span class="inline-block px-4 py-1.5 mb-6 text-xs font-semibold tracking-wider text-amber-400 bg-amber-950/80 border border-amber-800/50 rounded-full uppercase">
-                Tradição e Modernidade
-            </span>
-            <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
-                O seu visual em <span class="text-amber-500">boas mãos</span>
-            </h1>
-            <p class="text-lg sm:text-xl text-zinc-300 max-w-2xl mx-auto mb-8">
-                Corte impecável, barba feita com navalha e toalha quente num ambiente exclusivo para cuidar do seu estilo.
-            </p>
+          <h1
+            class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.08]"
+          >
+            O seu visual em <span class="text-amber-400">boas mãos</span> do
+            início ao acabamento.
+          </h1>
+
+          <p
+            class="mt-5 text-base sm:text-lg text-zinc-300 max-w-2xl leading-relaxed"
+          >
+            Degradê alinhado, barba na navalha com toalha quente e atendimento
+            pontual sem perda de tempo. Reserve seu horário direto pelo WhatsApp
+            em poucos cliques.
+          </p>
+
+          <div class="mt-8 flex flex-col sm:flex-row gap-3.5">
+            <a
+              href="https://wa.me/5511933013125?text=Olá,%20quero%20marcar%20um%20horário%20na%20barbearia."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold px-6 py-3.5 rounded-xl transition-colors inline-flex items-center justify-center gap-2"
+            >
+              <i data-lucide="message-circle" class="w-5 h-5"></i>
+              <span>Marcar pelo WhatsApp</span>
+            </a>
+            <a
+              href="#servicos"
+              class="bg-[#11151C] hover:bg-[#171C26] border border-[#222834] text-white font-semibold px-6 py-3.5 rounded-xl transition-colors inline-flex items-center justify-center gap-2"
+            >
+              <span>Ver Tabela de Preços</span>
+              <i data-lucide="arrow-down" class="w-4 h-4 text-amber-400"></i>
+            </a>
+          </div>
+
+          <!-- Destaques Rápidos -->
+          <div
+            class="mt-10 pt-7 border-t border-[#222834] grid grid-cols-3 gap-4 sm:gap-6"
+          >
             <div>
-                <a href="https://wa.me/5511933013125?text=Olá,%20gostaria%20de%20agendar%20um%20horário." target="_blank" rel="noopener noreferrer" class="bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold px-8 py-4 rounded-xl shadow-lg transition-all inline-flex items-center gap-2">
-                    <i class="fa-brands fa-whatsapp"></i> Marcar pelo WhatsApp
-                </a>
+              <span
+                class="font-display text-xl sm:text-2xl font-extrabold text-white block"
+                >35–45 min</span
+              >
+              <span class="text-xs text-zinc-400">Tempo médio por sessão</span>
             </div>
+            <div>
+              <span
+                class="font-display text-xl sm:text-2xl font-extrabold text-white block"
+                >Hora Marcada</span
+              >
+              <span class="text-xs text-zinc-400">Sem espera no salão</span>
+            </div>
+            <div>
+              <span
+                class="font-display text-xl sm:text-2xl font-extrabold text-white block"
+                >Ter a Sáb</span
+              >
+              <span class="text-xs text-zinc-400">09h às 20h30</span>
+            </div>
+          </div>
         </div>
+
+        <!-- Coluna Direita: Cartão Visual de Destaque -->
+        <div class="lg:col-span-5">
+          <div class="barber-card rounded-2xl overflow-hidden shadow-2xl">
+            <div class="h-56 sm:h-64 relative overflow-hidden bg-zinc-900">
+              <img
+                src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&q=80&w=900"
+                alt="Barbeiro finalizando corte de cabelo e barba"
+                class="w-full h-full object-cover"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-[#11151C] via-transparent to-transparent"
+              ></div>
+              <span
+                class="absolute top-3.5 left-3.5 bg-zinc-950/90 border border-zinc-800 text-amber-400 text-[11px] font-semibold px-3 py-1 rounded-full"
+              >
+                Atendimento com agendamento
+              </span>
+            </div>
+
+            <div class="p-6 space-y-4">
+              <div
+                class="flex items-center justify-between border-b border-[#222834] pb-3.5"
+              >
+                <div>
+                  <p class="text-xs text-zinc-400">Serviço mais pedido</p>
+                  <h2 class="font-display text-lg font-bold text-white">
+                    Corte + Barba Terapia
+                  </h2>
+                </div>
+                <span class="font-display text-xl font-extrabold text-amber-400"
+                  >R$ 75</span
+                >
+              </div>
+
+              <div class="space-y-2.5 text-xs text-zinc-300">
+                <div class="flex items-center justify-between">
+                  <span class="text-zinc-400 inline-flex items-center gap-2"
+                    ><i
+                      data-lucide="coffee"
+                      class="w-3.5 h-3.5 text-amber-400"
+                    ></i>
+                    Cortesia</span
+                  >
+                  <span>Café expresso ou água gelada</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-zinc-400 inline-flex items-center gap-2"
+                    ><i
+                      data-lucide="flame"
+                      class="w-3.5 h-3.5 text-amber-400"
+                    ></i>
+                    Finalização</span
+                  >
+                  <span>Toalha quente, balm e pomada matte</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-zinc-400 inline-flex items-center gap-2"
+                    ><i
+                      data-lucide="credit-card"
+                      class="w-3.5 h-3.5 text-amber-400"
+                    ></i>
+                    Pagamento</span
+                  >
+                  <span>Pix, débito, crédito e dinheiro</span>
+                </div>
+              </div>
+
+              <a
+                href="https://wa.me/5511933013125?text=Olá,%20gostaria%20de%20agendar%20Corte%20+%20Barba%20Terapia."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full mt-2 bg-amber-500/15 hover:bg-amber-500 text-amber-300 hover:text-zinc-950 border border-amber-500/30 font-semibold py-3 rounded-xl text-xs transition-colors flex items-center justify-center gap-2"
+              >
+                <span>Reservar Corte + Barba</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Destaques Rápidos -->
-    <section class="py-10 bg-zinc-900 border-y border-zinc-800">
-        <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
-            <div class="p-4 rounded-xl bg-zinc-800/50 border border-zinc-700/50">
-                <h3 class="text-lg font-bold text-white mb-1">💈 Profissionais Experientes</h3>
-                <p class="text-sm text-zinc-400">Especialistas nos cortes mais modernos e clássicos.</p>
-            </div>
-            <div class="p-4 rounded-xl bg-zinc-800/50 border border-zinc-700/50">
-                <h3 class="text-lg font-bold text-white mb-1">☕ Bebida de Cortesia</h3>
-                <p class="text-sm text-zinc-400">Cerveja gelada ou café enquanto aguarda o seu atendimento.</p>
-            </div>
-            <div class="p-4 rounded-xl bg-zinc-800/50 border border-zinc-700/50">
-                <h3 class="text-lg font-bold text-white mb-1">⏱️ Sem Filas de Espera</h3>
-                <p class="text-sm text-zinc-400">Agendamento rápido diretamente pelo WhatsApp.</p>
-            </div>
+    <!-- Diferenciais -->
+    <section
+      id="diferenciais"
+      class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto"
+    >
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="barber-card rounded-2xl p-6">
+          <div
+            class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center mb-4"
+          >
+            <i data-lucide="award" class="w-5 h-5"></i>
+          </div>
+          <h2 class="font-display text-lg font-bold text-white mb-1.5">
+            Profissionais Experientes
+          </h2>
+          <p class="text-sm text-zinc-400 leading-relaxed">
+            Domínio de disfarce, tesoura, barba desenhada e cuidados com pele
+            sensível.
+          </p>
         </div>
+
+        <div class="barber-card rounded-2xl p-6">
+          <div
+            class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center mb-4"
+          >
+            <i data-lucide="cup-soda" class="w-5 h-5"></i>
+          </div>
+          <h2 class="font-display text-lg font-bold text-white mb-1.5">
+            Bebida de Cortesia
+          </h2>
+          <p class="text-sm text-zinc-400 leading-relaxed">
+            Aproveite seu tempo com calma enquanto é atendido em cadeiras
+            confortáveis.
+          </p>
+        </div>
+
+        <div class="barber-card rounded-2xl p-6">
+          <div
+            class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center mb-4"
+          >
+            <i data-lucide="clock-check" class="w-5 h-5"></i>
+          </div>
+          <h2 class="font-display text-lg font-bold text-white mb-1.5">
+            Sem Filas de Espera
+          </h2>
+          <p class="text-sm text-zinc-400 leading-relaxed">
+            Horários organizados para você chegar, sentar na cadeira e sair no
+            horário combinado.
+          </p>
+        </div>
+      </div>
     </section>
 
-    <!-- Serviços e Tabela de Preços -->
-    <section class="py-20 bg-zinc-950">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-3xl font-bold text-center text-white mb-12">Nossos Serviços & Preços</h2>
-            <div class="space-y-4">
-                <div class="bg-zinc-900 p-6 rounded-2xl border border-zinc-800 flex justify-between items-center hover:border-amber-500/50 transition">
-                    <div>
-                        <h3 class="font-bold text-lg text-white">Corte Masculino</h3>
-                        <p class="text-zinc-400 text-sm">Corte moderno ou clássico com acabamento na navalha e lavagem.</p>
-                    </div>
-                    <span class="text-amber-500 font-bold text-xl ml-4">R$ 45</span>
-                </div>
-                <div class="bg-zinc-900 p-6 rounded-2xl border border-zinc-800 flex justify-between items-center hover:border-amber-500/50 transition">
-                    <div>
-                        <h3 class="font-bold text-lg text-white">Barba Completa</h3>
-                        <p class="text-zinc-400 text-sm">Toalha quente, modelagem na navalha e hidratação de fios.</p>
-                    </div>
-                    <span class="text-amber-500 font-bold text-xl ml-4">R$ 35</span>
-                </div>
-                <div class="bg-zinc-900 p-6 rounded-2xl border border-zinc-800 flex justify-between items-center hover:border-amber-500/50 transition">
-                    <div>
-                        <h3 class="font-bold text-lg text-white">Combo Cabelo + Barba</h3>
-                        <p class="text-zinc-400 text-sm">O pacote completo para renovar o visual com desconto especial.</p>
-                    </div>
-                    <span class="text-amber-500 font-bold text-xl ml-4">R$ 70</span>
-                </div>
-                <div class="bg-zinc-900 p-6 rounded-2xl border border-zinc-800 flex justify-between items-center hover:border-amber-500/50 transition">
-                    <div>
-                        <h3 class="font-bold text-lg text-white">Pezinho & Sobrancelha</h3>
-                        <p class="text-zinc-400 text-sm">Alinhamento do contorno do cabelo e design de sobrancelha.</p>
-                    </div>
-                    <span class="text-amber-500 font-bold text-xl ml-4">R$ 25</span>
-                </div>
+    <!-- Tabela de Serviços e Preços -->
+    <section
+      id="servicos"
+      class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-[#222834]"
+    >
+      <div class="max-w-2xl mb-12">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-400"
+          >Menu de Serviços</span
+        >
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">
+          Cortes, Barba &amp; Combos
+        </h2>
+        <p class="text-zinc-400 text-sm sm:text-base mt-2">
+          Valores transparentes e agendamento direto com o serviço já
+          selecionado.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Coluna 1: Serviços Avulsos -->
+        <div class="barber-card rounded-2xl p-6 sm:p-8 space-y-5">
+          <div
+            class="flex items-center justify-between border-b border-[#222834] pb-4"
+          >
+            <h3 class="font-display text-xl font-bold text-white">
+              Serviços Avulsos
+            </h3>
+            <span class="text-xs text-zinc-400">30 a 40 min</span>
+          </div>
+
+          <div class="space-y-4 divide-y divide-[#222834]">
+            <div class="pt-1 flex items-center justify-between gap-4">
+              <div>
+                <h4 class="text-sm font-bold text-white">
+                  Corte Masculino (Degradê / Social)
+                </h4>
+                <p class="text-xs text-zinc-400 mt-0.5">
+                  Máquina, tesoura, lavagem e finalização
+                </p>
+              </div>
+              <div class="text-right flex-shrink-0">
+                <span
+                  class="font-display text-base font-bold text-amber-400 block"
+                  >R$ 45</span
+                >
+                <a
+                  href="https://wa.me/5511933013125?text=Olá,%20quero%20agendar%20Corte%20Masculino%20(R$%2045)."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-[11px] text-zinc-300 hover:text-amber-400 underline"
+                  >Agendar</a
+                >
+              </div>
             </div>
+
+            <div class="pt-4 flex items-center justify-between gap-4">
+              <div>
+                <h4 class="text-sm font-bold text-white">
+                  Barba Modelada na Navalha
+                </h4>
+                <p class="text-xs text-zinc-400 mt-0.5">
+                  Alinhamento, toalha quente e óleo/balm
+                </p>
+              </div>
+              <div class="text-right flex-shrink-0">
+                <span
+                  class="font-display text-base font-bold text-amber-400 block"
+                  >R$ 35</span
+                >
+                <a
+                  href="https://wa.me/5511933013125?text=Olá,%20quero%20agendar%20Barba%20Modelada%20(R$%2035)."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-[11px] text-zinc-300 hover:text-amber-400 underline"
+                  >Agendar</a
+                >
+              </div>
+            </div>
+
+            <div class="pt-4 flex items-center justify-between gap-4">
+              <div>
+                <h4 class="text-sm font-bold text-white">
+                  Pezinho / Acabamento
+                </h4>
+                <p class="text-xs text-zinc-400 mt-0.5">
+                  Contorno de nuca, costeletas e frontal
+                </p>
+              </div>
+              <div class="text-right flex-shrink-0">
+                <span
+                  class="font-display text-base font-bold text-amber-400 block"
+                  >R$ 20</span
+                >
+                <a
+                  href="https://wa.me/5511933013125?text=Olá,%20quero%20agendar%20Pezinho/Acabamento%20(R$%2020)."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-[11px] text-zinc-300 hover:text-amber-400 underline"
+                  >Agendar</a
+                >
+              </div>
+            </div>
+
+            <div class="pt-4 flex items-center justify-between gap-4">
+              <div>
+                <h4 class="text-sm font-bold text-white">
+                  Sobrancelha na Navalha ou Pinça
+                </h4>
+                <p class="text-xs text-zinc-400 mt-0.5">
+                  Limpeza natural sem perder o desenho
+                </p>
+              </div>
+              <div class="text-right flex-shrink-0">
+                <span
+                  class="font-display text-base font-bold text-amber-400 block"
+                  >R$ 18</span
+                >
+                <a
+                  href="https://wa.me/5511933013125?text=Olá,%20quero%20agendar%20Sobrancelha%20(R$%2018)."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-[11px] text-zinc-300 hover:text-amber-400 underline"
+                  >Agendar</a
+                >
+              </div>
+            </div>
+          </div>
         </div>
+
+        <!-- Coluna 2: Combos & Tratamentos -->
+        <div class="barber-card rounded-2xl p-6 sm:p-8 space-y-5">
+          <div
+            class="flex items-center justify-between border-b border-[#222834] pb-4"
+          >
+            <h3 class="font-display text-xl font-bold text-white">
+              Combos &amp; Tratamentos
+            </h3>
+            <span class="text-xs text-amber-400 font-medium"
+              >Melhor custo-benefício</span
+            >
+          </div>
+
+          <div class="space-y-4 divide-y divide-[#222834]">
+            <div class="pt-1 flex items-center justify-between gap-4">
+              <div>
+                <h4 class="text-sm font-bold text-white">
+                  Combo Corte + Barba Completa
+                </h4>
+                <p class="text-xs text-zinc-400 mt-0.5">
+                  Corte à escolha + barba com toalha quente
+                </p>
+              </div>
+              <div class="text-right flex-shrink-0">
+                <span
+                  class="font-display text-base font-bold text-amber-400 block"
+                  >R$ 75</span
+                >
+                <a
+                  href="https://wa.me/5511933013125?text=Olá,%20quero%20agendar%20Combo%20Corte%20+%20Barba%20(R$%2075)."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-[11px] text-zinc-300 hover:text-amber-400 underline"
+                  >Agendar</a
+                >
+              </div>
+            </div>
+
+            <div class="pt-4 flex items-center justify-between gap-4">
+              <div>
+                <h4 class="text-sm font-bold text-white">
+                  Combo Corte + Sobrancelha
+                </h4>
+                <p class="text-xs text-zinc-400 mt-0.5">
+                  Visual alinhado para trabalho ou evento
+                </p>
+              </div>
+              <div class="text-right flex-shrink-0">
+                <span
+                  class="font-display text-base font-bold text-amber-400 block"
+                  >R$ 58</span
+                >
+                <a
+                  href="https://wa.me/5511933013125?text=Olá,%20quero%20agendar%20Combo%20Corte%20+%20Sobrancelha%20(R$%2058)."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-[11px] text-zinc-300 hover:text-amber-400 underline"
+                  >Agendar</a
+                >
+              </div>
+            </div>
+
+            <div class="pt-4 flex items-center justify-between gap-4">
+              <div>
+                <h4 class="text-sm font-bold text-white">
+                  Limpeza de Pele Facial Express
+                </h4>
+                <p class="text-xs text-zinc-400 mt-0.5">
+                  Esfoliação, máscara calmante e hidratação
+                </p>
+              </div>
+              <div class="text-right flex-shrink-0">
+                <span
+                  class="font-display text-base font-bold text-amber-400 block"
+                  >R$ 50</span
+                >
+                <a
+                  href="https://wa.me/5511933013125?text=Olá,%20quero%20agendar%20Limpeza%20de%20Pele%20(R$%2050)."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-[11px] text-zinc-300 hover:text-amber-400 underline"
+                  >Agendar</a
+                >
+              </div>
+            </div>
+
+            <div class="pt-4 flex items-center justify-between gap-4">
+              <div>
+                <h4 class="text-sm font-bold text-white">
+                  Pigmentação de Barba ou Cabelo
+                </h4>
+                <p class="text-xs text-zinc-400 mt-0.5">
+                  Correção discreta de falhas com aspecto natural
+                </p>
+              </div>
+              <div class="text-right flex-shrink-0">
+                <span
+                  class="font-display text-base font-bold text-amber-400 block"
+                  >R$ 40</span
+                >
+                <a
+                  href="https://wa.me/5511933013125?text=Olá,%20quero%20agendar%20Pigmentação%20(R$%2040)."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-[11px] text-zinc-300 hover:text-amber-400 underline"
+                  >Agendar</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="bg-zinc-950 border-t border-zinc-900 py-8 text-center text-zinc-500 text-sm">
-        <p>&copy; 2026 Barbearia & Estilo. Todos os direitos reservados.</p>
+    <!-- Equipe -->
+    <section
+      id="equipe"
+      class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-[#222834]"
+    >
+      <div class="max-w-2xl mb-12">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-400"
+          >Quem Cuida do Seu Visual</span
+        >
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">
+          Nossos Barbeiros
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="barber-card rounded-2xl p-6 flex items-center gap-5">
+          <div
+            class="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center font-display text-xl font-extrabold flex-shrink-0"
+          >
+            RL
+          </div>
+          <div>
+            <h3 class="font-display text-lg font-bold text-white">
+              Rafael Lima
+            </h3>
+            <p class="text-xs text-amber-400 font-medium mb-1.5">
+              Especialista em Degradê &amp; Tesoura
+            </p>
+            <p class="text-xs text-zinc-400 leading-relaxed">
+              7 anos de experiência em cortes estruturados, texturização e
+              transições limpas.
+            </p>
+          </div>
+        </div>
+
+        <div class="barber-card rounded-2xl p-6 flex items-center gap-5">
+          <div
+            class="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center font-display text-xl font-extrabold flex-shrink-0"
+          >
+            DM
+          </div>
+          <div>
+            <h3 class="font-display text-lg font-bold text-white">
+              Diego Moraes
+            </h3>
+            <p class="text-xs text-amber-400 font-medium mb-1.5">
+              Especialista em Barba Terapia &amp; Clássicos
+            </p>
+            <p class="text-xs text-zinc-400 leading-relaxed">
+              Foco em barba na navalha, ritual de toalha quente e cortes sociais
+              de longa duração.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Localização e Horários -->
+    <section
+      id="unidade"
+      class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-[#222834]"
+    >
+      <div
+        class="barber-card rounded-3xl p-8 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+      >
+        <div class="lg:col-span-7 space-y-4">
+          <span
+            class="text-xs font-bold uppercase tracking-wider text-amber-400"
+            >Localização &amp; Funcionamento</span
+          >
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">
+            Fácil acesso e agendamento rápido
+          </h2>
+          <p class="text-sm text-zinc-300 leading-relaxed">
+            Envie uma mensagem no WhatsApp informando o dia, horário de
+            preferência e o serviço desejado para confirmar sua vaga.
+          </p>
+          <div class="space-y-2.5 text-sm text-zinc-300 pt-1">
+            <p class="flex items-center gap-2.5">
+              <i
+                data-lucide="map-pin"
+                class="w-4 h-4 text-amber-400 flex-shrink-0"
+              ></i>
+              Rua das Palmeiras, 210 — Centro, Diadema - SP
+            </p>
+            <p class="flex items-center gap-2.5">
+              <i
+                data-lucide="clock"
+                class="w-4 h-4 text-amber-400 flex-shrink-0"
+              ></i>
+              Terça a Sábado: 09h às 20h30 • Domingo e Segunda: Fechado
+            </p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col gap-3">
+          <a
+            href="https://wa.me/5511933013125?text=Olá,%20gostaria%20de%20confirmar%20um%20horário%20na%20barbearia."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold py-4 px-6 rounded-xl text-center transition-colors inline-flex items-center justify-center gap-2"
+          >
+            <i data-lucide="message-circle" class="w-5 h-5"></i> Agendar Agora
+            no WhatsApp
+          </a>
+          <a
+            href="index.html#modelos"
+            class="bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-200 font-semibold py-3 px-6 rounded-xl text-center transition-colors text-xs"
+          >
+            Voltar para Modelos FM WebDev
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer
+      class="bg-[#07090C] border-t border-[#222834] py-8 px-4 text-center text-xs text-zinc-500"
+    >
+      <p>
+        <strong class="text-zinc-300">Barbearia &amp; Estilo</strong> — Modelo
+        de demonstração desenvolvido por
+        <a href="index.html" class="text-amber-400 hover:underline">FM WebDev</a
+        >.
+      </p>
     </footer>
 
-</body>
+    <script>
+      lucide.createIcons();
+    </script>
+  </body>
 </html>
