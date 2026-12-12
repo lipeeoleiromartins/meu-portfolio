@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="pt-BR" class="scroll-smooth" style="scroll-padding-top: 88px">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Clínica de Estética | Tratamentos Faciais, Corporais e Avaliação (Modelo
+      FM WebDev)
+    </title>
+    <meta
+      name="description"
+      content="Tratamentos estéticos faciais e corporais, protocolos personalizados e agendamento de avaliação pelo WhatsApp."
+    />
+    <meta name="robots" content="noindex, nofollow" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS & Lucide Icons -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              display: ["Plus Jakarta Sans", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      body {
+        background-color: #0c090e;
+        color: #f6f3f8;
+      }
+
+      .hero-clinic-bg {
+        background:
+          radial-gradient(
+            circle at 82% 20%,
+            rgba(217, 70, 239, 0.14),
+            rgba(12, 9, 14, 0) 46%
+          ),
+          radial-gradient(
+            circle at 15% 15%,
+            rgba(168, 85, 247, 0.1),
+            rgba(12, 9, 14, 0) 50%
+          ),
+          linear-gradient(180deg, #150f19 0%, #0c090e 100%);
+      }
+
+      .clinic-card {
+        background-color: #16101b;
+        border: 1px solid #2d2138;
+        transition:
+          border-color 0.2s ease,
+          transform 0.2s ease,
+          background-color 0.2s ease;
+      }
+
+      .clinic-card:hover {
+        border-color: rgba(232, 121, 249, 0.45);
+        background-color: #1d1524;
+        transform: translateY(-2px);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        .clinic-card,
+        .clinic-card:hover,
+        a,
+        button {
+          transition: none !important;
+          transform: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="antialiased selection:bg-fuchsia-400 selection:text-slate-950">
+    <!-- Faixa Demonstrativa FM WebDev -->
+    <div
+      class="bg-zinc-950 text-zinc-300 text-xs py-2 px-4 border-b border-zinc-800/90"
+    >
+      <div
+        class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2"
+      >
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-fuchsia-400"></span>
+          <span
+            >Modelo Demonstrativo • Desenvolvido por
+            <strong class="text-white">FM WebDev</strong></span
+          >
+        </div>
+        <div class="flex items-center gap-4">
+          <a
+            href="index.html#modelos"
+            class="text-zinc-400 hover:text-white transition-colors"
+            >Voltar ao Portfólio</a
+          >
+          <a
+            href="https://wa.me/5511933013125?text=Olá,%20vi%20o%20modelo%20de%20Clínica%20de%20Estética%20e%20quero%20um%20site%20assim."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bg-fuchsia-400 hover:bg-fuchsia-300 text-zinc-950 font-semibold px-3 py-1 rounded-md transition-colors"
+          >
+            Quero um site assim
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header
+      class="sticky top-0 z-40 bg-[#0C090E]/90 backdrop-blur-md border-b border-[#2D2138]"
+    >
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between"
+      >
+        <a href="#" class="flex items-center gap-3">
+          <div
+            class="w-10 h-10 rounded-xl bg-fuchsia-500/15 border border-fuchsia-500/30 text-fuchsia-300 flex items-center justify-center"
+          >
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <span
+              class="font-display text-lg font-extrabold tracking-tight text-white block leading-none"
+            >
+              Lumière <span class="text-fuchsia-400">Estética</span>
+            </span>
+            <span class="text-[11px] text-zinc-400 mt-0.5 block"
+              >Cuidados Faciais, Corporais &amp; Bem-Estar</span
+            >
+          </div>
+        </a>
+
+        <nav
+          class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-300"
+        >
+          <a href="#protocolos" class="hover:text-fuchsia-300 transition-colors"
+            >Protocolos</a
+          >
+          <a href="#avaliacao" class="hover:text-fuchsia-300 transition-colors"
+            >Avaliação</a
+          >
+          <a href="#unidade" class="hover:text-fuchsia-300 transition-colors"
+            >Horários &amp; Local</a
+          >
+        </nav>
+
+        <a
+          href="https://wa.me/5511933013125?text=Olá,%20gostaria%20de%20agendar%20uma%20avaliação%20estética."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="bg-fuchsia-400 hover:bg-fuchsia-300 text-zinc-950 text-sm font-semibold px-4 py-2.5 rounded-xl transition-colors inline-flex items-center gap-2"
+        >
+          <i data-lucide="calendar-check" class="w-4 h-4"></i>
+          <span>Agendar Avaliação</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section
+      class="hero-clinic-bg pt-14 pb-20 md:pt-20 md:pb-24 px-4 sm:px-6 lg:px-8 border-b border-[#2D2138]"
+    >
+      <div
+        class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center"
+      >
+        <div class="lg:col-span-7">
+          <div
+            class="inline-flex items-center gap-2 bg-fuchsia-500/10 border border-fuchsia-500/25 text-fuchsia-300 text-xs font-semibold px-3.5 py-1.5 rounded-full mb-6"
+          >
+            <i data-lucide="heart" class="w-3.5 h-3.5"></i>
+            <span
+              >Protocolos personalizados • Ambiente reservado e acolhedor</span
+            >
+          </div>
+
+          <h1
+            class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.08]"
+          >
+            Realce sua autoestima com
+            <span class="text-fuchsia-400">cuidado e naturalidade.</span>
+          </h1>
+
+          <p
+            class="mt-5 text-base sm:text-lg text-zinc-300 max-w-2xl leading-relaxed"
+          >
+            Tratamentos faciais, corporais e relaxantes conduzidos após
+            avaliação individual. Escolha o protocolo do seu interesse e agende
+            seu horário direto pelo WhatsApp.
+          </p>
+
+          <div class="mt-8 flex flex-col sm:flex-row gap-3.5">
+            <a
+              href="https://wa.me/5511933013125?text=Olá,%20quero%20agendar%20uma%20avaliação%20na%20clínica%20de%20estética."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="bg-fuchsia-400 hover:bg-fuchsia-300 text-zinc-950 font-bold px-6 py-3.5 rounded-xl transition-colors inline-flex items-center justify-center gap-2"
+            >
+              <i data-lucide="message-circle" class="w-5 h-5"></i>
+              <span>Agendar pelo WhatsApp</span>
+            </a>
+            <a
+              href="#protocolos"
+              class="bg-[#16101B] hover:bg-[#201728] border border-[#2D2138] text-white font-semibold px-6 py-3.5 rounded-xl transition-colors inline-flex items-center justify-center gap-2"
+            >
+              <span>Ver Tratamentos</span>
+              <i data-lucide="arrow-down" class="w-4 h-4 text-fuchsia-400"></i>
+            </a>
+          </div>
+
+          <div
+            class="mt-10 pt-7 border-t border-[#2D2138] grid grid-cols-3 gap-4 sm:gap-6"
+          >
+            <div>
+              <span
+                class="font-display text-xl sm:text-2xl font-extrabold text-white block"
+                >Sob Medida</span
+              >
+              <span class="text-xs text-zinc-400"
+                >Plano conforme seu objetivo</span
+              >
+            </div>
+            <div>
+              <span
+                class="font-display text-xl sm:text-2xl font-extrabold text-white block"
+                >Sala Privativa</span
+              >
+              <span class="text-xs text-zinc-400">Conforto e privacidade</span>
+            </div>
+            <div>
+              <span
+                class="font-display text-xl sm:text-2xl font-extrabold text-white block"
+                >Seg a Sáb</span
+              >
+              <span class="text-xs text-zinc-400">09h às 19h30</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="clinic-card rounded-2xl overflow-hidden shadow-2xl">
+            <div class="h-56 sm:h-64 relative overflow-hidden bg-zinc-900">
+              <img
+                src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&q=80&w=900"
+                alt="Tratamento estético facial em clínica"
+                class="w-full h-full object-cover"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-[#16101B] via-transparent to-transparent"
+              ></div>
+              <span
+                class="absolute top-3.5 left-3.5 bg-zinc-950/90 border border-zinc-800 text-fuchsia-300 text-[11px] font-semibold px-3 py-1 rounded-full"
+              >
+                Atendimento com hora marcada
+              </span>
+            </div>
+
+            <div class="p-6 space-y-4">
+              <div
+                class="flex items-center justify-between border-b border-[#2D2138] pb-3.5"
+              >
+                <div>
+                  <p class="text-xs text-zinc-400">Renovação e luminosidade</p>
+                  <h2 class="font-display text-lg font-bold text-white">
+                    Limpeza de Pele &amp; Revitalização
+                  </h2>
+                </div>
+                <span
+                  class="font-display text-xl font-extrabold text-fuchsia-400"
+                  >R$ 145</span
+                >
+              </div>
+
+              <div class="space-y-2.5 text-xs text-zinc-300">
+                <div class="flex items-center justify-between">
+                  <span class="text-zinc-400">Etapas</span>
+                  <span>Higienização, extração suave e máscara</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-zinc-400">Duração</span>
+                  <span>Aproximadamente 60 minutos</span>
+                </div>
+              </div>
+
+              <a
+                href="https://wa.me/5511933013125?text=Olá,%20gostaria%20de%20agendar%20Limpeza%20de%20Pele%20&%20Revitalização%20(R$%20145)."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full mt-2 bg-fuchsia-400/15 hover:bg-fuchsia-400 text-fuchsia-300 hover:text-zinc-950 border border-fuchsia-400/30 font-semibold py-3 rounded-xl text-xs transition-colors flex items-center justify-center gap-2"
+              >
+                <span>Agendar Este Protocolo</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Protocolos -->
+    <section
+      id="protocolos"
+      class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto"
+    >
+      <div class="max-w-2xl mb-12">
+        <span
+          class="text-xs font-bold uppercase tracking-wider text-fuchsia-400"
+          >Tratamentos</span
+        >
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">
+          Protocolos faciais e corporais
+        </h2>
+        <p class="text-zinc-400 text-sm sm:text-base mt-2">
+          Selecione o tratamento para tirar dúvidas ou agendar pelo WhatsApp.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div
+          class="clinic-card rounded-2xl p-6 flex items-start justify-between gap-4"
+        >
+          <div>
+            <span
+              class="text-[11px] font-semibold uppercase tracking-wider text-fuchsia-400"
+              >Facial</span
+            >
+            <h3 class="font-display text-lg font-bold text-white mt-1">
+              Peeling &amp; Hidratação Profunda
+            </h3>
+            <p class="text-xs sm:text-sm text-zinc-400 mt-1">
+              Auxilia na textura, viço e uniformidade da pele com ativos
+              indicados para o seu fototipo.
+            </p>
+          </div>
+          <div class="text-right flex-shrink-0">
+            <span
+              class="font-display text-lg font-extrabold text-fuchsia-400 block"
+              >R$ 160</span
+            >
+            <a
+              href="https://wa.me/5511933013125?text=Olá,%20gostaria%20de%20saber%20mais%20sobre%20Peeling%20&%20Hidratação%20Profunda."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-xs font-semibold text-zinc-200 hover:text-fuchsia-300 underline mt-1 inline-block"
+              >Agendar</a
+            >
+          </div>
+        </div>
+
+        <div
+          class="clinic-card rounded-2xl p-6 flex items-start justify-between gap-4"
+        >
+          <div>
+            <span
+              class="text-[11px] font-semibold uppercase tracking-wider text-fuchsia-400"
+              >Corporal</span
+            >
+            <h3 class="font-display text-lg font-bold text-white mt-1">
+              Drenagem Linfática Manual
+            </h3>
+            <p class="text-xs sm:text-sm text-zinc-400 mt-1">
+              Ritmo suave e preciso para reduzir retenção de líquidos e promover
+              leveza corporal.
+            </p>
+          </div>
+          <div class="text-right flex-shrink-0">
+            <span
+              class="font-display text-lg font-extrabold text-fuchsia-400 block"
+              >R$ 130</span
+            >
+            <a
+              href="https://wa.me/5511933013125?text=Olá,%20gostaria%20de%20agendar%20Drenagem%20Linfática%20Manual."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-xs font-semibold text-zinc-200 hover:text-fuchsia-300 underline mt-1 inline-block"
+              >Agendar</a
+            >
+          </div>
+        </div>
+
+        <div
+          class="clinic-card rounded-2xl p-6 flex items-start justify-between gap-4"
+        >
+          <div>
+            <span
+              class="text-[11px] font-semibold uppercase tracking-wider text-fuchsia-400"
+              >Bem-Estar</span
+            >
+            <h3 class="font-display text-lg font-bold text-white mt-1">
+              Massagem Relaxante &amp; Aromaterapia
+            </h3>
+            <p class="text-xs sm:text-sm text-zinc-400 mt-1">
+              Alívio de tensões musculares em ambiente calmo para desacelerar a
+              rotina.
+            </p>
+          </div>
+          <div class="text-right flex-shrink-0">
+            <span
+              class="font-display text-lg font-extrabold text-fuchsia-400 block"
+              >R$ 125</span
+            >
+            <a
+              href="https://wa.me/5511933013125?text=Olá,%20gostaria%20de%20agendar%20Massagem%20Relaxante."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-xs font-semibold text-zinc-200 hover:text-fuchsia-300 underline mt-1 inline-block"
+              >Agendar</a
+            >
+          </div>
+        </div>
+
+        <div
+          class="clinic-card rounded-2xl p-6 flex items-start justify-between gap-4"
+        >
+          <div>
+            <span
+              class="text-[11px] font-semibold uppercase tracking-wider text-fuchsia-400"
+              >Avaliação</span
+            >
+            <h3 class="font-display text-lg font-bold text-white mt-1">
+              Consulta Estética Diagnóstica
+            </h3>
+            <p class="text-xs sm:text-sm text-zinc-400 mt-1">
+              Análise completa das suas necessidades para montar um plano de
+              sessões realista e seguro.
+            </p>
+          </div>
+          <div class="text-right flex-shrink-0">
+            <span
+              class="font-display text-base font-bold text-fuchsia-400 block"
+              >Agendamento</span
+            >
+            <a
+              href="https://wa.me/5511933013125?text=Olá,%20gostaria%20de%20marcar%20uma%20Consulta%20Estética%20Diagnóstica."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-xs font-semibold text-zinc-200 hover:text-fuchsia-300 underline mt-1 inline-block"
+              >Marcar</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Avaliação e Localização -->
+    <section
+      id="unidade"
+      class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-[#2D2138]"
+    >
+      <div
+        class="clinic-card rounded-3xl p-8 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+      >
+        <div class="lg:col-span-7 space-y-4">
+          <span
+            class="text-xs font-bold uppercase tracking-wider text-fuchsia-400"
+            >Localização &amp; Horários</span
+          >
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">
+            Reserve seu momento de cuidado
+          </h2>
+          <p class="text-sm text-zinc-300 leading-relaxed">
+            Atendimento individualizado com hora marcada para evitar esperas e
+            garantir conforto em cada sessão.
+          </p>
+          <div class="space-y-2.5 text-sm text-zinc-300 pt-1">
+            <p class="flex items-center gap-2.5">
+              <i
+                data-lucide="map-pin"
+                class="w-4 h-4 text-fuchsia-400 flex-shrink-0"
+              ></i>
+              Rua das Orquídeas, 95 — Centro, Diadema - SP
+            </p>
+            <p class="flex items-center gap-2.5">
+              <i
+                data-lucide="clock"
+                class="w-4 h-4 text-fuchsia-400 flex-shrink-0"
+              ></i>
+              Segunda a Sábado: 09h às 19h30
+            </p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col gap-3">
+          <a
+            href="https://wa.me/5511933013125?text=Olá,%20gostaria%20de%20agendar%20um%20horário%20na%20clínica%20de%20estética."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bg-fuchsia-400 hover:bg-fuchsia-300 text-zinc-950 font-bold py-4 px-6 rounded-xl text-center transition-colors inline-flex items-center justify-center gap-2"
+          >
+            <i data-lucide="message-circle" class="w-5 h-5"></i> Agendar no
+            WhatsApp
+          </a>
+          <a
+            href="index.html#modelos"
+            class="bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-200 font-semibold py-3 px-6 rounded-xl text-center transition-colors text-xs"
+          >
+            Voltar para Modelos FM WebDev
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer
+      class="bg-[#08060A] border-t border-[#2D2138] py-8 px-4 text-center text-xs text-zinc-500"
+    >
+      <p>
+        <strong class="text-zinc-300">Lumière Estética</strong> — Modelo de
+        demonstração desenvolvido por
+        <a href="index.html" class="text-fuchsia-400 hover:underline"
+          >FM WebDev</a
+        >.
+      </p>
+    </footer>
+
+    <script>
+      lucide.createIcons();
+    </script>
+  </body>
+</html>

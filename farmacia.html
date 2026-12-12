@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="pt-BR" class="scroll-smooth" style="scroll-padding-top: 88px">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Farmácia &amp; Saúde | Medicamentos, Manipulação e Entrega (Modelo FM
+      WebDev)
+    </title>
+    <meta
+      name="description"
+      content="Atendimento farmacêutico ágil, envio de receita pelo WhatsApp, medicamentos, dermocosméticos e entrega rápida."
+    />
+    <meta name="robots" content="noindex, nofollow" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS & Lucide Icons -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              display: ["Plus Jakarta Sans", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      body {
+        background-color: #070d11;
+        color: #f1f5f9;
+      }
+
+      .hero-pharma-bg {
+        background:
+          radial-gradient(
+            circle at 82% 20%,
+            rgba(16, 185, 129, 0.15),
+            rgba(7, 13, 17, 0) 46%
+          ),
+          radial-gradient(
+            circle at 15% 15%,
+            rgba(20, 184, 166, 0.09),
+            rgba(7, 13, 17, 0) 50%
+          ),
+          linear-gradient(180deg, #0b151b 0%, #070d11 100%);
+      }
+
+      .pharma-card {
+        background-color: #0f1a21;
+        border: 1px solid #1e313c;
+        transition:
+          border-color 0.2s ease,
+          transform 0.2s ease,
+          background-color 0.2s ease;
+      }
+
+      .pharma-card:hover {
+        border-color: rgba(52, 211, 153, 0.45);
+        background-color: #14222b;
+        transform: translateY(-2px);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        .pharma-card,
+        .pharma-card:hover,
+        a,
+        button {
+          transition: none !important;
+          transform: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="antialiased selection:bg-emerald-400 selection:text-slate-950">
+    <!-- Faixa Demonstrativa FM WebDev -->
+    <div
+      class="bg-slate-950 text-slate-300 text-xs py-2 px-4 border-b border-slate-800/90"
+    >
+      <div
+        class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2"
+      >
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span
+            >Modelo Demonstrativo • Desenvolvido por
+            <strong class="text-white">FM WebDev</strong></span
+          >
+        </div>
+        <div class="flex items-center gap-4">
+          <a
+            href="index.html#modelos"
+            class="text-slate-400 hover:text-white transition-colors"
+            >Voltar ao Portfólio</a
+          >
+          <a
+            href="https://wa.me/5511933013125?text=Olá,%20vi%20o%20modelo%20de%20Farmácia%20e%20quero%20um%20site%20assim."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-semibold px-3 py-1 rounded-md transition-colors"
+          >
+            Quero um site assim
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header
+      class="sticky top-0 z-40 bg-[#070D11]/90 backdrop-blur-md border-b border-[#1E313C]"
+    >
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between"
+      >
+        <a href="#" class="flex items-center gap-3">
+          <div
+            class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center"
+          >
+            <i data-lucide="plus-circle" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <span
+              class="font-display text-lg font-extrabold tracking-tight text-white block leading-none"
+            >
+              Vida <span class="text-emerald-400">Saúde Farma</span>
+            </span>
+            <span class="text-[11px] text-slate-400 mt-0.5 block"
+              >Medicamentos, Cuidados &amp; Entrega Rápida</span
+            >
+          </div>
+        </a>
+
+        <nav
+          class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300"
+        >
+          <a href="#servicos" class="hover:text-emerald-400 transition-colors"
+            >Serviços</a
+          >
+          <a href="#receita" class="hover:text-emerald-400 transition-colors"
+            >Receita &amp; Entrega</a
+          >
+          <a href="#unidade" class="hover:text-emerald-400 transition-colors"
+            >Horários &amp; Local</a
+          >
+        </nav>
+
+        <a
+          href="https://wa.me/5511933013125?text=Olá,%20gostaria%20de%20consultar%20medicamentos%20ou%20enviar%20uma%20receita."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-semibold px-4 py-2.5 rounded-xl transition-colors inline-flex items-center gap-2"
+        >
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span>Enviar Receita</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section
+      class="hero-pharma-bg pt-14 pb-20 md:pt-20 md:pb-24 px-4 sm:px-6 lg:px-8 border-b border-[#1E313C]"
+    >
+      <div
+        class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center"
+      >
+        <div class="lg:col-span-7">
+          <div
+            class="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs font-semibold px-3.5 py-1.5 rounded-full mb-6"
+          >
+            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+            <span
+              >Farmacêutico presente • Orçamento rápido e entrega no
+              bairro</span
+            >
+          </div>
+
+          <h1
+            class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.08]"
+          >
+            Cuidado próximo e
+            <span class="text-emerald-400">atendimento ágil</span> para a sua
+            saúde.
+          </h1>
+
+          <p
+            class="mt-5 text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed"
+          >
+            Consulte disponibilidade de medicamentos, envie sua receita com
+            praticidade e receba em casa ou retire no balcão sem enfrentar
+            filas.
+          </p>
+
+          <div class="mt-8 flex flex-col sm:flex-row gap-3.5">
+            <a
+              href="https://wa.me/5511933013125?text=Olá,%20gostaria%20de%20consultar%20um%20medicamento%20ou%20pedir%20entrega."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-6 py-3.5 rounded-xl transition-colors inline-flex items-center justify-center gap-2"
+            >
+              <i data-lucide="message-circle" class="w-5 h-5"></i>
+              <span>Consultar no WhatsApp</span>
+            </a>
+            <a
+              href="#servicos"
+              class="bg-[#0F1A21] hover:bg-[#162630] border border-[#1E313C] text-white font-semibold px-6 py-3.5 rounded-xl transition-colors inline-flex items-center justify-center gap-2"
+            >
+              <span>Ver Linhas &amp; Serviços</span>
+              <i data-lucide="arrow-down" class="w-4 h-4 text-emerald-400"></i>
+            </a>
+          </div>
+
+          <div
+            class="mt-10 pt-7 border-t border-[#1E313C] grid grid-cols-3 gap-4 sm:gap-6"
+          >
+            <div>
+              <span
+                class="font-display text-xl sm:text-2xl font-extrabold text-white block"
+                >Delivery</span
+              >
+              <span class="text-xs text-slate-400"
+                >Entrega rápida na região</span
+              >
+            </div>
+            <div>
+              <span
+                class="font-display text-xl sm:text-2xl font-extrabold text-white block"
+                >Orientação</span
+              >
+              <span class="text-xs text-slate-400">Suporte farmacêutico</span>
+            </div>
+            <div>
+              <span
+                class="font-display text-xl sm:text-2xl font-extrabold text-white block"
+                >Seg a Dom</span
+              >
+              <span class="text-xs text-slate-400">07h às 22h</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="pharma-card rounded-2xl overflow-hidden shadow-2xl">
+            <div class="h-56 sm:h-64 relative overflow-hidden bg-slate-900">
+              <img
+                src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&q=80&w=900"
+                alt="Medicamentos e atendimento farmacêutico organizado"
+                class="w-full h-full object-cover"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-[#0F1A21] via-transparent to-transparent"
+              ></div>
+              <span
+                class="absolute top-3.5 left-3.5 bg-slate-950/90 border border-slate-800 text-emerald-300 text-[11px] font-semibold px-3 py-1 rounded-full"
+              >
+                Atendimento via WhatsApp
+              </span>
+            </div>
+
+            <div class="p-6 space-y-4">
+              <div
+                class="flex items-center justify-between border-b border-[#1E313C] pb-3.5"
+              >
+                <div>
+                  <p class="text-xs text-slate-400">
+                    Cotação e separação prévia
+                  </p>
+                  <h2 class="font-display text-lg font-bold text-white">
+                    Receita &amp; Lista de Compras
+                  </h2>
+                </div>
+                <span
+                  class="text-xs font-bold uppercase tracking-wider text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-1 rounded-md"
+                >
+                  Resposta Rápida
+                </span>
+              </div>
+
+              <div class="space-y-2.5 text-xs text-slate-300">
+                <div class="flex items-center justify-between">
+                  <span class="text-slate-400">Como funciona</span>
+                  <span>Envie a foto ou nome dos itens</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-slate-400">Retirada</span>
+                  <span>Balcão expresso ou motoboy</span>
+                </div>
+              </div>
+
+              <a
+                href="https://wa.me/5511933013125?text=Olá,%20gostaria%20de%20enviar%20minha%20lista%20ou%20receita%20para%20cotação."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full mt-2 bg-emerald-500/15 hover:bg-emerald-500 text-emerald-300 hover:text-slate-950 border border-emerald-500/30 font-semibold py-3 rounded-xl text-xs transition-colors flex items-center justify-center gap-2"
+              >
+                <span>Cotar Lista Agora</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categorias e Serviços -->
+    <section id="servicos" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="max-w-2xl mb-12">
+        <span
+          class="text-xs font-bold uppercase tracking-wider text-emerald-400"
+          >Linhas &amp; Cuidados</span
+        >
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">
+          O que você encontra na farmácia
+        </h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-2">
+          Organização simples para o cliente encontrar rápido o que procura.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="pharma-card rounded-2xl p-6">
+          <div
+            class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center mb-4"
+          >
+            <i data-lucide="pill" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-display text-lg font-bold text-white mb-2">
+            Medicamentos &amp; Genéricos
+          </h3>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Opções de referência e genéricos com procedência garantida e
+            orientação sobre posologia.
+          </p>
+        </div>
+
+        <div class="pharma-card rounded-2xl p-6">
+          <div
+            class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center mb-4"
+          >
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-display text-lg font-bold text-white mb-2">
+            Dermocosméticos &amp; Pele
+          </h3>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Protetores solares, hidratantes faciais e corporais, séruns e
+            cuidados diários.
+          </p>
+        </div>
+
+        <div class="pharma-card rounded-2xl p-6">
+          <div
+            class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center mb-4"
+          >
+            <i data-lucide="baby" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-display text-lg font-bold text-white mb-2">
+            Mamãe &amp; Bebê
+          </h3>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Fraldas, lenços umedecidos, pomadas preventivas e itens de higiene
+            infantil.
+          </p>
+        </div>
+
+        <div class="pharma-card rounded-2xl p-6">
+          <div
+            class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center mb-4"
+          >
+            <i data-lucide="heart-pulse" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-display text-lg font-bold text-white mb-2">
+            Aferição de Pressão &amp; Glicemia
+          </h3>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Acompanhamento rápido na unidade com registro para você levar ao seu
+            médico.
+          </p>
+        </div>
+
+        <div class="pharma-card rounded-2xl p-6">
+          <div
+            class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center mb-4"
+          >
+            <i data-lucide="sun" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-display text-lg font-bold text-white mb-2">
+            Vitaminas &amp; Suplementos
+          </h3>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Polivitamínicos, vitamina D, ômega-3 e apoio nutricional para o dia
+            a dia.
+          </p>
+        </div>
+
+        <div class="pharma-card rounded-2xl p-6">
+          <div
+            class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center mb-4"
+          >
+            <i data-lucide="truck" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-display text-lg font-bold text-white mb-2">
+            Entrega Programada
+          </h3>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Receba seus itens de uso contínuo com comodidade e confirmação pelo
+            WhatsApp.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Receita & Entrega -->
+    <section
+      id="receita"
+      class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-[#1E313C]"
+    >
+      <div class="max-w-2xl mb-12">
+        <span
+          class="text-xs font-bold uppercase tracking-wider text-emerald-400"
+          >Simplicidade no Atendimento</span
+        >
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">
+          Como pedir em 3 passos
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="pharma-card rounded-2xl p-6">
+          <span class="font-mono text-xs font-bold text-emerald-400"
+            >01 / ENVIO</span
+          >
+          <h3 class="font-display text-lg font-bold text-white mt-3 mb-2">
+            Mande a Lista ou Receita
+          </h3>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Chame no WhatsApp com o nome do produto ou foto legível da receita
+            médica.
+          </p>
+        </div>
+
+        <div class="pharma-card rounded-2xl p-6">
+          <span class="font-mono text-xs font-bold text-emerald-400"
+            >02 / CONFIRMAÇÃO</span
+          >
+          <h3 class="font-display text-lg font-bold text-white mt-3 mb-2">
+            Valores e Disponibilidade
+          </h3>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Confirmamos o estoque, opções disponíveis e o valor total antes de
+            despachar.
+          </p>
+        </div>
+
+        <div class="pharma-card rounded-2xl p-6">
+          <span class="font-mono text-xs font-bold text-emerald-400"
+            >03 / RECEBIMENTO</span
+          >
+          <h3 class="font-display text-lg font-bold text-white mt-3 mb-2">
+            Retire ou Receba em Casa
+          </h3>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Retire direto no balcão ou solicite entrega rápida para o seu
+            endereço.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Localização e Horários -->
+    <section
+      id="unidade"
+      class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-[#1E313C]"
+    >
+      <div
+        class="pharma-card rounded-3xl p-8 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+      >
+        <div class="lg:col-span-7 space-y-4">
+          <span
+            class="text-xs font-bold uppercase tracking-wider text-emerald-400"
+            >Localização &amp; Funcionamento</span
+          >
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">
+            Atendimento próximo e fácil de chegar
+          </h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Tire dúvidas, consulte preços ou solicite entrega sem sair de casa
+            pelo WhatsApp.
+          </p>
+          <div class="space-y-2.5 text-sm text-slate-300 pt-1">
+            <p class="flex items-center gap-2.5">
+              <i
+                data-lucide="map-pin"
+                class="w-4 h-4 text-emerald-400 flex-shrink-0"
+              ></i>
+              Av. Antônio Piranga, 310 — Centro, Diadema - SP
+            </p>
+            <p class="flex items-center gap-2.5">
+              <i
+                data-lucide="clock"
+                class="w-4 h-4 text-emerald-400 flex-shrink-0"
+              ></i>
+              Segunda a Domingo: 07h às 22h
+            </p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col gap-3">
+          <a
+            href="https://wa.me/5511933013125?text=Olá,%20gostaria%20de%20falar%20com%20a%20farmácia."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold py-4 px-6 rounded-xl text-center transition-colors inline-flex items-center justify-center gap-2"
+          >
+            <i data-lucide="message-circle" class="w-5 h-5"></i> Chamar a
+            Farmácia no WhatsApp
+          </a>
+          <a
+            href="index.html#modelos"
+            class="bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-200 font-semibold py-3 px-6 rounded-xl text-center transition-colors text-xs"
+          >
+            Voltar para Modelos FM WebDev
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer
+      class="bg-[#05090C] border-t border-[#1E313C] py-8 px-4 text-center text-xs text-slate-500"
+    >
+      <p>
+        <strong class="text-slate-300">Vida Saúde Farma</strong> — Modelo de
+        demonstração desenvolvido por
+        <a href="index.html" class="text-emerald-400 hover:underline"
+          >FM WebDev</a
+        >.
+      </p>
+    </footer>
+
+    <script>
+      lucide.createIcons();
+    </script>
+  </body>
+</html>
