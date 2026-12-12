@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="pt-BR" class="scroll-smooth" style="scroll-padding-top: 88px">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Padaria &amp; Confeitaria | Pães Artesanais, Cafeteria e Encomendas
+      (Modelo FM WebDev)
+    </title>
+    <meta
+      name="description"
+      content="Pães quentinhos, café especial, doces, salgados para festas e encomendas rápidas pelo WhatsApp."
+    />
+    <meta name="robots" content="noindex, nofollow" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS & Lucide Icons -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              display: ["Plus Jakarta Sans", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      body {
+        background-color: #0d0a07;
+        color: #f7f3ee;
+      }
+
+      .hero-bakery-bg {
+        background:
+          radial-gradient(
+            circle at 82% 20%,
+            rgba(245, 158, 11, 0.16),
+            rgba(13, 10, 7, 0) 46%
+          ),
+          radial-gradient(
+            circle at 15% 15%,
+            rgba(180, 83, 9, 0.1),
+            rgba(13, 10, 7, 0) 50%
+          ),
+          linear-gradient(180deg, #16110c 0%, #0d0a07 100%);
+      }
+
+      .bakery-card {
+        background-color: #17120d;
+        border: 1px solid #2e241a;
+        transition:
+          border-color 0.2s ease,
+          transform 0.2s ease,
+          background-color 0.2s ease;
+      }
+
+      .bakery-card:hover {
+        border-color: rgba(251, 191, 36, 0.45);
+        background-color: #1e1711;
+        transform: translateY(-2px);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        .bakery-card,
+        .bakery-card:hover,
+        a,
+        button {
+          transition: none !important;
+          transform: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="antialiased selection:bg-amber-400 selection:text-stone-950">
+    <!-- Faixa Demonstrativa FM WebDev -->
+    <div
+      class="bg-stone-950 text-stone-300 text-xs py-2 px-4 border-b border-stone-800/90"
+    >
+      <div
+        class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2"
+      >
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+          <span
+            >Modelo Demonstrativo • Desenvolvido por
+            <strong class="text-white">FM WebDev</strong></span
+          >
+        </div>
+        <div class="flex items-center gap-4">
+          <a
+            href="index.html#modelos"
+            class="text-stone-400 hover:text-white transition-colors"
+            >Voltar ao Portfólio</a
+          >
+          <a
+            href="https://wa.me/5511933013125?text=Olá,%20vi%20o%20modelo%20de%20Padaria%20e%20quero%20um%20site%20assim."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bg-amber-400 hover:bg-amber-300 text-stone-950 font-semibold px-3 py-1 rounded-md transition-colors"
+          >
+            Quero um site assim
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header
+      class="sticky top-0 z-40 bg-[#0D0A07]/90 backdrop-blur-md border-b border-[#2E241A]"
+    >
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between"
+      >
+        <a href="#" class="flex items-center gap-3">
+          <div
+            class="w-10 h-10 rounded-xl bg-amber-400/15 border border-amber-400/30 text-amber-300 flex items-center justify-center"
+          >
+            <i data-lucide="croissant" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <span
+              class="font-display text-lg font-extrabold tracking-tight text-white block leading-none"
+            >
+              Forno <span class="text-amber-400">&amp; Massa</span>
+            </span>
+            <span class="text-[11px] text-stone-400 mt-0.5 block"
+              >Padaria Artesanal, Café &amp; Encomendas</span
+            >
+          </div>
+        </a>
+
+        <nav
+          class="hidden md:flex items-center gap-7 text-sm font-medium text-stone-300"
+        >
+          <a href="#vitrine" class="hover:text-amber-400 transition-colors"
+            >Vitrine</a
+          >
+          <a href="#encomendas" class="hover:text-amber-400 transition-colors"
+            >Encomendas</a
+          >
+          <a href="#unidade" class="hover:text-amber-400 transition-colors"
+            >Horários &amp; Local</a
+          >
+        </nav>
+
+        <a
+          href="https://wa.me/5511933013125?text=Olá,%20gostaria%20de%20fazer%20uma%20encomenda%20ou%20consultar%20a%20padaria."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="bg-amber-400 hover:bg-amber-300 text-stone-950 text-sm font-semibold px-4 py-2.5 rounded-xl transition-colors inline-flex items-center gap-2"
+        >
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span>Encomendar</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section
+      class="hero-bakery-bg pt-14 pb-20 md:pt-20 md:pb-24 px-4 sm:px-6 lg:px-8 border-b border-[#2E241A]"
+    >
+      <div
+        class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center"
+      >
+        <div class="lg:col-span-7">
+          <div
+            class="inline-flex items-center gap-2 bg-amber-400/10 border border-amber-400/25 text-amber-300 text-xs font-semibold px-3.5 py-1.5 rounded-full mb-6"
+          >
+            <i data-lucide="wheat" class="w-3.5 h-3.5"></i>
+            <span
+              >Fornadas frescas ao longo do dia • Café da manhã, lanches e
+              festas</span
+            >
+          </div>
+
+          <h1
+            class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.08]"
+          >
+            Pão quentinho, café feito na hora e
+            <span class="text-amber-400">encomendas sob medida.</span>
+          </h1>
+
+          <p
+            class="mt-5 text-base sm:text-lg text-stone-300 max-w-2xl leading-relaxed"
+          >
+            Do café da manhã corrido às tábuas de salgados e bolos para
+            confraternizações. Veja os destaques da casa e reserve sua encomenda
+            direto pelo WhatsApp.
+          </p>
+
+          <div class="mt-8 flex flex-col sm:flex-row gap-3.5">
+            <a
+              href="https://wa.me/5511933013125?text=Olá,%20quero%20fazer%20uma%20encomenda%20na%20padaria."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="bg-amber-400 hover:bg-amber-300 text-stone-950 font-bold px-6 py-3.5 rounded-xl transition-colors inline-flex items-center justify-center gap-2"
+            >
+              <i data-lucide="message-circle" class="w-5 h-5"></i>
+              <span>Pedir pelo WhatsApp</span>
+            </a>
+            <a
+              href="#vitrine"
+              class="bg-[#17120D] hover:bg-[#211A13] border border-[#2E241A] text-white font-semibold px-6 py-3.5 rounded-xl transition-colors inline-flex items-center justify-center gap-2"
+            >
+              <span>Ver Vitrine do Dia</span>
+              <i data-lucide="arrow-down" class="w-4 h-4 text-amber-400"></i>
+            </a>
+          </div>
+
+          <div
+            class="mt-10 pt-7 border-t border-[#2E241A] grid grid-cols-3 gap-4 sm:gap-6"
+          >
+            <div>
+              <span
+                class="font-display text-xl sm:text-2xl font-extrabold text-white block"
+                >Fornadas</span
+              >
+              <span class="text-xs text-stone-400"
+                >Manhã (06h30) e tarde (16h)</span
+              >
+            </div>
+            <div>
+              <span
+                class="font-display text-xl sm:text-2xl font-extrabold text-white block"
+                >Encomendas</span
+              >
+              <span class="text-xs text-stone-400">Salgados, pães e bolos</span>
+            </div>
+            <div>
+              <span
+                class="font-display text-xl sm:text-2xl font-extrabold text-white block"
+                >Todos os Dias</span
+              >
+              <span class="text-xs text-stone-400">06h às 21h30</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="bakery-card rounded-2xl overflow-hidden shadow-2xl">
+            <div class="h-56 sm:h-64 relative overflow-hidden bg-stone-900">
+              <img
+                src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&q=80&w=900"
+                alt="Pães artesanais assados na padaria"
+                class="w-full h-full object-cover"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-[#17120D] via-transparent to-transparent"
+              ></div>
+              <span
+                class="absolute top-3.5 left-3.5 bg-stone-950/90 border border-stone-800 text-amber-300 text-[11px] font-semibold px-3 py-1 rounded-full"
+              >
+                Clássico da Casa
+              </span>
+            </div>
+
+            <div class="p-6 space-y-4">
+              <div
+                class="flex items-center justify-between border-b border-[#2E241A] pb-3.5"
+              >
+                <div>
+                  <p class="text-xs text-stone-400">Caixa com 6 unidades</p>
+                  <h2 class="font-display text-lg font-bold text-white">
+                    Croissants Amanteigados
+                  </h2>
+                </div>
+                <span class="font-display text-xl font-extrabold text-amber-400"
+                  >R$ 48</span
+                >
+              </div>
+
+              <div class="space-y-2.5 text-xs text-stone-300">
+                <div class="flex items-center justify-between">
+                  <span class="text-stone-400">Opções</span>
+                  <span>Tradicional, queijo ou chocolate</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-stone-400">Retirada</span>
+                  <span>Balcão ou entrega programada</span>
+                </div>
+              </div>
+
+              <a
+                href="https://wa.me/5511933013125?text=Olá,%20gostaria%20de%20encomendar%20Croissants%20Amanteigados%20(R$%2048)."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full mt-2 bg-amber-400/15 hover:bg-amber-400 text-amber-300 hover:text-stone-950 border border-amber-400/30 font-semibold py-3 rounded-xl text-xs transition-colors flex items-center justify-center gap-2"
+              >
+                <span>Encomendar Croissants</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vitrine do Dia -->
+    <section id="vitrine" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="max-w-2xl mb-12">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-400"
+          >Balcão &amp; Cafeteria</span
+        >
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">
+          O que sai do forno todos os dias
+        </h2>
+        <p class="text-stone-400 text-sm sm:text-base mt-2">
+          Itens pensados para café da manhã, pausa da tarde e lanches rápidos.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div
+          class="bakery-card rounded-2xl p-6 flex items-start justify-between gap-4"
+        >
+          <div>
+            <span
+              class="text-[11px] font-semibold uppercase tracking-wider text-amber-400"
+              >Padaria</span
+            >
+            <h3 class="font-display text-lg font-bold text-white mt-1">
+              Pão Francês &amp; Pães Especiais
+            </h3>
+            <p class="text-xs sm:text-sm text-stone-400 mt-1">
+              Casca crocante, miolo macio, pão de queijo assado na hora e
+              baguetes temperadas.
+            </p>
+          </div>
+          <div class="text-right flex-shrink-0">
+            <span class="font-display text-base font-bold text-amber-400 block"
+              >No Balcão</span
+            >
+            <a
+              href="https://wa.me/5511933013125?text=Olá,%20gostaria%20de%20reservar%20pães%20e%20pão%20de%20queijo."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-xs font-semibold text-stone-200 hover:text-amber-400 underline mt-1 inline-block"
+              >Reservar</a
+            >
+          </div>
+        </div>
+
+        <div
+          class="bakery-card rounded-2xl p-6 flex items-start justify-between gap-4"
+        >
+          <div>
+            <span
+              class="text-[11px] font-semibold uppercase tracking-wider text-amber-400"
+              >Cafeteria</span
+            >
+            <h3 class="font-display text-lg font-bold text-white mt-1">
+              Cafés Especiais &amp; Cappuccinos
+            </h3>
+            <p class="text-xs sm:text-sm text-stone-400 mt-1">
+              Expresso na hora, cappuccino cremoso com canela e combos com pão
+              na chapa.
+            </p>
+          </div>
+          <div class="text-right flex-shrink-0">
+            <span
+              class="font-display text-lg font-extrabold text-amber-400 block"
+              >A partir de R$ 9</span
+            >
+            <a
+              href="https://wa.me/5511933013125?text=Olá,%20gostaria%20de%20consultar%20os%20combos%20de%20café%20da%20manhã."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-xs font-semibold text-stone-200 hover:text-amber-400 underline mt-1 inline-block"
+              >Consultar</a
+            >
+          </div>
+        </div>
+
+        <div
+          class="bakery-card rounded-2xl p-6 flex items-start justify-between gap-4"
+        >
+          <div>
+            <span
+              class="text-[11px] font-semibold uppercase tracking-wider text-amber-400"
+              >Salgados</span
+            >
+            <h3 class="font-display text-lg font-bold text-white mt-1">
+              Coxinhas, Esfihas &amp; Empadas
+            </h3>
+            <p class="text-xs sm:text-sm text-stone-400 mt-1">
+              Massa leve, recheios bem temperados e opções assadas ou fritas na
+              hora.
+            </p>
+          </div>
+          <div class="text-right flex-shrink-0">
+            <span
+              class="font-display text-lg font-extrabold text-amber-400 block"
+              >A partir de R$ 8</span
+            >
+            <a
+              href="https://wa.me/5511933013125?text=Olá,%20gostaria%20de%20pedir%20salgados%20da%20padaria."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-xs font-semibold text-stone-200 hover:text-amber-400 underline mt-1 inline-block"
+              >Pedir</a
+            >
+          </div>
+        </div>
+
+        <div
+          class="bakery-card rounded-2xl p-6 flex items-start justify-between gap-4"
+        >
+          <div>
+            <span
+              class="text-[11px] font-semibold uppercase tracking-wider text-amber-400"
+              >Confeitaria</span
+            >
+            <h3 class="font-display text-lg font-bold text-white mt-1">
+              Bolos Caseiros &amp; Tortas
+            </h3>
+            <p class="text-xs sm:text-sm text-stone-400 mt-1">
+              Fubá com goiabada, cenoura com chocolate, brigadeiro e fatias
+              frescas para acompanhar o café.
+            </p>
+          </div>
+          <div class="text-right flex-shrink-0">
+            <span
+              class="font-display text-lg font-extrabold text-amber-400 block"
+              >A partir de R$ 14</span
+            >
+            <a
+              href="https://wa.me/5511933013125?text=Olá,%20gostaria%20de%20ver%20os%20bolos%20disponíveis%20hoje."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-xs font-semibold text-stone-200 hover:text-amber-400 underline mt-1 inline-block"
+              >Ver Hoje</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Encomendas para Eventos e Empresas -->
+    <section
+      id="encomendas"
+      class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-[#2E241A]"
+    >
+      <div class="max-w-2xl mb-12">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-400"
+          >Festas &amp; Reuniões</span
+        >
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">
+          Encomendas sob medida
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bakery-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <h3 class="font-display text-lg font-bold text-white mb-2">
+              Cento de Salgados Variados
+            </h3>
+            <p class="text-xs sm:text-sm text-stone-400 leading-relaxed mb-5">
+              Ideal para aniversários e encontros em família. Escolha entre
+              fritos ou assados.
+            </p>
+          </div>
+          <div
+            class="flex items-center justify-between pt-4 border-t border-[#2E241A]"
+          >
+            <span class="font-display text-lg font-extrabold text-amber-400"
+              >R$ 95</span
+            >
+            <a
+              href="https://wa.me/5511933013125?text=Olá,%20quero%20encomendar%20Cento%20de%20Salgados%20(R$%2095)."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-xs font-semibold text-amber-300 hover:underline"
+              >Encomendar</a
+            >
+          </div>
+        </div>
+
+        <div class="bakery-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <h3 class="font-display text-lg font-bold text-white mb-2">
+              Kit Café da Manhã Corporativo
+            </h3>
+            <p class="text-xs sm:text-sm text-stone-400 leading-relaxed mb-5">
+              Mini pães, croissants, broas, sucos e café pronto para equipes e
+              reuniões.
+            </p>
+          </div>
+          <div
+            class="flex items-center justify-between pt-4 border-t border-[#2E241A]"
+          >
+            <span class="font-display text-lg font-extrabold text-amber-400"
+              >Sob Consulta</span
+            >
+            <a
+              href="https://wa.me/5511933013125?text=Olá,%20quero%20orçar%20um%20Kit%20Café%20da%20Manhã%20Corporativo."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-xs font-semibold text-amber-300 hover:underline"
+              >Solicitar</a
+            >
+          </div>
+        </div>
+
+        <div class="bakery-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <h3 class="font-display text-lg font-bold text-white mb-2">
+              Bolo de Festa Confeitado
+            </h3>
+            <p class="text-xs sm:text-sm text-stone-400 leading-relaxed mb-5">
+              Recheios cremosos e cobertura caprichada. Encomende com
+              antecedência pelo WhatsApp.
+            </p>
+          </div>
+          <div
+            class="flex items-center justify-between pt-4 border-t border-[#2E241A]"
+          >
+            <span class="font-display text-lg font-extrabold text-amber-400"
+              >A partir de R$ 110</span
+            >
+            <a
+              href="https://wa.me/5511933013125?text=Olá,%20quero%20encomendar%20um%20Bolo%20de%20Festa."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-xs font-semibold text-amber-300 hover:underline"
+              >Encomendar</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Unidade e Horários -->
+    <section
+      id="unidade"
+      class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-[#2E241A]"
+    >
+      <div
+        class="bakery-card rounded-3xl p-8 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+      >
+        <div class="lg:col-span-7 space-y-4">
+          <span
+            class="text-xs font-bold uppercase tracking-wider text-amber-400"
+            >Localização &amp; Funcionamento</span
+          >
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">
+            Passe aqui ou garanta sua encomenda
+          </h2>
+          <p class="text-sm text-stone-300 leading-relaxed">
+            Atendimento todos os dias com balcão, cafeteria e encomendas
+            agendadas pelo WhatsApp.
+          </p>
+          <div class="space-y-2.5 text-sm text-stone-300 pt-1">
+            <p class="flex items-center gap-2.5">
+              <i
+                data-lucide="map-pin"
+                class="w-4 h-4 text-amber-400 flex-shrink-0"
+              ></i>
+              Rua das Flores, 185 — Centro, Diadema - SP
+            </p>
+            <p class="flex items-center gap-2.5">
+              <i
+                data-lucide="clock"
+                class="w-4 h-4 text-amber-400 flex-shrink-0"
+              ></i>
+              Todos os dias: 06h às 21h30
+            </p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col gap-3">
+          <a
+            href="https://wa.me/5511933013125?text=Olá,%20gostaria%20de%20fazer%20uma%20encomenda%20na%20padaria."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bg-amber-400 hover:bg-amber-300 text-stone-950 font-bold py-4 px-6 rounded-xl text-center transition-colors inline-flex items-center justify-center gap-2"
+          >
+            <i data-lucide="message-circle" class="w-5 h-5"></i> Chamar no
+            WhatsApp
+          </a>
+          <a
+            href="index.html#modelos"
+            class="bg-stone-900 hover:bg-stone-800 border border-stone-800 text-stone-200 font-semibold py-3 px-6 rounded-xl text-center transition-colors text-xs"
+          >
+            Voltar para Modelos FM WebDev
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer
+      class="bg-[#090705] border-t border-[#2E241A] py-8 px-4 text-center text-xs text-stone-500"
+    >
+      <p>
+        <strong class="text-stone-300">Forno &amp; Massa</strong> — Modelo de
+        demonstração desenvolvido por
+        <a href="index.html" class="text-amber-400 hover:underline">FM WebDev</a
+        >.
+      </p>
+    </footer>
+
+    <script>
+      lucide.createIcons();
+    </script>
+  </body>
+</html>
