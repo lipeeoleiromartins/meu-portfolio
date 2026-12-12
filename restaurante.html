@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="pt-BR" class="scroll-smooth" style="scroll-padding-top: 88px">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Restaurante &amp; Cozinha | Cardápio, Reservas e Delivery (Modelo FM
+      WebDev)
+    </title>
+    <meta
+      name="description"
+      content="Culinária autoral, pratos do dia, reservas de mesas e pedidos rápidos pelo WhatsApp."
+    />
+    <meta name="robots" content="noindex, nofollow" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS & Lucide Icons -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              display: ["Plus Jakarta Sans", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      body {
+        background-color: #0b0908;
+        color: #f5f2ee;
+      }
+
+      .hero-bistro-bg {
+        background:
+          radial-gradient(
+            circle at 80% 20%,
+            rgba(217, 119, 6, 0.16),
+            rgba(11, 9, 8, 0) 48%
+          ),
+          radial-gradient(
+            circle at 15% 15%,
+            rgba(180, 83, 9, 0.09),
+            rgba(11, 9, 8, 0) 50%
+          ),
+          linear-gradient(180deg, #120e0b 0%, #0b0908 100%);
+      }
+
+      .bistro-card {
+        background-color: #15110e;
+        border: 1px solid #2b231d;
+        transition:
+          border-color 0.2s ease,
+          transform 0.2s ease,
+          background-color 0.2s ease;
+      }
+
+      .bistro-card:hover {
+        border-color: rgba(245, 158, 11, 0.45);
+        background-color: #1b1612;
+        transform: translateY(-2px);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        .bistro-card,
+        .bistro-card:hover,
+        a,
+        button {
+          transition: none !important;
+          transform: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="antialiased selection:bg-amber-500 selection:text-stone-950">
+    <!-- Faixa Demonstrativa FM WebDev -->
+    <div
+      class="bg-stone-950 text-stone-300 text-xs py-2 px-4 border-b border-stone-800/90"
+    >
+      <div
+        class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2"
+      >
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+          <span
+            >Modelo Demonstrativo • Desenvolvido por
+            <strong class="text-white">FM WebDev</strong></span
+          >
+        </div>
+        <div class="flex items-center gap-4">
+          <a
+            href="index.html#modelos"
+            class="text-stone-400 hover:text-white transition-colors"
+            >Voltar ao Portfólio</a
+          >
+          <a
+            href="https://wa.me/5511933013125?text=Olá,%20vi%20o%20modelo%20de%20Restaurante%20e%20quero%20um%20site%20assim."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bg-amber-500 hover:bg-amber-400 text-stone-950 font-semibold px-3 py-1 rounded-md transition-colors"
+          >
+            Quero um site assim
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header
+      class="sticky top-0 z-40 bg-[#0B0908]/90 backdrop-blur-md border-b border-[#2B231D]"
+    >
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between"
+      >
+        <a href="#" class="flex items-center gap-3">
+          <div
+            class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center"
+          >
+            <i data-lucide="utensils" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <span
+              class="font-display text-lg font-extrabold tracking-tight text-white block leading-none"
+            >
+              Casa <span class="text-amber-400">Brasa &amp; Mesa</span>
+            </span>
+            <span class="text-[11px] text-stone-400 mt-0.5 block"
+              >Cozinha Contemporânea &amp; Grelhados</span
+            >
+          </div>
+        </a>
+
+        <nav
+          class="hidden md:flex items-center gap-7 text-sm font-medium text-stone-300"
+        >
+          <a href="#cardapio" class="hover:text-amber-400 transition-colors"
+            >Cardápio</a
+          >
+          <a href="#destaques" class="hover:text-amber-400 transition-colors"
+            >Destaques</a
+          >
+          <a href="#reservas" class="hover:text-amber-400 transition-colors"
+            >Reservas &amp; Local</a
+          >
+        </nav>
+
+        <a
+          href="https://wa.me/5511933013125?text=Olá,%20gostaria%20de%20fazer%20uma%20reserva%20ou%20pedir%20pelo%20cardápio."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="bg-amber-500 hover:bg-amber-400 text-stone-950 text-sm font-semibold px-4 py-2.5 rounded-xl transition-colors inline-flex items-center gap-2"
+        >
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span>Reservar / Pedir</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section
+      class="hero-bistro-bg pt-14 pb-20 md:pt-20 md:pb-24 px-4 sm:px-6 lg:px-8 border-b border-[#2B231D]"
+    >
+      <div
+        class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center"
+      >
+        <div class="lg:col-span-7">
+          <div
+            class="inline-flex items-center gap-2 bg-amber-500/10 border border-amber-500/25 text-amber-300 text-xs font-semibold px-3.5 py-1.5 rounded-full mb-6"
+          >
+            <i data-lucide="flame" class="w-3.5 h-3.5"></i>
+            <span
+              >Ingredientes frescos todos os dias • Almoço, jantar e
+              delivery</span
+            >
+          </div>
+
+          <h1
+            class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.08]"
+          >
+            Sabor marcante à mesa e
+            <span class="text-amber-400">pedido sem burocracia.</span>
+          </h1>
+
+          <p
+            class="mt-5 text-base sm:text-lg text-stone-300 max-w-2xl leading-relaxed"
+          >
+            Pratos preparados na hora, cortes na brasa, massas artesanais e
+            sobremesas da casa. Consulte o cardápio, reserve sua mesa ou faça
+            seu pedido direto no WhatsApp.
+          </p>
+
+          <div class="mt-8 flex flex-col sm:flex-row gap-3.5">
+            <a
+              href="https://wa.me/5511933013125?text=Olá,%20quero%20fazer%20um%20pedido%20ou%20reservar%20mesa%20no%20restaurante."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold px-6 py-3.5 rounded-xl transition-colors inline-flex items-center justify-center gap-2"
+            >
+              <i data-lucide="message-circle" class="w-5 h-5"></i>
+              <span>Pedir pelo WhatsApp</span>
+            </a>
+            <a
+              href="#cardapio"
+              class="bg-[#15110E] hover:bg-[#1E1814] border border-[#2B231D] text-white font-semibold px-6 py-3.5 rounded-xl transition-colors inline-flex items-center justify-center gap-2"
+            >
+              <span>Explorar Cardápio</span>
+              <i data-lucide="arrow-down" class="w-4 h-4 text-amber-400"></i>
+            </a>
+          </div>
+
+          <div
+            class="mt-10 pt-7 border-t border-[#2B231D] grid grid-cols-3 gap-4 sm:gap-6"
+          >
+            <div>
+              <span
+                class="font-display text-xl sm:text-2xl font-extrabold text-white block"
+                >Salão &amp; Delivery</span
+              >
+              <span class="text-xs text-stone-400"
+                >Retirada rápida ou entrega</span
+              >
+            </div>
+            <div>
+              <span
+                class="font-display text-xl sm:text-2xl font-extrabold text-white block"
+                >Pratos do Dia</span
+              >
+              <span class="text-xs text-stone-400"
+                >Opções executivas e à la carte</span
+              >
+            </div>
+            <div>
+              <span
+                class="font-display text-xl sm:text-2xl font-extrabold text-white block"
+                >Ter a Dom</span
+              >
+              <span class="text-xs text-stone-400">11h30 às 23h</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="bistro-card rounded-2xl overflow-hidden shadow-2xl">
+            <div class="h-56 sm:h-64 relative overflow-hidden bg-stone-900">
+              <img
+                src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&q=80&w=900"
+                alt="Prato principal grelhado servido à mesa"
+                class="w-full h-full object-cover"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-[#15110E] via-transparent to-transparent"
+              ></div>
+              <span
+                class="absolute top-3.5 left-3.5 bg-stone-950/90 border border-stone-800 text-amber-400 text-[11px] font-semibold px-3 py-1 rounded-full"
+              >
+                Sugestão do Chef
+              </span>
+            </div>
+
+            <div class="p-6 space-y-4">
+              <div
+                class="flex items-center justify-between border-b border-[#2B231D] pb-3.5"
+              >
+                <div>
+                  <p class="text-xs text-stone-400">Serve até 2 pessoas</p>
+                  <h2 class="font-display text-lg font-bold text-white">
+                    Ancho na Brasa &amp; Batatas
+                  </h2>
+                </div>
+                <span class="font-display text-xl font-extrabold text-amber-400"
+                  >R$ 98</span
+                >
+              </div>
+
+              <div class="space-y-2.5 text-xs text-stone-300">
+                <div class="flex items-center justify-between">
+                  <span class="text-stone-400">Acompanhamentos</span>
+                  <span>Batatas rústicas, farofa e vinagrete</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-stone-400">Preparo</span>
+                  <span>Ponto escolhido na hora do pedido</span>
+                </div>
+              </div>
+
+              <a
+                href="https://wa.me/5511933013125?text=Olá,%20gostaria%20de%20pedir%20o%20Ancho%20na%20Brasa%20&%20Batatas%20(R$%2098)."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full mt-2 bg-amber-500/15 hover:bg-amber-500 text-amber-300 hover:text-stone-950 border border-amber-500/30 font-semibold py-3 rounded-xl text-xs transition-colors flex items-center justify-center gap-2"
+              >
+                <span>Pedir este Prato</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cardápio em Destaque -->
+    <section id="cardapio" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="max-w-2xl mb-12">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-400"
+          >Cardápio Digital</span
+        >
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">
+          Pratos principais &amp; acompanhamentos
+        </h2>
+        <p class="text-stone-400 text-sm sm:text-base mt-2">
+          Clique em pedir para iniciar o atendimento no WhatsApp com o item
+          selecionado.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div
+          class="bistro-card rounded-2xl p-6 flex items-start justify-between gap-4"
+        >
+          <div>
+            <span
+              class="text-[11px] font-semibold uppercase tracking-wider text-amber-400"
+              >Carnes</span
+            >
+            <h3 class="font-display text-lg font-bold text-white mt-1">
+              Picanha na Brasa Completa
+            </h3>
+            <p class="text-xs sm:text-sm text-stone-400 mt-1">
+              Corte fatiado, arroz soltinho, feijão tropeiro, mandioca na
+              manteiga e molho da casa.
+            </p>
+          </div>
+          <div class="text-right flex-shrink-0">
+            <span
+              class="font-display text-lg font-extrabold text-amber-400 block"
+              >R$ 114</span
+            >
+            <a
+              href="https://wa.me/5511933013125?text=Olá,%20quero%20pedir%20Picanha%20na%20Brasa%20Completa%20(R$%20114)."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-xs font-semibold text-stone-200 hover:text-amber-400 underline mt-1 inline-block"
+              >Pedir</a
+            >
+          </div>
+        </div>
+
+        <div
+          class="bistro-card rounded-2xl p-6 flex items-start justify-between gap-4"
+        >
+          <div>
+            <span
+              class="text-[11px] font-semibold uppercase tracking-wider text-amber-400"
+              >Massas</span
+            >
+            <h3 class="font-display text-lg font-bold text-white mt-1">
+              Fettuccine ao Molho Alfredo &amp; Filé
+            </h3>
+            <p class="text-xs sm:text-sm text-stone-400 mt-1">
+              Massa fresca, creme de parmesão curado, ervas finas e tiras de
+              filé grelhado.
+            </p>
+          </div>
+          <div class="text-right flex-shrink-0">
+            <span
+              class="font-display text-lg font-extrabold text-amber-400 block"
+              >R$ 64</span
+            >
+            <a
+              href="https://wa.me/5511933013125?text=Olá,%20quero%20pedir%20Fettuccine%20ao%20Molho%20Alfredo%20(R$%2064)."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-xs font-semibold text-stone-200 hover:text-amber-400 underline mt-1 inline-block"
+              >Pedir</a
+            >
+          </div>
+        </div>
+
+        <div
+          class="bistro-card rounded-2xl p-6 flex items-start justify-between gap-4"
+        >
+          <div>
+            <span
+              class="text-[11px] font-semibold uppercase tracking-wider text-amber-400"
+              >Executivo</span
+            >
+            <h3 class="font-display text-lg font-bold text-white mt-1">
+              Frango Grelhado com Purê Trufado
+            </h3>
+            <p class="text-xs sm:text-sm text-stone-400 mt-1">
+              Filé de frango grelhado, purê cremoso de batata, legumes no vapor
+              e arroz.
+            </p>
+          </div>
+          <div class="text-right flex-shrink-0">
+            <span
+              class="font-display text-lg font-extrabold text-amber-400 block"
+              >R$ 42</span
+            >
+            <a
+              href="https://wa.me/5511933013125?text=Olá,%20quero%20pedir%20Frango%20Grelhado%20com%20Purê%20(R$%2042)."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-xs font-semibold text-stone-200 hover:text-amber-400 underline mt-1 inline-block"
+              >Pedir</a
+            >
+          </div>
+        </div>
+
+        <div
+          class="bistro-card rounded-2xl p-6 flex items-start justify-between gap-4"
+        >
+          <div>
+            <span
+              class="text-[11px] font-semibold uppercase tracking-wider text-amber-400"
+              >Sobremesa</span
+            >
+            <h3 class="font-display text-lg font-bold text-white mt-1">
+              Pudim de Leite Condensado da Casa
+            </h3>
+            <p class="text-xs sm:text-sm text-stone-400 mt-1">
+              Textura lisa, calda de caramelo tostado e toque sutil de baunilha.
+            </p>
+          </div>
+          <div class="text-right flex-shrink-0">
+            <span
+              class="font-display text-lg font-extrabold text-amber-400 block"
+              >R$ 22</span
+            >
+            <a
+              href="https://wa.me/5511933013125?text=Olá,%20quero%20pedir%20Pudim%20da%20Casa%20(R$%2022)."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-xs font-semibold text-stone-200 hover:text-amber-400 underline mt-1 inline-block"
+              >Pedir</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reservas e Localização -->
+    <section
+      id="reservas"
+      class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-[#2B231D]"
+    >
+      <div
+        class="bistro-card rounded-3xl p-8 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+      >
+        <div class="lg:col-span-7 space-y-4">
+          <span
+            class="text-xs font-bold uppercase tracking-wider text-amber-400"
+            >Reservas &amp; Funcionamento</span
+          >
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">
+            Venha viver a experiência ou peça em casa
+          </h2>
+          <p class="text-sm text-stone-300 leading-relaxed">
+            Para grupos, datas especiais ou pedidos de retirada rápida no
+            balcão, fale diretamente com a equipe pelo WhatsApp.
+          </p>
+          <div class="space-y-2.5 text-sm text-stone-300 pt-1">
+            <p class="flex items-center gap-2.5">
+              <i
+                data-lucide="map-pin"
+                class="w-4 h-4 text-amber-400 flex-shrink-0"
+              ></i>
+              Rua Marechal Deodoro, 520 — Centro, Diadema - SP
+            </p>
+            <p class="flex items-center gap-2.5">
+              <i
+                data-lucide="clock"
+                class="w-4 h-4 text-amber-400 flex-shrink-0"
+              ></i>
+              Terça a Domingo: 11h30 às 23h • Segunda: Fechado
+            </p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col gap-3">
+          <a
+            href="https://wa.me/5511933013125?text=Olá,%20gostaria%20de%20reservar%20mesa%20ou%20fazer%20um%20pedido."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold py-4 px-6 rounded-xl text-center transition-colors inline-flex items-center justify-center gap-2"
+          >
+            <i data-lucide="message-circle" class="w-5 h-5"></i> Falar com o
+            Restaurante
+          </a>
+          <a
+            href="index.html#modelos"
+            class="bg-stone-900 hover:bg-stone-800 border border-stone-800 text-stone-200 font-semibold py-3 px-6 rounded-xl text-center transition-colors text-xs"
+          >
+            Voltar para Modelos FM WebDev
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer
+      class="bg-[#080605] border-t border-[#2B231D] py-8 px-4 text-center text-xs text-stone-500"
+    >
+      <p>
+        <strong class="text-stone-300">Casa Brasa &amp; Mesa</strong> — Modelo
+        de demonstração desenvolvido por
+        <a href="index.html" class="text-amber-400 hover:underline">FM WebDev</a
+        >.
+      </p>
+    </footer>
+
+    <script>
+      lucide.createIcons();
+    </script>
+  </body>
+</html>
