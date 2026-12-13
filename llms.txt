@@ -14,6 +14,7 @@
 
 ## Projetos em Produção e Autorais
 - [EBM Ferragens](https://ebm-ferragens.vercel.app/): Site comercial para loja de ferragens e ferramentas com catálogo e contato via WhatsApp.
+- [TOŪ](https://tou-ecommerce.vercel.app/): Catálogo digital desenvolvido em React e TypeScript com vitrine de produtos e atendimento direto via WhatsApp.
 - [ContaCerta](https://contacerta-fmwebdev.vercel.app/): Portal autoral de calculadoras financeiras e trabalhistas.
 - [TempoCerto](https://tempo-certo-la4w.vercel.app/): Aplicação autoral de consulta de clima e planejamento.
 
