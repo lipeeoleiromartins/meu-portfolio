@@ -1,161 +1,331 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR" class="scroll-smooth">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Demonstração Interativa | App de Agendamento - FM WebDev</title>
-    <meta name="description" content="Teste na prática o funcionamento de um aplicativo de agendamento mobile desenvolvido pela FM WebDev.">
-    
-    <!-- Tailwind CSS & FontAwesome -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-</head>
-<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-blue-600 selection:text-white min-h-screen flex flex-col justify-between">
+    <meta
+      name="description"
+      content="Teste na prática o funcionamento de um aplicativo de agendamento mobile desenvolvido pela FM WebDev."
+    />
+    <meta name="robots" content="noindex, nofollow" />
 
-    <!-- Header Simples da Demo -->
-    <header class="bg-slate-950/80 backdrop-blur-md border-b border-slate-800/80 sticky top-0 z-50">
-        <div class="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between">
-            <div class="flex items-center gap-3 cursor-pointer" onclick="window.location.href='aplicativos.html'">
-                <i class="fa-solid fa-arrow-left text-slate-400 hover:text-white transition"></i>
-                <span class="text-sm font-semibold text-slate-300">Voltar para Planos</span>
-            </div>
-            <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Modo Demonstração</span>
-            </div>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS & Lucide Icons -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              display: ["Plus Jakarta Sans", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      body {
+        background-color: #05080f;
+        color: #f1f5f9;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        a,
+        button {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body
+    class="antialiased selection:bg-sky-500 selection:text-slate-950 min-h-screen flex flex-col justify-between"
+  >
+    <!-- Header da Demo -->
+    <header
+      class="bg-[#05080F]/90 backdrop-blur-md border-b border-[#192640] sticky top-0 z-50"
+    >
+      <div
+        class="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between"
+      >
+        <a
+          href="aplicativos.html"
+          class="flex items-center gap-2.5 text-sm font-semibold text-slate-300 hover:text-sky-400 transition-colors"
+        >
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          <span>Voltar para Aplicativos</span>
+        </a>
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span
+            class="text-xs font-bold uppercase tracking-wider text-emerald-400"
+            >Modo Demonstração</span
+          >
         </div>
+      </div>
     </header>
 
     <!-- Conteúdo Principal / Simulador de App -->
     <main class="max-w-md w-full mx-auto px-4 py-8 flex-grow">
-        
-        <!-- Cabeçalho do Estabelecimento Fictício -->
-        <div class="text-center mb-8">
-            <div class="w-20 h-20 bg-blue-600/20 border-2 border-blue-500 rounded-2xl mx-auto flex items-center justify-center text-blue-400 text-3xl shadow-lg mb-4">
-                <i class="fa-solid fa-scissors"></i>
-            </div>
-            <h1 class="text-2xl font-bold text-white">Barbearia & Estúdio Demo</h1>
-            <p class="text-slate-400 text-xs mt-1">Experimente agendar um horário como o seu cliente faria.</p>
+      <!-- Cabeçalho do Estabelecimento Demonstrativo -->
+      <div class="text-center mb-8">
+        <div
+          class="w-16 h-16 bg-sky-500/15 border border-sky-500/30 rounded-2xl mx-auto flex items-center justify-center text-sky-400 shadow-lg mb-4"
+        >
+          <i data-lucide="scissors" class="w-7 h-7"></i>
         </div>
+        <h1 class="font-display text-2xl font-extrabold text-white">
+          Barbearia &amp; Estúdio Demo
+        </h1>
+        <p class="text-slate-400 text-xs sm:text-sm mt-1">
+          Experimente agendar um horário como o seu cliente faria.
+        </p>
+      </div>
 
-        <!-- Passo a Passo do Agendamento (Simulador) -->
-        <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-2xl relative overflow-hidden">
-            
-            <form id="form-demo" onsubmit="event.preventDefault();" class="space-y-5">
-                
-                <!-- Escolha do Serviço -->
-                <div>
-                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">1. Escolha o Serviço</label>
-                    <select id="servico" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-200 focus:outline-none focus:border-blue-500 transition">
-                        <option value="" disabled selected>Selecione um serviço...</option>
-                        <option value="Corte Cabelo - R$ 40">Corte de Cabelo (30 min) - R$ 40</option>
-                        <option value="Barba Completa - R$ 30">Barba Completa (30 min) - R$ 30</option>
-                        <option value="Corte + Barba - R$ 60">Corte + Barba (45 min) - R$ 60</option>
-                    </select>
-                </div>
+      <!-- Simulador -->
+      <div
+        class="bg-[#0A1120] border border-[#192640] rounded-3xl p-6 shadow-2xl relative overflow-hidden"
+      >
+        <form
+          id="form-demo"
+          onsubmit="
+            event.preventDefault();
+            concluirAgendamento();
+          "
+          class="space-y-5"
+        >
+          <!-- Escolha do Serviço -->
+          <div>
+            <label
+              for="servico"
+              class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2"
+              >1. Escolha o Serviço</label
+            >
+            <select
+              id="servico"
+              required
+              class="w-full bg-[#05080F] border border-[#192640] rounded-xl px-4 py-3 text-sm text-slate-200 focus:outline-none focus:border-sky-400 transition-colors"
+            >
+              <option value="" disabled selected>
+                Selecione um serviço...
+              </option>
+              <option value="Corte de Cabelo (30 min) - R$ 40">
+                Corte de Cabelo (30 min) - R$ 40
+              </option>
+              <option value="Barba Completa (30 min) - R$ 30">
+                Barba Completa (30 min) - R$ 30
+              </option>
+              <option value="Corte + Barba (45 min) - R$ 60">
+                Corte + Barba (45 min) - R$ 60
+              </option>
+            </select>
+          </div>
 
-                <!-- Escolha do Profissional -->
-                <div>
-                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">2. Escolha o Profissional</label>
-                    <select id="profissional" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-200 focus:outline-none focus:border-blue-500 transition">
-                        <option value="" disabled selected>Selecione o profissional...</option>
-                        <option value="Carlos Silva">Carlos Silva</option>
-                        <option value="Marcos Vinicius">Marcos Vinicius</option>
-                    </select>
-                </div>
+          <!-- Escolha do Profissional -->
+          <div>
+            <label
+              for="profissional"
+              class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2"
+              >2. Escolha o Profissional</label
+            >
+            <select
+              id="profissional"
+              required
+              class="w-full bg-[#05080F] border border-[#192640] rounded-xl px-4 py-3 text-sm text-slate-200 focus:outline-none focus:border-sky-400 transition-colors"
+            >
+              <option value="" disabled selected>
+                Selecione o profissional...
+              </option>
+              <option value="Carlos Silva">Carlos Silva</option>
+              <option value="Marcos Vinicius">Marcos Vinicius</option>
+            </select>
+          </div>
 
-                <!-- Data e Hora -->
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">3. Data</label>
-                        <input type="date" id="data" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-3 text-sm text-slate-200 focus:outline-none focus:border-blue-500 transition">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">4. Horário</label>
-                        <select id="horario" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-3 text-sm text-slate-200 focus:outline-none focus:border-blue-500 transition">
-                            <option value="" disabled selected>Horário</option>
-                            <option value="09:00">09:00</option>
-                            <option value="10:30">10:30</option>
-                            <option value="14:00">14:00</option>
-                            <option value="16:30">16:30</option>
-                            <option value="18:00">18:00</option>
-                        </select>
-                    </div>
-                </div>
-
-                <!-- Nome do Cliente de Teste -->
-                <div>
-                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">O seu nome</label>
-                    <input type="text" id="nome" placeholder="Digite seu nome para o teste" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-200 focus:outline-none focus:border-blue-500 transition">
-                </div>
-
-                <!-- Botão de Ação -->
-                <button type="button" onclick="concluirAgendamentoForcado()" class="w-full py-4 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl text-center transition shadow-lg shadow-blue-600/30 flex items-center justify-center gap-2 mt-4 cursor-pointer">
-                    <i class="fa-solid fa-check-circle"></i> Confirmar Agendamento Teste
-                </button>
-            </form>
-
-            <!-- Ecrã de Sucesso (Oculto inicialmente) -->
-            <div id="sucesso-msg" class="hidden text-center py-8 space-y-4">
-                <div class="w-16 h-16 bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 rounded-full flex items-center justify-center text-3xl mx-auto">
-                    <i class="fa-solid fa-check"></i>
-                </div>
-                <h3 class="text-xl font-bold text-white">Agendamento Realizado!</h3>
-                <p class="text-slate-400 text-sm px-2">Viu como é simples e rápido para o seu cliente agendar sem ocupar o seu WhatsApp?</p>
-                
-                <div class="pt-4 space-y-3">
-                    <a href="aplicativos.html" class="block w-full py-3 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl text-center transition shadow-lg">
-                        Garantir Meu Aplicativo Agora
-                    </a>
-                    <button onclick="reiniciarDemo()" class="text-xs text-slate-400 hover:text-white underline cursor-pointer">
-                        Fazer outro teste
-                    </button>
-                </div>
+          <!-- Data e Hora -->
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label
+                for="data"
+                class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2"
+                >3. Data</label
+              >
+              <input
+                type="date"
+                id="data"
+                required
+                class="w-full bg-[#05080F] border border-[#192640] rounded-xl px-3 py-3 text-sm text-slate-200 focus:outline-none focus:border-sky-400 transition-colors"
+              />
             </div>
+            <div>
+              <label
+                for="horario"
+                class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2"
+                >4. Horário</label
+              >
+              <select
+                id="horario"
+                required
+                class="w-full bg-[#05080F] border border-[#192640] rounded-xl px-3 py-3 text-sm text-slate-200 focus:outline-none focus:border-sky-400 transition-colors"
+              >
+                <option value="" disabled selected>Horário</option>
+                <option value="09:00">09:00</option>
+                <option value="10:30">10:30</option>
+                <option value="14:00">14:00</option>
+                <option value="16:30">16:30</option>
+                <option value="18:00">18:00</option>
+              </select>
+            </div>
+          </div>
 
+          <!-- Nome do Cliente de Teste -->
+          <div>
+            <label
+              for="nome"
+              class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2"
+              >Seu nome</label
+            >
+            <input
+              type="text"
+              id="nome"
+              placeholder="Digite seu nome para o teste"
+              required
+              class="w-full bg-[#05080F] border border-[#192640] rounded-xl px-4 py-3 text-sm text-slate-200 placeholder-slate-600 focus:outline-none focus:border-sky-400 transition-colors"
+            />
+          </div>
+
+          <!-- Botão de Ação -->
+          <button
+            type="submit"
+            class="w-full py-4 bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold rounded-xl text-center transition-colors inline-flex items-center justify-center gap-2 mt-4 cursor-pointer"
+          >
+            <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+            <span>Confirmar Agendamento Teste</span>
+          </button>
+        </form>
+
+        <!-- Tela de Sucesso (Oculta inicialmente) -->
+        <div id="sucesso-msg" class="hidden text-center py-6 space-y-4">
+          <div
+            class="w-14 h-14 bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 rounded-full flex items-center justify-center mx-auto"
+          >
+            <i data-lucide="check" class="w-7 h-7"></i>
+          </div>
+          <h2 class="font-display text-xl font-bold text-white">
+            Agendamento Simulado!
+          </h2>
+          <p
+            id="resumo-teste"
+            class="text-slate-300 text-xs sm:text-sm bg-[#05080F] border border-[#192640] rounded-xl p-4 leading-relaxed"
+          ></p>
+          <p class="text-slate-400 text-xs px-2">
+            Viu como é simples e rápido para o seu cliente agendar sem ocupar o
+            seu WhatsApp?
+          </p>
+
+          <div class="pt-3 space-y-3">
+            <a
+              href="aplicativos.html#planos-app"
+              class="block w-full py-3.5 bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold rounded-xl text-center transition-colors"
+            >
+              Garantir Meu Aplicativo Agora
+            </a>
+            <button
+              type="button"
+              onclick="reiniciarDemo()"
+              class="text-xs text-slate-400 hover:text-white underline cursor-pointer"
+            >
+              Fazer outro teste
+            </button>
+          </div>
         </div>
+      </div>
     </main>
 
-    <!-- Footer da Demo -->
-    <footer class="py-6 text-center text-slate-600 text-xs">
-        Demonstração desenvolvida por <span class="text-slate-400 font-semibold">FM WebDev</span> &copy; 2026
+    <!-- Rodapé da Demo -->
+    <footer
+      class="py-6 text-center text-slate-500 text-xs border-t border-[#192640]/60"
+    >
+      Demonstração desenvolvida por
+      <a
+        href="index.html"
+        class="text-slate-300 hover:text-sky-400 font-semibold"
+        >FM WebDev</a
+      >
+      &copy; 2026
     </footer>
 
-    <!-- Script de Simulação Forçada -->
     <script>
-        function concluirAgendamentoForcado() {
-            // Valida se os campos obrigatórios estão preenchidos antes de avançar
-            const servico = document.getElementById('servico').value;
-            const profissional = document.getElementById('profissional').value;
-            const data = document.getElementById('data').value;
-            const horario = document.getElementById('horario').value;
-            const nome = document.getElementById('nome').value;
+      lucide.createIcons();
 
-            if (!servico || !profissional || !data || !horario || !nome) {
-                alert('Por favor, preencha todos os campos do agendamento para testar.');
-                return;
-            }
+      const inputData = document.getElementById("data");
+      if (inputData) {
+        const hoje = new Date();
+        const ano = hoje.getFullYear();
+        const mes = String(hoje.getMonth() + 1).padStart(2, "0");
+        const dia = String(hoje.getDate()).padStart(2, "0");
+        const dataFormatadaInput = `${ano}-${mes}-${dia}`;
+        inputData.min = dataFormatadaInput;
+        inputData.value = dataFormatadaInput;
+      }
 
-            // Esconde o formulário e mostra o sucesso sem recarregar ou abrir links externos
-            const form = document.getElementById('form-demo');
-            const sucesso = document.getElementById('sucesso-msg');
-            
-            if (form && sucesso) {
-                form.style.display = 'none';
-                sucesso.classList.remove('hidden');
-            }
+      function formatarDataBR(dataISO) {
+        if (!dataISO || !dataISO.includes("-")) return dataISO;
+        const [ano, mes, dia] = dataISO.split("-");
+        return `${dia}/${mes}/${ano}`;
+      }
+
+      function concluirAgendamento() {
+        const servico = document.getElementById("servico").value;
+        const profissional = document.getElementById("profissional").value;
+        const data = document.getElementById("data").value;
+        const horario = document.getElementById("horario").value;
+        const nome = document.getElementById("nome").value.trim();
+
+        if (!servico || !profissional || !data || !horario || !nome) {
+          alert(
+            "Por favor, preencha todos os campos do agendamento para testar.",
+          );
+          return;
         }
 
-        function reiniciarDemo() {
-            const form = document.getElementById('form-demo');
-            const sucesso = document.getElementById('sucesso-msg');
-            
-            if (form && sucesso) {
-                form.reset();
-                sucesso.classList.add('hidden');
-                form.style.display = 'block';
-            }
+        const resumo = document.getElementById("resumo-teste");
+        if (resumo) {
+          resumo.textContent = `Cliente: ${nome} • Serviço: ${servico} • Profissional: ${profissional} • Data: ${formatarDataBR(data)} às ${horario}`;
         }
+
+        const form = document.getElementById("form-demo");
+        const sucesso = document.getElementById("sucesso-msg");
+
+        if (form && sucesso) {
+          form.classList.add("hidden");
+          sucesso.classList.remove("hidden");
+        }
+      }
+
+      function reiniciarDemo() {
+        const form = document.getElementById("form-demo");
+        const sucesso = document.getElementById("sucesso-msg");
+
+        if (form && sucesso) {
+          form.reset();
+          if (inputData && inputData.min) {
+            inputData.value = inputData.min;
+          }
+          sucesso.classList.add("hidden");
+          form.classList.remove("hidden");
+        }
+      }
     </script>
-</body>
+  </body>
 </html>
