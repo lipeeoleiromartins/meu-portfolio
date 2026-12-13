@@ -1,11 +1,33 @@
 # FM WebDev
 
-> Desenvolvimento de sites profissionais, landing pages e aplicativos mobile para negócios locais.
+> Desenvolvimento de sites profissionais, landing pages, aplicações web e aplicativos mobile para negócios locais em Diadema e região.
 
 ## Serviços Principais
 - Pacote Essencial (Landing page de alta conversão, pagamento único)
 - Parceria Total (Criação de site inclusa + manutenções ilimitadas e suporte por R$ 100/mês + R$ 300 setup)
 
-## Contacto
+## Páginas do Portfólio
+- [Portfólio Principal](https://meu-portfolio-red-psi.vercel.app/): Apresentação da FM WebDev, diferenciais, projetos e planos.
+- [Aplicativos](https://meu-portfolio-red-psi.vercel.app/aplicativos.html): Projetos e demonstrações de aplicativos web e mobile.
+- [Demonstração de Aplicativo](https://meu-portfolio-red-psi.vercel.app/demo-app.html): Exemplo interativo de aplicativo.
+- [Termos de Uso e Privacidade](https://meu-portfolio-red-psi.vercel.app/termos.html): Condições de uso e informações institucionais.
+
+## Projetos em Produção e Autorais
+- [EBM Ferragens](https://ebm-ferragens.vercel.app/): Site comercial para loja de ferragens e ferramentas com catálogo e contato via WhatsApp.
+- [ContaCerta](https://contacerta-fmwebdev.vercel.app/): Portal autoral de calculadoras financeiras e trabalhistas.
+- [TempoCerto](https://tempo-certo-la4w.vercel.app/): Aplicação autoral de consulta de clima e planejamento.
+
+## Modelos Demonstrativos por Segmento
+- [Barbearia & Estilo](https://meu-portfolio-red-psi.vercel.app/barbearia.html): Tabela de preços, cortes, combos e agendamento via WhatsApp.
+- [Oficina & Mecânica](https://meu-portfolio-red-psi.vercel.app/oficina.html): Diagnóstico automotivo, serviços mecânicos e orçamento rápido.
+- [Clínica Veterinária & Pet](https://meu-portfolio-red-psi.vercel.app/veterinaria.html): Especialidades clínicas, vacinação, banho e tosa e agendamento.
+- [Restaurante & Cozinha](https://meu-portfolio-red-psi.vercel.app/restaurante.html): Cardápio digital, sugestão da casa, reservas e pedidos.
+- [Padaria & Confeitaria](https://meu-portfolio-red-psi.vercel.app/padaria.html): Vitrine de pães, cafeteria e encomendas sob medida.
+- [Farmácia & Saúde](https://meu-portfolio-red-psi.vercel.app/farmacia.html): Cotação de medicamentos, envio de receita e entrega rápida.
+- [Clínica de Estética](https://meu-portfolio-red-psi.vercel.app/estetica.html): Protocolos faciais, corporais e agendamento de avaliação.
+- [Estética Automotiva & Lava Rápido](https://meu-portfolio-red-psi.vercel.app/estetica-automotiva.html): Lavagem detalhada, higienização interna, polimento e agendamento.
+
+## Contato
 - WhatsApp: +55 11 93301-3125
+- Instagram: https://www.instagram.com/fm.webdev/
 - Localização: Diadema, São Paulo, Brasil
