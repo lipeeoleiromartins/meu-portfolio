@@ -1,422 +1,883 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth" style="scroll-padding-top: 90px;">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
+<!doctype html>
+<html lang="pt-BR" class="scroll-smooth" style="scroll-padding-top: 88px">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <!-- SEO Principal -->
-    <title>FM WebDev | Aplicativos de Agendamento e MVPs para Negócios Locais</title>
-    <meta name="description" content="Transforme o seu negócio com um aplicativo mobile próprio. Sistema de agendamento automático, fidelização e notificações push para barbearias, salões e comércios locais.">
-    <meta name="keywords" content="aplicativo para comercio, app de agendamento, sistema para negocios locais, desenvolvimento de apps, FM WebDev">
-    <meta name="author" content="Felipe Martins">
+    <title>
+      FM WebDev | Aplicativos de Agendamento e Sistemas Web para Negócios Locais
+    </title>
+    <meta
+      name="description"
+      content="Transforme o seu negócio com um aplicativo próprio ou sistema web sob medida. Agendamento automático, painel gestor e ferramentas para comércios locais."
+    />
+    <meta
+      name="keywords"
+      content="aplicativo para comercio, app de agendamento, sistema para negocios locais, desenvolvimento de apps, FM WebDev, Diadema"
+    />
+    <meta name="author" content="Felipe Martins - FM WebDev" />
 
     <!-- Tag Canonical -->
-    <link rel="canonical" href="https://meu-portfolio-red-psi.vercel.app/aplicativos.html">
+    <link
+      rel="canonical"
+      href="https://meu-portfolio-red-psi.vercel.app/aplicativos.html"
+    />
 
     <!-- Open Graph / Redes Sociais -->
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="FM WebDev | Aplicativos Mobile para Negócios Locais">
-    <meta property="og:description" content="Tenha um aplicativo de agendamento próprio para o seu estabelecimento comercial.">
-    <meta property="og:url" content="https://meu-portfolio-red-psi.vercel.app/aplicativos.html">
-    <meta property="og:image" content="logo.jpg">
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="FM WebDev | Aplicativos e Sistemas Web para Negócios Locais"
+    />
+    <meta
+      property="og:description"
+      content="Tenha um aplicativo de agendamento próprio ou sistema web sob medida para o seu estabelecimento comercial."
+    />
+    <meta
+      property="og:url"
+      content="https://meu-portfolio-red-psi.vercel.app/aplicativos.html"
+    />
+    <meta
+      property="og:image"
+      content="https://meu-portfolio-red-psi.vercel.app/logo.jpg"
+    />
 
-    <!-- Schema.org em JSON-LD (Dados Estruturados Corrigidos) -->
+    <!-- Schema.org em JSON-LD -->
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "App de Agendamento FM WebDev",
-      "operatingSystem": "ALL",
-      "applicationCategory": "BusinessApplication",
-      "offers": {
-        "@type": "AggregateOffer",
-        "priceCurrency": "BRL",
-        "lowPrice": "200.00",
-        "highPrice": "650.00"
-      },
-      "description": "Aplicativo mobile focado em agendamentos automatizados e gestão para comércios locais."
-    }
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "App de Agendamento FM WebDev",
+        "operatingSystem": "ALL",
+        "applicationCategory": "BusinessApplication",
+        "offers": {
+          "@type": "AggregateOffer",
+          "priceCurrency": "BRL",
+          "lowPrice": "200.00",
+          "highPrice": "650.00"
+        },
+        "description": "Aplicativo e sistema web focado em agendamentos automatizados e gestão para comércios locais."
+      }
     </script>
 
-    <!-- Tailwind CSS, FontAwesome & Alpine.js -->
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS & Lucide Icons -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
 
-    <!-- Estilos de Alta Interatividade e Textura Tech (FM WebDev) -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              display: ["Plus Jakarta Sans", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
     <style>
-        /* Força absoluta do fundo tecnológico em camadas */
-        html, body {
-            background-color: #0b0f17 !important;
-            background-image: 
-                radial-gradient(circle at center, rgba(15, 23, 42, 0.85), #0b0f17),
-                url('https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1920&auto=format&fit=crop') !important;
-            background-repeat: no-repeat !important;
-            background-position: center top !important;
-            background-size: cover !important;
-            background-attachment: fixed !important;
-            color: #F8FAFC !important;
+      body {
+        background-color: #05080f;
+        color: #f1f5f9;
+      }
+
+      .hero-app-bg {
+        background:
+          radial-gradient(
+            ellipse 75% 55% at 50% 10%,
+            rgba(14, 165, 233, 0.14),
+            rgba(5, 8, 15, 0) 70%
+          ),
+          linear-gradient(180deg, #070d1a 0%, #05080f 100%);
+      }
+
+      .card-studio {
+        background-color: rgba(10, 17, 32, 0.92);
+        border: 1px solid #192640;
+        transition:
+          border-color 0.25s ease,
+          transform 0.25s ease,
+          background-color 0.25s ease;
+      }
+
+      .card-studio:hover {
+        border-color: rgba(56, 189, 248, 0.45);
+        background-color: #0d1629;
+        transform: translateY(-3px);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
         }
 
-        /* Efeito Neon e Elevação nos Cards ao passar o rato */
-        div.bg-slate-900, div[class*="rounded-2xl"], div[class*="border"] {
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        .card-studio,
+        .card-studio:hover,
+        a,
+        button {
+          transition: none !important;
+          transform: none !important;
         }
-
-        div.bg-slate-900:hover, div[class*="rounded-2xl"]:hover {
-            border-color: #00E5FF !important;
-            box-shadow: 0 12px 35px -10px rgba(0, 229, 255, 0.3) !important;
-            transform: translateY(-4px) !important;
-        }
-
-        /* Micro-interações nos Botões */
-        a[class*="bg-blue"], button, a[class*="bg-emerald"] {
-            transition: all 0.2s ease-in-out !important;
-        }
-
-        a[class*="bg-blue"]:hover, button:hover, a[class*="bg-emerald"]:hover {
-            transform: scale(1.02) !important;
-            box-shadow: 0 0 20px rgba(0, 229, 255, 0.4) !important;
-        }
+      }
     </style>
-</head>
-<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-blue-600 selection:text-white relative overflow-x-hidden">
-
-    <!-- Efeito de Luz de Fundo Decorativo -->
-    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-blue-600/10 blur-[140px] rounded-full pointer-events-none -z-10"></div>
-
+  </head>
+  <body
+    class="antialiased selection:bg-sky-500 selection:text-white relative overflow-x-hidden"
+  >
     <!-- Header / Menu Fixo -->
-    <header class="fixed top-0 left-0 w-full z-50 bg-slate-950/80 backdrop-blur-md border-b border-slate-800/80 transition-all">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <div class="flex items-center gap-3 group cursor-pointer" onclick="window.location.href='index.html'">
-                <img src="logo.jpg" alt="Logo FM WebDev" class="w-10 h-10 rounded-xl object-cover border border-slate-700 shadow-md group-hover:border-blue-500 transition-colors">
-                <span class="text-xl font-bold tracking-tight text-white">FM <span class="text-blue-500 group-hover:text-blue-400 transition-colors">WebDev</span></span>
-            </div>
-            
-            <!-- Menu para Computador -->
-            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
-                <a href="index.html" class="hover:text-blue-400 transition-colors">Início (Sites)</a>
-                <a href="#modelo-exemplo" class="hover:text-blue-400 transition-colors">Modelo Exemplo</a>
-                <a href="#planos-app" class="hover:text-blue-400 transition-colors">Planos & Investimento</a>
-                <a href="#faq" class="hover:text-blue-400 transition-colors">FAQ</a>
-            </nav>
+    <header
+      class="fixed top-0 left-0 w-full z-50 bg-[#05080F]/85 backdrop-blur-md border-b border-[#192640]/80"
+    >
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between"
+      >
+        <a
+          href="index.html"
+          class="flex items-center gap-3 group flex-shrink-0"
+        >
+          <img
+            src="logo.jpg"
+            alt="Logo FM WebDev"
+            class="w-10 h-10 rounded-xl object-cover border border-[#192640] group-hover:border-sky-400/60 transition-colors"
+          />
+          <div class="flex flex-col">
+            <span
+              class="font-display text-lg font-extrabold tracking-tight text-white leading-none"
+            >
+              FM <span class="text-sky-400">WebDev</span>
+            </span>
+            <span class="text-[11px] text-slate-400 tracking-wide mt-0.5"
+              >Apps &amp; Sistemas</span
+            >
+          </div>
+        </a>
 
-            <div class="hidden md:flex items-center gap-4">
-                <a href="https://wa.me/5511933013125?text=Olá,%20gostaria%20de%20saber%20mais%20sobre%20o%20desenvolvimento%20de%20aplicativos." target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold px-4 py-2.5 rounded-full shadow-lg shadow-emerald-900/30 transition-all duration-300 hover:scale-105 flex items-center gap-2">
-                    <i class="fa-brands fa-whatsapp text-base"></i> Falar no WhatsApp
-                </a>
-            </div>
+        <!-- Menu Desktop -->
+        <nav
+          class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300"
+        >
+          <a href="index.html" class="hover:text-white transition-colors"
+            >Início (Sites)</a
+          >
+          <a href="#modelo-exemplo" class="hover:text-white transition-colors"
+            >App Agendamento</a
+          >
+          <a href="#web-apps" class="hover:text-white transition-colors"
+            >Apps no Ar</a
+          >
+          <a href="#planos-app" class="hover:text-white transition-colors"
+            >Planos</a
+          >
+          <a href="#faq" class="hover:text-white transition-colors">Dúvidas</a>
+        </nav>
 
-            <!-- Botão do Menu Hambúrguer (Apenas Telemóvel) -->
-            <div class="flex items-center md:hidden">
-                <button id="menu-btn" aria-label="Abrir Menu" aria-expanded="false" class="text-slate-300 hover:text-white text-2xl p-2 focus:outline-none">
-                    <i class="fa-solid fa-bars" id="menu-icon"></i>
-                </button>
-            </div>
+        <!-- Ações Header -->
+        <div class="hidden md:flex items-center gap-3">
+          <a
+            href="https://www.instagram.com/fm.webdev/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-slate-400 hover:text-sky-400 transition-colors p-2 rounded-lg hover:bg-white/5"
+            aria-label="Instagram FM WebDev"
+          >
+            <i data-lucide="instagram" class="w-5 h-5"></i>
+          </a>
+          <a
+            href="https://wa.me/5511933013125?text=Olá,%20gostaria%20de%20saber%20mais%20sobre%20o%20desenvolvimento%20de%20aplicativos."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bg-sky-500 hover:bg-sky-400 text-slate-950 text-sm font-semibold px-4 py-2.5 rounded-xl transition-colors inline-flex items-center gap-2"
+          >
+            <i data-lucide="message-circle" class="w-4 h-4"></i> Falar no
+            WhatsApp
+          </a>
         </div>
 
-        <!-- Menu Dropdown Mobile (Telemóvel) -->
-        <div id="mobile-menu" class="hidden md:hidden bg-slate-950/95 border-b border-slate-800 px-6 py-6 space-y-4 shadow-2xl backdrop-blur-xl">
-            <a href="index.html" class="mobile-link block text-base font-medium text-slate-300 hover:text-blue-400 transition-colors">Início (Sites)</a>
-            <a href="#modelo-exemplo" class="mobile-link block text-base font-medium text-slate-300 hover:text-blue-400 transition-colors">Modelo Exemplo</a>
-            <a href="#planos-app" class="mobile-link block text-base font-medium text-slate-300 hover:text-blue-400 transition-colors">Planos & Investimento</a>
-            <a href="#faq" class="mobile-link block text-base font-medium text-slate-300 hover:text-blue-400 transition-colors">FAQ</a>
-            
-            <div class="pt-4 border-t border-slate-800 flex flex-col gap-3">
-                <a href="https://wa.me/5511933013125?text=Olá,%20gostaria%20de%20saber%20mais%20sobre%20o%20desenvolvimento%20de%20aplicativos." target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold px-4 py-3 rounded-xl text-center shadow-lg shadow-emerald-900/30 flex items-center justify-center gap-2">
-                    <i class="fa-brands fa-whatsapp text-base"></i> Falar no WhatsApp
-                </a>
-            </div>
+        <!-- Botão Mobile -->
+        <button
+          id="menu-btn"
+          aria-label="Abrir Menu"
+          aria-expanded="false"
+          class="md:hidden text-slate-300 hover:text-white p-2 focus:outline-none"
+        >
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+
+      <!-- Menu Mobile -->
+      <div
+        id="mobile-menu"
+        class="hidden md:hidden bg-[#0A1120] border-b border-[#192640] px-5 py-5 space-y-3 shadow-2xl"
+      >
+        <a
+          href="index.html"
+          class="mobile-link block text-sm font-medium text-slate-300 hover:text-sky-400 py-1.5"
+          >Início (Sites)</a
+        >
+        <a
+          href="#modelo-exemplo"
+          class="mobile-link block text-sm font-medium text-slate-300 hover:text-sky-400 py-1.5"
+          >App Agendamento</a
+        >
+        <a
+          href="#web-apps"
+          class="mobile-link block text-sm font-medium text-slate-300 hover:text-sky-400 py-1.5"
+          >Apps no Ar</a
+        >
+        <a
+          href="#planos-app"
+          class="mobile-link block text-sm font-medium text-slate-300 hover:text-sky-400 py-1.5"
+          >Planos</a
+        >
+        <a
+          href="#faq"
+          class="mobile-link block text-sm font-medium text-slate-300 hover:text-sky-400 py-1.5"
+          >Dúvidas</a
+        >
+
+        <div class="pt-3 border-t border-[#192640] flex items-center gap-3">
+          <a
+            href="https://www.instagram.com/fm.webdev/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="p-2.5 rounded-xl border border-[#192640] text-slate-300 hover:text-white"
+          >
+            <i data-lucide="instagram" class="w-5 h-5"></i>
+          </a>
+          <a
+            href="https://wa.me/5511933013125?text=Olá,%20gostaria%20de%20saber%20mais%20sobre%20o%20desenvolvimento%20de%20aplicativos."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex-1 bg-sky-500 hover:bg-sky-400 text-slate-950 text-sm font-semibold px-4 py-2.5 rounded-xl flex items-center justify-center gap-2"
+          >
+            <i data-lucide="message-circle" class="w-4 h-4"></i> Falar no
+            WhatsApp
+          </a>
         </div>
+      </div>
     </header>
 
-    <!-- Botão Flutuante do WhatsApp -->
-    <a href="https://wa.me/5511933013125?text=Olá,%20vim%20pela%20página%20de%20apps%20e%20quero%20um%20orçamento." target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp" class="fixed bottom-6 right-6 z-50 bg-emerald-600 hover:bg-emerald-500 text-white w-14 h-14 rounded-full flex items-center justify-center text-2xl shadow-2xl shadow-emerald-900/60 transition-all duration-300 hover:scale-110 hover:shadow-emerald-500/50">
-        <i class="fa-brands fa-whatsapp"></i>
+    <!-- Botão Flutuante WhatsApp -->
+    <a
+      href="https://wa.me/5511933013125?text=Olá,%20vim%20pela%20página%20de%20apps%20e%20quero%20um%20orçamento."
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Falar no WhatsApp"
+      class="fixed bottom-6 right-6 z-50 bg-emerald-500 hover:bg-emerald-400 text-slate-950 p-3.5 rounded-full flex items-center justify-center shadow-lg shadow-emerald-950/80 transition-transform hover:scale-105"
+    >
+      <i data-lucide="message-circle" class="w-6 h-6 stroke-[2.2]"></i>
     </a>
 
-    <!-- Hero Section de Aplicativos -->
-    <section class="pt-32 pb-16 md:pt-44 md:pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center relative">
-        <div class="inline-block bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-semibold px-3.5 py-1.5 rounded-full uppercase tracking-wider mb-6 shadow-inner">
-            Mobilidade para Comércios e Serviços
+    <!-- Hero Section -->
+    <section
+      class="hero-app-bg pt-32 pb-20 md:pt-44 md:pb-24 px-4 sm:px-6 lg:px-8 border-b border-[#192640]/70"
+    >
+      <div class="max-w-6xl mx-auto text-center">
+        <div
+          class="inline-flex items-center gap-2 bg-[#0A1120]/95 border border-[#192640] text-slate-300 text-xs font-medium px-3.5 py-1.5 rounded-full mb-7"
+        >
+          <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+          <span
+            >Aplicativos &amp; Sistemas Web • Mobilidade para Negócios
+            Locais</span
+          >
         </div>
-        
-        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white max-w-4xl mx-auto leading-tight">
-            Aplicativos de Agendamento para <span class="bg-gradient-to-r from-blue-400 to-blue-600 bg-clip-text text-transparent">Negócios Locais</span>
+
+        <h1
+          class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white max-w-4xl mx-auto leading-[1.12]"
+        >
+          Aplicativos de Agendamento e
+          <span class="text-sky-400">Sistemas Web Sob Medida.</span>
         </h1>
-        
-        <p class="mt-6 text-lg sm:text-xl text-slate-400 max-w-2xl mx-auto font-normal leading-relaxed">
-            Elimine planilhas e o WhatsApp manual. Tenha um aplicativo exclusivo com a sua marca para automatizar agendamentos, gerir equipas e fidelizar clientes.
+
+        <p
+          class="mt-6 text-base sm:text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed"
+        >
+          Elimine planilhas e o atendimento manual repetitivo. Tenha um
+          aplicativo exclusivo com a sua marca para automatizar horários,
+          organizar sua equipe e atender direto pelo celular.
         </p>
 
-        <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a href="#modelo-exemplo" class="w-full sm:w-auto bg-blue-600 hover:bg-blue-500 text-white font-semibold px-8 py-4 rounded-xl shadow-lg shadow-blue-600/30 transition-all duration-300 hover:scale-105 flex items-center justify-center gap-2">
-                Ver Modelo Demonstrativo <i class="fa-solid fa-arrow-down text-sm"></i>
-            </a>
-            <a href="index.html" class="w-full sm:w-auto bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-white font-semibold px-8 py-4 rounded-xl transition-all duration-300 hover:border-slate-600 flex items-center justify-center gap-2">
-                <i class="fa-solid fa-globe"></i> Ver Nossos Sites
-            </a>
+        <div
+          class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4"
+        >
+          <a
+            href="demo-app.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full sm:w-auto bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold px-7 py-3.5 rounded-xl transition-colors inline-flex items-center justify-center gap-2"
+          >
+            Testar App Demonstrativo
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+          </a>
+          <a
+            href="index.html"
+            class="w-full sm:w-auto bg-[#0A1120]/95 hover:bg-[#101B32] border border-[#192640] text-white font-semibold px-7 py-3.5 rounded-xl transition-colors inline-flex items-center justify-center gap-2"
+          >
+            <i data-lucide="globe" class="w-4 h-4 text-sky-400"></i> Ver Sites
+            &amp; Modelos
+          </a>
         </div>
+      </div>
     </section>
 
-    <!-- Secção Exemplo Demonstrativo (Ex: Barbearia/Salão) -->
-    <section id="modelo-exemplo" class="py-20 bg-slate-900/30 border-t border-slate-900/85">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full">Exemplo Prático Disponível</span>
-                <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white mt-3">Modelo Base de Agendamento</h2>
-                <p class="mt-3 text-slate-400 text-base sm:text-lg">Aplicável a barbearias, salões de beleza, clínicas, estúdios e prestadores de serviços em geral.</p>
+    <!-- Seção Modelo Base de Agendamento -->
+    <section
+      id="modelo-exemplo"
+      class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto"
+    >
+      <div class="max-w-2xl mb-14">
+        <span
+          class="text-xs font-semibold uppercase tracking-wider text-emerald-400"
+          >Exemplo Prático Disponível</span
+        >
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">
+          Modelo Base de Agendamento
+        </h2>
+        <p class="mt-2 text-slate-400 text-base">
+          Aplicável a barbearias, salões de beleza, clínicas, estética
+          automotiva e prestadores de serviços em geral.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="card-studio rounded-2xl p-6">
+            <div class="flex items-start gap-4">
+              <div
+                class="w-11 h-11 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 flex-shrink-0"
+              >
+                <i data-lucide="calendar-check" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-display text-lg font-bold text-white mb-1">
+                  Agenda Autônoma 24/7
+                </h3>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                  O cliente escolhe o profissional, o serviço e o horário
+                  disponível diretamente pelo celular, sem ocupar o seu tempo
+                  respondendo mensagens básicas.
+                </p>
+              </div>
             </div>
+          </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-                <div class="space-y-6">
-                    <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 shadow-xl">
-                        <div class="flex items-start gap-4">
-                            <div class="w-10 h-10 rounded-xl bg-blue-600/10 border border-blue-500/20 flex items-center justify-center text-blue-400 flex-shrink-0 mt-1">
-                                <i class="fa-solid fa-calendar-check"></i>
-                            </div>
-                            <div>
-                                <h3 class="text-lg font-bold text-white mb-1">Agenda Autónoma 24/7</h3>
-                                <p class="text-slate-400 text-sm">O cliente escolhe o profissional, o serviço e o horário disponível diretamente pelo telemóvel, sem ocupar o seu tempo no chat.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 shadow-xl">
-                        <div class="flex items-start gap-4">
-                            <div class="w-10 h-10 rounded-xl bg-blue-600/10 border border-blue-500/20 flex items-center justify-center text-blue-400 flex-shrink-0 mt-1">
-                                <i class="fa-solid fa-bell"></i>
-                            </div>
-                            <div>
-                                <h3 class="text-lg font-bold text-white mb-1">Lembretes & Avisos</h3>
-                                <p class="text-slate-400 text-sm">Reduza as faltas e os esquecimentos com notificações inteligentes enviadas diretamente aos seus clientes.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 shadow-xl">
-                        <div class="flex items-start gap-4">
-                            <div class="w-10 h-10 rounded-xl bg-blue-600/10 border border-blue-500/20 flex items-center justify-center text-blue-400 flex-shrink-0 mt-1">
-                                <i class="fa-solid fa-chart-line"></i>
-                            </div>
-                            <div>
-                                <h3 class="text-lg font-bold text-white mb-1">Painel Administrativo Completo</h3>
-                                <p class="text-slate-400 text-sm">Controle de caixa, faturamento diário, gestão de profissionais e serviços na palma da mão.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card Demonstrativo -->
-                <div class="bg-gradient-to-br from-slate-900 to-slate-950 border-2 border-blue-600/60 rounded-3xl p-8 shadow-2xl relative h-full flex flex-col">
-                    <div class="absolute -top-3.5 right-8 bg-blue-600 text-white text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full shadow-md">
-                        Base Customizável
-                    </div>
-                    <h3 class="text-2xl font-bold text-white mb-3">App Agendamento Pro</h3>
-                    <p class="text-slate-400 text-sm mb-6 flex-grow">Estrutura pronta para adaptar à identidade visual e às regras específicas do seu comércio.</p>
-                    
-                    <ul class="space-y-3 text-slate-300 text-sm mb-8">
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Logótipo e cores do seu negócio</li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Painel web gestor + App mobile cliente</li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Suporte total e atualizações contínuas</li>
-                    </ul>
-
-                    <a href="demo-app.html" target="_blank" rel="noopener noreferrer" class="block w-full py-3.5 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl text-center transition shadow-lg shadow-blue-600/30 mt-auto">
-                        Quero Ver Demonstração
-                    </a>
-                </div>
+          <div class="card-studio rounded-2xl p-6">
+            <div class="flex items-start gap-4">
+              <div
+                class="w-11 h-11 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 flex-shrink-0"
+              >
+                <i data-lucide="bell-ring" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-display text-lg font-bold text-white mb-1">
+                  Confirmação &amp; Lembretes
+                </h3>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                  Reduza faltas e esquecimentos com confirmação rápida e
+                  organização clara da agenda do dia.
+                </p>
+              </div>
             </div>
+          </div>
+
+          <div class="card-studio rounded-2xl p-6">
+            <div class="flex items-start gap-4">
+              <div
+                class="w-11 h-11 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 flex-shrink-0"
+              >
+                <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-display text-lg font-bold text-white mb-1">
+                  Painel Administrativo Completo
+                </h3>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                  Controle de horários, faturamento diário, gestão de
+                  profissionais e serviços na palma da mão.
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
+
+        <!-- Card Demonstrativo -->
+        <div
+          class="lg:col-span-5 bg-[#0A1120] border-2 border-sky-500 rounded-2xl p-8 relative flex flex-col justify-between shadow-xl"
+        >
+          <div
+            class="absolute -top-3.5 right-6 bg-sky-500 text-slate-950 text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full"
+          >
+            Base Customizável
+          </div>
+
+          <div>
+            <span
+              class="text-xs font-semibold uppercase tracking-wider text-sky-400"
+              >Aplicativo &amp; Painel</span
+            >
+            <h3 class="font-display text-2xl font-bold text-white mt-2 mb-3">
+              App Agendamento Pro
+            </h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-6">
+              Estrutura pronta para adaptar à identidade visual e às regras
+              específicas do seu comércio.
+            </p>
+
+            <ul class="space-y-3.5 text-slate-300 text-sm mb-8">
+              <li class="flex items-center gap-3">
+                <i
+                  data-lucide="check"
+                  class="w-4 h-4 text-sky-400 flex-shrink-0"
+                ></i>
+                Logotipo e cores do seu negócio
+              </li>
+              <li class="flex items-center gap-3">
+                <i
+                  data-lucide="check"
+                  class="w-4 h-4 text-sky-400 flex-shrink-0"
+                ></i>
+                Painel web gestor + acesso mobile para clientes
+              </li>
+              <li class="flex items-center gap-3">
+                <i
+                  data-lucide="check"
+                  class="w-4 h-4 text-sky-400 flex-shrink-0"
+                ></i>
+                Suporte técnico e atualizações contínuas
+              </li>
+            </ul>
+          </div>
+
+          <a
+            href="demo-app.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="block w-full py-3.5 bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold rounded-xl text-center transition-colors inline-flex items-center justify-center gap-2"
+          >
+            <span>Abrir Demonstração Interativa</span>
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
     </section>
 
-    <!-- Secção de Planos e Investimento para Apps -->
-    <section id="planos-app" class="py-20 border-t border-slate-900/85">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full">Investimento Transparente</span>
-                <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white mt-3">Planos para Aplicativos Mobile</h2>
-                <p class="mt-3 text-slate-400 text-base sm:text-lg">Escolha o modelo ideal para colocar o seu aplicativo no ar com segurança e suporte profissional.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-                <!-- Plano Pagamento Único -->
-                <div class="bg-slate-900 border border-slate-800 rounded-3xl p-8 shadow-xl flex flex-col justify-between">
-                    <div>
-                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400 bg-slate-800 px-3 py-1 rounded-full">Licença Única</span>
-                        <h3 class="text-2xl font-bold text-white mt-4 mb-2">Aplicativo Definitivo</h3>
-                        <p class="text-slate-400 text-sm mb-6">Ideal para quem prefere adquirir o código-fonte e a estrutura com pagamento fechado.</p>
-                        
-                        <div class="mb-6 bg-slate-950 p-4 rounded-xl border border-slate-800">
-                            <span class="text-2xl font-extrabold text-white">Sob Consulta</span>
-                            <p class="text-xs text-slate-400 mt-1">Orçamento personalizado conforme as funcionalidades do app.</p>
-                        </div>
-
-                        <ul class="space-y-3 text-slate-300 text-sm mb-8">
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-blue-500"></i> Configuração inicial completa</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-blue-500"></i> Painel administrativo dedicado</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-blue-500"></i> Instalação guiada e suporte de entrega</li>
-                        </ul>
-                    </div>
-
-                    <a href="https://wa.me/5511933013125?text=Olá,%20tenho%20interesse%20no%20plano%20de%20pagamento%20único%20para%20aplicativo." target="_blank" rel="noopener noreferrer" class="block w-full py-3.5 bg-slate-800 hover:bg-slate-700 text-white font-bold rounded-xl text-center transition">
-                        Contratar App Único
-                    </a>
-                </div>
-
-                <!-- Plano Parceria Contínua (Recomendado) -->
-                <div class="bg-gradient-to-br from-slate-900 to-slate-950 border-2 border-blue-600 rounded-3xl p-8 shadow-2xl flex flex-col justify-between relative">
-                    <div class="absolute -top-3.5 right-8 bg-blue-600 text-white text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full shadow-md">
-                        Recomendado
-                    </div>
-                    <div>
-                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full">Parceria Contínua (SaaS / WaaS)</span>
-                        <h3 class="text-2xl font-bold text-white mt-4 mb-2">App Gerido & Hospedado</h3>
-                        <p class="text-slate-400 text-sm mb-6">Baixo investimento inicial com suporte contínuo, atualizações e infraestrutura na nuvem inclusas.</p>
-                        
-                        <div class="mb-6 bg-slate-950 p-4 rounded-xl border border-slate-800">
-                            <div class="flex items-baseline gap-1">
-                                <span class="text-3xl font-extrabold text-white">R$ 200</span>
-                                <span class="text-slate-400 text-sm">/ mês</span>
-                            </div>
-                            <div class="mt-2 pt-2 border-t border-slate-800/80 flex flex-col gap-1 text-xs">
-                                <div class="flex items-center justify-between">
-                                    <span class="text-slate-400">Taxa de entrada (setup):</span>
-                                    <span class="font-semibold text-emerald-400">R$ 450 (total)</span>
-                                </div>
-                                <div class="text-slate-400 text-[11px] pt-1 border-t border-slate-900">
-                                    💡 <em>Condição: 50% no início e 50% na entrega.</em>
-                                </div>
-                            </div>
-                        </div>
-
-                        <ul class="space-y-3 text-slate-300 text-sm mb-8">
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Hospedagem de alta performance e base de dados</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Suporte prioritário via WhatsApp</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Atualizações e melhorias contínuas no sistema</li>
-                        </ul>
-                    </div>
-
-                    <!-- Botão de Checkout Oficial do Asaas -->
-                    <a href="https://www.asaas.com/c/jlym25mtmud5amgj" target="_blank" rel="noopener noreferrer" class="block w-full py-3.5 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl text-center transition shadow-lg shadow-blue-600/30">
-                        Garantir Aplicativo Agora
-                    </a>
-                </div>
-            </div>
+    <!-- Seção Aplicações Web Autorais no Ar -->
+    <section
+      id="web-apps"
+      class="py-24 bg-[#070C16] border-t border-[#192640]/70"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-14">
+          <span
+            class="text-xs font-semibold uppercase tracking-wider text-sky-400"
+            >Projetos em Produção</span
+          >
+          <h2
+            class="font-display text-3xl sm:text-4xl font-bold text-white mt-2"
+          >
+            Aplicações Web no Ar
+          </h2>
+          <p class="mt-2 text-slate-400 text-base">
+            Ferramentas e web apps funcionais criados pela FM WebDev para uso
+            direto no navegador e celular.
+          </p>
         </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+          <!-- ContaCerta -->
+          <div
+            class="card-studio rounded-2xl p-7 flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span
+                  class="text-[11px] font-semibold uppercase tracking-wider text-sky-400 bg-sky-500/10 border border-sky-500/20 px-2.5 py-0.5 rounded"
+                  >Web App Autoral</span
+                >
+                <span class="text-[11px] font-mono text-slate-400"
+                  >contacerta-fmwebdev.vercel.app</span
+                >
+              </div>
+              <h3 class="font-display text-xl font-bold text-white mb-2">
+                ContaCerta
+              </h3>
+              <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                Portal de calculadoras financeiras e trabalhistas desenvolvido
+                para consultas rápidas e práticas em qualquer dispositivo.
+              </p>
+            </div>
+            <div
+              class="flex items-center justify-between gap-3 pt-4 border-t border-[#192640]"
+            >
+              <a
+                href="https://contacerta-fmwebdev.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-semibold px-4 py-2.5 rounded-xl transition-colors inline-flex items-center gap-1.5"
+              >
+                Abrir ContaCerta
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+              <a
+                href="https://wa.me/5511933013125?text=Olá,%20vi%20o%20ContaCerta%20e%20quero%20uma%20ferramenta%20web%20para%20meu%20negócio."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-xs font-medium text-slate-300 hover:text-white transition-colors"
+              >
+                Solicitar ferramenta assim
+              </a>
+            </div>
+          </div>
+
+          <!-- TempoCerto -->
+          <div
+            class="card-studio rounded-2xl p-7 flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span
+                  class="text-[11px] font-semibold uppercase tracking-wider text-sky-400 bg-sky-500/10 border border-sky-500/20 px-2.5 py-0.5 rounded"
+                  >Web App Autoral</span
+                >
+                <span class="text-[11px] font-mono text-slate-400"
+                  >tempo-certo-la4w.vercel.app</span
+                >
+              </div>
+              <h3 class="font-display text-xl font-bold text-white mb-2">
+                TempoCerto
+              </h3>
+              <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                Aplicação web voltada à consulta de clima, planejamento de
+                compromissos e compartilhamento rápido.
+              </p>
+            </div>
+            <div
+              class="flex items-center justify-between gap-3 pt-4 border-t border-[#192640]"
+            >
+              <a
+                href="https://tempo-certo-la4w.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-semibold px-4 py-2.5 rounded-xl transition-colors inline-flex items-center gap-1.5"
+              >
+                Abrir TempoCerto
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+              <a
+                href="https://wa.me/5511933013125?text=Olá,%20vi%20o%20TempoCerto%20e%20quero%20uma%20aplicação%20web%20sob%20medida."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-xs font-medium text-slate-300 hover:text-white transition-colors"
+              >
+                Solicitar app assim
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Seção FAQ / Perguntas Frequentes -->
-    <section id="faq" class="py-20 bg-slate-900/50 border-t border-slate-900/85">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            
-            <!-- Cabeçalho da Seção -->
-            <div class="text-center mb-16">
-                <span class="text-xs font-bold uppercase tracking-wider text-blue-400 bg-blue-500/10 px-3 py-1 rounded-full border border-blue-500/20">Tire suas dúvidas</span>
-                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-3 mb-4">Perguntas Frequentes</h2>
-                <p class="text-slate-400 max-w-2xl mx-auto text-base">Tudo o que você precisa saber sobre prazos, funcionamento e suporte dos nossos aplicativos para comércios locais.</p>
-            </div>
-
-            <!-- Acordeão / Perguntas -->
-            <div class="space-y-4" x-data="{ selected: null }">
-                
-                <!-- Item 1 -->
-                <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden transition-all duration-200 hover:border-blue-500/40 shadow-xl">
-                    <button @click="selected !== 1 ? selected = 1 : selected = null" class="w-full flex justify-between items-center p-6 text-left focus:outline-none">
-                        <span class="text-base sm:text-lg font-semibold text-white">Preciso de saber programar para usar o aplicativo?</span>
-                        <svg class="w-5 h-5 text-blue-500 transform transition-transform duration-200 flex-shrink-0 ml-4" :class="{ 'rotate-180': selected === 1 }" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                        </svg>
-                    </button>
-                    <div x-show="selected === 1" x-transition class="px-6 pb-6 text-slate-400 text-sm sm:text-base leading-relaxed">
-                        Zero! Desenvolvemos o aplicativo com um painel de controlo extremamente simples, intuitivo e pronto a usar na palma da mão para gerir os seus agendamentos e o seu negócio sem complicações.
-                    </div>
-                </div>
-
-                <!-- Item 2 -->
-                <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden transition-all duration-200 hover:border-blue-500/40 shadow-xl">
-                    <button @click="selected !== 2 ? selected = 2 : selected = null" class="w-full flex justify-between items-center p-6 text-left focus:outline-none">
-                        <span class="text-base sm:text-lg font-semibold text-white">O aplicativo funciona em qualquer telemóvel (Android e iPhone)?</span>
-                        <svg class="w-5 h-5 text-blue-500 transform transition-transform duration-200 flex-shrink-0 ml-4" :class="{ 'rotate-180': selected === 2 }" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                        </svg>
-                    </button>
-                    <div x-show="selected === 2" x-transition class="px-6 pb-6 text-slate-400 text-sm sm:text-base leading-relaxed">
-                        Sim! Criamos aplicações 100% responsivas e otimizadas para rodar perfeitamente em qualquer smartphone, seja em navegadores ou instaladas como app mobile.
-                    </div>
-                </div>
-
-                <!-- Item 3 -->
-                <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden transition-all duration-200 hover:border-blue-500/40 shadow-xl">
-                    <button @click="selected !== 3 ? selected = 3 : selected = null" class="w-full flex justify-between items-center p-6 text-left focus:outline-none">
-                        <span class="text-base sm:text-lg font-semibold text-white">Quanto tempo demora para o aplicativo ficar pronto?</span>
-                        <svg class="w-5 h-5 text-blue-500 transform transition-transform duration-200 flex-shrink-0 ml-4" :class="{ 'rotate-180': selected === 3 }" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                        </svg>
-                    </button>
-                    <div x-show="selected === 3" x-transition class="px-6 pb-6 text-slate-400 text-sm sm:text-base leading-relaxed">
-                        O prazo varia conforme as funcionalidades e personalizações solicitadas, mas entregamos a base pronta e configurada rapidamente para colocar o seu negócio a faturar.
-                    </div>
-                </div>
-
-                <!-- Item 4 -->
-                <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden transition-all duration-200 hover:border-blue-500/40 shadow-xl">
-                    <button @click="selected !== 4 ? selected = 4 : selected = null" class="w-full flex justify-between items-center p-6 text-left focus:outline-none">
-                        <span class="text-base sm:text-lg font-semibold text-white">Como funciona o suporte após a entrega?</span>
-                        <svg class="w-5 h-5 text-blue-500 transform transition-transform duration-200 flex-shrink-0 ml-4" :class="{ 'rotate-180': selected === 4 }" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                        </svg>
-                    </button>
-                    <div x-show="selected === 4" x-transition class="px-6 pb-6 text-slate-400 text-sm sm:text-base leading-relaxed">
-                        Oferecemos suporte total. Nos planos de parceria contínua (SaaS), garantimos hospedagem na nuvem, atualizações constantes e atendimento prioritário via WhatsApp sempre que precisar.
-                    </div>
-                </div>
-
-            </div>
+    <!-- Seção de Planos e Investimento para Apps -->
+    <section id="planos-app" class="py-24 border-t border-[#192640]/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+          <span
+            class="text-xs font-semibold uppercase tracking-wider text-sky-400"
+            >Investimento Transparente</span
+          >
+          <h2
+            class="font-display text-3xl sm:text-4xl font-bold text-white mt-2"
+          >
+            Planos para Aplicativos
+          </h2>
+          <p class="mt-3 text-slate-400 text-base">
+            Escolha o modelo ideal para colocar o seu aplicativo no ar com
+            segurança e suporte profissional.
+          </p>
         </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
+          <!-- Plano Pagamento Único -->
+          <div
+            class="card-studio rounded-2xl p-8 flex flex-col justify-between"
+          >
+            <div>
+              <span
+                class="text-xs font-semibold uppercase tracking-wider text-slate-300 bg-[#05080F] border border-[#192640] px-3 py-1 rounded-full"
+                >Licença Única</span
+              >
+              <h3 class="font-display text-2xl font-bold text-white mt-4 mb-2">
+                Aplicativo Definitivo
+              </h3>
+              <p class="text-slate-400 text-sm mb-6">
+                Ideal para quem prefere adquirir o código-fonte e a estrutura
+                com pagamento fechado.
+              </p>
+
+              <ul class="space-y-3.5 text-slate-300 text-sm mb-8">
+                <li class="flex items-center gap-3">
+                  <i
+                    data-lucide="check"
+                    class="w-4 h-4 text-sky-400 flex-shrink-0"
+                  ></i>
+                  Configuração inicial completa
+                </li>
+                <li class="flex items-center gap-3">
+                  <i
+                    data-lucide="check"
+                    class="w-4 h-4 text-sky-400 flex-shrink-0"
+                  ></i>
+                  Painel administrativo dedicado
+                </li>
+                <li class="flex items-center gap-3">
+                  <i
+                    data-lucide="check"
+                    class="w-4 h-4 text-sky-400 flex-shrink-0"
+                  ></i>
+                  Instalação guiada e suporte de entrega
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <div
+                class="mb-6 bg-[#05080F] p-4 rounded-xl border border-[#192640]"
+              >
+                <span class="font-display text-2xl font-extrabold text-white"
+                  >Sob Consulta</span
+                >
+                <p class="text-xs text-slate-400 mt-1">
+                  Orçamento personalizado conforme as funcionalidades do app.
+                </p>
+              </div>
+
+              <a
+                href="https://wa.me/5511933013125?text=Olá,%20tenho%20interesse%20no%20plano%20de%20pagamento%20único%20para%20aplicativo."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="block w-full py-3.5 bg-[#101B32] hover:bg-[#172646] border border-[#192640] text-white font-semibold rounded-xl text-center transition-colors"
+              >
+                Contratar App Único
+              </a>
+            </div>
+          </div>
+
+          <!-- Plano Parceria Contínua -->
+          <div
+            class="bg-[#0A1120] rounded-2xl border-2 border-sky-500 p-8 flex flex-col justify-between relative shadow-xl"
+          >
+            <div
+              class="absolute -top-3.5 right-6 bg-sky-500 text-slate-950 text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full"
+            >
+              Recomendado
+            </div>
+
+            <div>
+              <span
+                class="text-xs font-semibold uppercase tracking-wider text-sky-400 bg-sky-500/10 px-3 py-1 rounded-full"
+                >Parceria Contínua (SaaS / WaaS)</span
+              >
+              <h3 class="font-display text-2xl font-bold text-white mt-4 mb-2">
+                App Gerido &amp; Hospedado
+              </h3>
+              <p class="text-slate-400 text-sm mb-6">
+                Baixo investimento inicial com suporte contínuo, atualizações e
+                infraestrutura na nuvem inclusas.
+              </p>
+
+              <ul class="space-y-3.5 text-slate-300 text-sm mb-8">
+                <li class="flex items-center gap-3">
+                  <i
+                    data-lucide="check"
+                    class="w-4 h-4 text-sky-400 flex-shrink-0"
+                  ></i>
+                  Hospedagem e banco de dados gerenciados
+                </li>
+                <li class="flex items-center gap-3">
+                  <i
+                    data-lucide="check"
+                    class="w-4 h-4 text-sky-400 flex-shrink-0"
+                  ></i>
+                  Suporte prioritário via WhatsApp
+                </li>
+                <li class="flex items-center gap-3">
+                  <i
+                    data-lucide="check"
+                    class="w-4 h-4 text-sky-400 flex-shrink-0"
+                  ></i>
+                  Atualizações e melhorias contínuas no sistema
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <div
+                class="mb-6 bg-[#05080F] p-4 rounded-xl border border-[#192640]"
+              >
+                <div class="flex items-baseline gap-1">
+                  <span class="font-display text-3xl font-extrabold text-white"
+                    >R$ 200</span
+                  >
+                  <span class="text-slate-400 text-sm">/ mês</span>
+                </div>
+                <div
+                  class="mt-2.5 pt-2.5 border-t border-[#192640] flex flex-col gap-1 text-xs"
+                >
+                  <div class="flex items-center justify-between">
+                    <span class="text-slate-400">Taxa de entrada (setup):</span>
+                    <span class="font-semibold text-sky-400"
+                      >R$ 450 (total)</span
+                    >
+                  </div>
+                  <span class="text-slate-500 text-[11px]"
+                    >Pagamento facilitado: 50% no início e 50% na entrega.</span
+                  >
+                </div>
+              </div>
+
+              <a
+                href="https://www.asaas.com/c/jlym25mtmud5amgj"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="block w-full py-3.5 bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold rounded-xl text-center transition-colors"
+              >
+                Garantir Aplicativo Agora
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="bg-slate-950 border-t border-slate-900 py-12 px-4 sm:px-6 lg:px-8 text-center text-slate-500 text-sm">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div class="flex items-center gap-2">
-                <span class="text-white font-bold">FM WebDev</span> &copy; 2026 - Todos os direitos reservados.
-            </div>
-            <div class="flex items-center gap-6 text-xs">
-                <a href="termos.html" class="hover:text-blue-400 transition-colors">Termos de Uso & Privacidade</a>
-                <p>Desenvolvimento de sites e aplicativos mobile de alta performance.</p>
-            </div>
+    <!-- Perguntas Frequentes (FAQ) -->
+    <section id="faq" class="py-24 bg-[#070C16] border-t border-[#192640]/70">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-14">
+          <span
+            class="text-xs font-semibold uppercase tracking-wider text-sky-400"
+            >Tire suas dúvidas</span
+          >
+          <h2
+            class="font-display text-3xl sm:text-4xl font-bold text-white mt-2"
+          >
+            Perguntas Frequentes
+          </h2>
         </div>
+
+        <div class="space-y-4">
+          <div class="card-studio rounded-2xl p-6">
+            <h3 class="font-display text-base font-bold text-white mb-2">
+              Preciso saber programar para usar o aplicativo?
+            </h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Zero! Desenvolvemos o aplicativo com um painel de controle
+              simples, intuitivo e pronto para usar no celular ou computador
+              para gerenciar seus agendamentos e clientes sem complicação.
+            </p>
+          </div>
+
+          <div class="card-studio rounded-2xl p-6">
+            <h3 class="font-display text-base font-bold text-white mb-2">
+              O aplicativo funciona em qualquer celular (Android e iPhone)?
+            </h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Sim! Criamos aplicações 100% responsivas e otimizadas para rodar
+              perfeitamente em qualquer smartphone, seja pelo navegador ou
+              instaladas na tela inicial como Web App (PWA).
+            </p>
+          </div>
+
+          <div class="card-studio rounded-2xl p-6">
+            <h3 class="font-display text-base font-bold text-white mb-2">
+              Quanto tempo demora para o aplicativo ficar pronto?
+            </h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              O prazo varia conforme as funcionalidades e personalizações
+              solicitadas, mas entregamos a base configurada rapidamente para
+              colocar o seu negócio em operação.
+            </p>
+          </div>
+
+          <div class="card-studio rounded-2xl p-6">
+            <h3 class="font-display text-base font-bold text-white mb-2">
+              Como funciona o suporte após a entrega?
+            </h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              No plano App Gerido &amp; Hospedado, cuidamos de toda a
+              infraestrutura na nuvem, atualizações e suporte prioritário via
+              WhatsApp sempre que você precisar.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer
+      class="bg-[#05080F] border-t border-[#192640] py-12 px-4 sm:px-6 lg:px-8 text-slate-400 text-sm"
+    >
+      <div
+        class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4"
+      >
+        <div class="flex items-center gap-2.5">
+          <img
+            src="logo.jpg"
+            alt="FM WebDev"
+            class="w-6 h-6 rounded object-cover"
+          />
+          <span
+            ><strong class="text-white">FM WebDev</strong> &copy; 2026 — Todos
+            os direitos reservados.</span
+          >
+        </div>
+        <div class="flex items-center gap-6 text-xs">
+          <a href="termos.html" class="hover:text-sky-400 transition-colors"
+            >Termos de Uso &amp; Privacidade</a
+          >
+          <a
+            href="https://www.instagram.com/fm.webdev/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:text-sky-400 transition-colors"
+            >Instagram</a
+          >
+        </div>
+      </div>
     </footer>
 
-    <!-- Script para abrir/fechar o menu mobile -->
+    <!-- Inicialização Lucide Icons + Menu Mobile -->
     <script>
-        const menuBtn = document.getElementById('menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const menuIcon = document.getElementById('menu-icon');
-        const mobileLinks = document.querySelectorAll('.mobile-link');
+      lucide.createIcons();
 
-        menuBtn.addEventListener('click', () => {
-            const isExpanded = mobileMenu.classList.toggle('hidden');
-            menuBtn.setAttribute('aria-expanded', !isExpanded);
-            
-            if (!isExpanded) {
-                menuIcon.classList.remove('fa-bars');
-                menuIcon.classList.add('fa-xmark');
-            } else {
-                menuIcon.classList.remove('fa-xmark');
-                menuIcon.classList.add('fa-bars');
-            }
+      const menuBtn = document.getElementById("menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+      const mobileLinks = document.querySelectorAll(".mobile-link");
+
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener("click", () => {
+          const isHidden = mobileMenu.classList.toggle("hidden");
+          menuBtn.setAttribute("aria-expanded", String(!isHidden));
         });
 
-        mobileLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
-                menuBtn.setAttribute('aria-expanded', 'false');
-                menuIcon.classList.remove('fa-xmark');
-                menuIcon.classList.add('fa-bars');
-            });
+        mobileLinks.forEach((link) => {
+          link.addEventListener("click", () => {
+            mobileMenu.classList.add("hidden");
+            menuBtn.setAttribute("aria-expanded", "false");
+          });
         });
+      }
     </script>
-
-</body>
+  </body>
 </html>
