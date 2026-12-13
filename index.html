@@ -6,30 +6,30 @@
 
     <!-- SEO Principal -->
     <title>
-      FM WebDev | Sites, Landing Pages e Sistemas para Negócios Locais
+      FM WebDev | Desenvolvimento de Sites Profissionais e Sistemas Web
     </title>
     <meta
       name="description"
-      content="Criação de sites profissionais, landing pages, modelos demonstrativos por segmento e aplicações web para negócios locais em Diadema e região."
+      content="Criação de sites rápidos, modernos e otimizados para negócios locais em Diadema e região. Transforme visitantes em clientes com páginas de alta performance."
     />
     <meta
       name="keywords"
-      content="criacao de sites, landing page, site para comercio local, FM WebDev, Diadema, desenvolvimento web, aplicacoes web"
+      content="desenvolvimento web, criar site para empresa, landing page, sites para barbearias, sites para oficinas, FM WebDev, Diadema"
     />
     <meta name="author" content="Felipe Martins - FM WebDev" />
 
     <!-- Tag Canonical -->
     <link rel="canonical" href="https://meu-portfolio-red-psi.vercel.app/" />
 
-    <!-- Open Graph / Redes Sociais -->
+    <!-- Open Graph / WhatsApp / Redes Sociais -->
     <meta property="og:type" content="website" />
     <meta
       property="og:title"
-      content="FM WebDev | Sites e Sistemas para Negócios Locais"
+      content="FM WebDev | Sites Profissionais para Negócios Locais"
     />
     <meta
       property="og:description"
-      content="Sites rápidos, claros e focados em gerar clientes via WhatsApp para negócios locais."
+      content="Transforme visitantes do Google e Instagram em clientes reais com um site rápido, moderno e 100% otimizado para celulares."
     />
     <meta
       property="og:url"
@@ -46,20 +46,29 @@
         "@context": "https://schema.org",
         "@type": "ProfessionalService",
         "name": "FM WebDev",
+        "image": "https://meu-portfolio-red-psi.vercel.app/logo.jpg",
+        "@id": "https://meu-portfolio-red-psi.vercel.app/#business",
         "url": "https://meu-portfolio-red-psi.vercel.app/",
-        "telephone": "+55-11-93301-3125",
+        "telephone": "+5511933013125",
         "address": {
           "@type": "PostalAddress",
+          "streetAddress": "Rua Prudente de Morais",
           "addressLocality": "Diadema",
           "addressRegion": "SP",
+          "postalCode": "09960-500",
           "addressCountry": "BR"
         },
-        "sameAs": ["https://www.instagram.com/fm.webdev/"],
-        "description": "Desenvolvimento de sites institucionais, landing pages, modelos demonstrativos e aplicações web para negócios locais."
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -23.6861,
+          "longitude": -46.6222
+        },
+        "priceRange": "R$ 100 - R$ 300",
+        "description": "Desenvolvimento de sites profissionais, landing pages e aplicativos para negócios locais."
       }
     </script>
 
-    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <!-- Google Fonts: Plus Jakarta Sans (Títulos) & Inter (Leitura) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -79,22 +88,29 @@
               sans: ["Inter", "sans-serif"],
               display: ["Plus Jakarta Sans", "sans-serif"],
             },
+            colors: {
+              brand: {
+                bg: "#05080F",
+                surface: "#0A1120",
+                card: "#0D1629",
+                border: "#192640",
+                cyan: "#0EA5E9",
+                glow: "#38BDF8",
+              },
+            },
           },
         },
       };
     </script>
 
     <style>
-      :root {
-        --ease-out-clean: cubic-bezier(0.22, 1, 0.36, 1);
-      }
-
       body {
         background-color: #05080f;
         color: #f1f5f9;
       }
 
-      .hero-studio-bg {
+      /* Fundo arquitetônico em camadas com gradiente direcional e máscara suave */
+      .hero-architecture-bg {
         background:
           radial-gradient(
             ellipse 75% 55% at 50% 10%,
@@ -104,43 +120,34 @@
           linear-gradient(180deg, #070d1a 0%, #05080f 100%);
       }
 
+      .vector-blueprint-mask {
+        mask-image: linear-gradient(
+          to bottom,
+          rgba(0, 0, 0, 0.85) 0%,
+          rgba(0, 0, 0, 0.25) 65%,
+          transparent 100%
+        );
+        -webkit-mask-image: linear-gradient(
+          to bottom,
+          rgba(0, 0, 0, 0.85) 0%,
+          rgba(0, 0, 0, 0.25) 65%,
+          transparent 100%
+        );
+      }
+
       .card-studio {
         background-color: rgba(10, 17, 32, 0.92);
         border: 1px solid #192640;
         transition:
-          border-color 220ms var(--ease-out-clean),
-          transform 220ms var(--ease-out-clean),
-          background-color 220ms var(--ease-out-clean);
+          border-color 0.25s ease,
+          transform 0.25s ease,
+          background-color 0.25s ease;
       }
 
       .card-studio:hover {
         border-color: rgba(56, 189, 248, 0.45);
         background-color: #0d1629;
-        transform: translateY(-2px);
-      }
-
-      .btn-press {
-        transition:
-          transform 160ms var(--ease-out-clean),
-          background-color 180ms var(--ease-out-clean),
-          border-color 180ms var(--ease-out-clean);
-      }
-
-      .btn-press:active {
-        transform: scale(0.985);
-      }
-
-      .reveal-item {
-        opacity: 0;
-        transform: translateY(10px);
-        transition:
-          opacity 420ms var(--ease-out-clean),
-          transform 420ms var(--ease-out-clean);
-      }
-
-      .reveal-item.is-visible {
-        opacity: 1;
-        transform: translateY(0);
+        transform: translateY(-3px);
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -148,33 +155,34 @@
           scroll-behavior: auto;
         }
 
-        .reveal-item,
-        .reveal-item.is-visible,
         .card-studio,
         .card-studio:hover,
-        .btn-press,
-        .btn-press:active {
-          opacity: 1 !important;
-          transform: none !important;
+        a,
+        button {
           transition: none !important;
+          transform: none !important;
         }
       }
     </style>
   </head>
   <body
-    class="antialiased selection:bg-sky-500 selection:text-slate-950 relative overflow-x-hidden"
+    class="antialiased selection:bg-sky-500 selection:text-white relative overflow-x-hidden"
   >
-    <!-- Header / Menu Fixo -->
+    <!-- Header / Navegação -->
     <header
       class="fixed top-0 left-0 w-full z-50 bg-[#05080F]/85 backdrop-blur-md border-b border-[#192640]/80"
     >
       <div
         class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between"
       >
-        <a href="#" class="flex items-center gap-3 group flex-shrink-0">
+        <!-- Marca -->
+        <a
+          href="index.html"
+          class="flex items-center gap-3 group flex-shrink-0"
+        >
           <img
             src="logo.jpg"
-            alt="Logo FM WebDev"
+            alt="FM WebDev"
             class="w-10 h-10 rounded-xl object-cover border border-[#192640] group-hover:border-sky-400/60 transition-colors"
           />
           <div class="flex flex-col">
@@ -191,17 +199,28 @@
 
         <!-- Menu Desktop -->
         <nav
-          class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300"
+          class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300"
         >
-          <a href="#projetos" class="hover:text-white transition-colors"
+          <a href="#recursos" class="hover:text-white transition-colors"
+            >Diferenciais</a
+          >
+          <a href="#projetos-reais" class="hover:text-white transition-colors"
             >Projetos</a
+          >
+          <a
+            href="#projetos-autorais"
+            class="hover:text-white transition-colors"
+            >Autorais</a
           >
           <a href="#modelos" class="hover:text-white transition-colors"
             >Modelos</a
           >
-          <a href="aplicativos.html" class="hover:text-white transition-colors"
-            >Aplicativos</a
+          <a
+            href="aplicativos.html"
+            class="text-sky-400 font-semibold hover:text-sky-300 transition-colors inline-flex items-center gap-1.5"
           >
+            <i data-lucide="smartphone" class="w-4 h-4"></i> Aplicativos
+          </a>
           <a href="#planos" class="hover:text-white transition-colors"
             >Planos</a
           >
@@ -220,10 +239,10 @@
             <i data-lucide="instagram" class="w-5 h-5"></i>
           </a>
           <a
-            href="https://wa.me/5511933013125?text=Ol%C3%A1%2C%20vim%20pelo%20portf%C3%B3lio%20da%20FM%20WebDev%20e%20quero%20um%20or%C3%A7amento."
+            href="https://wa.me/5511933013125?text=Olá,%20gostaria%20de%20saber%20mais%20sobre%20a%20criação%20de%20sites."
             target="_blank"
             rel="noopener noreferrer"
-            class="btn-press bg-sky-500 hover:bg-sky-400 text-slate-950 text-sm font-semibold px-4 py-2.5 rounded-xl inline-flex items-center gap-2"
+            class="bg-sky-500 hover:bg-sky-400 text-slate-950 text-sm font-semibold px-4 py-2.5 rounded-xl transition-colors inline-flex items-center gap-2"
           >
             <i data-lucide="message-circle" class="w-4 h-4"></i> Falar no
             WhatsApp
@@ -234,10 +253,9 @@
         <button
           id="menu-btn"
           aria-label="Abrir Menu"
-          aria-expanded="false"
           class="md:hidden text-slate-300 hover:text-white p-2 focus:outline-none"
         >
-          <i data-lucide="menu" class="w-6 h-6"></i>
+          <i data-lucide="menu" id="menu-icon" class="w-6 h-6"></i>
         </button>
       </div>
 
@@ -247,9 +265,19 @@
         class="hidden md:hidden bg-[#0A1120] border-b border-[#192640] px-5 py-5 space-y-3 shadow-2xl"
       >
         <a
-          href="#projetos"
+          href="#recursos"
+          class="mobile-link block text-sm font-medium text-slate-300 hover:text-sky-400 py-1.5"
+          >Diferenciais</a
+        >
+        <a
+          href="#projetos-reais"
           class="mobile-link block text-sm font-medium text-slate-300 hover:text-sky-400 py-1.5"
           >Projetos</a
+        >
+        <a
+          href="#projetos-autorais"
+          class="mobile-link block text-sm font-medium text-slate-300 hover:text-sky-400 py-1.5"
+          >Projetos Autorais</a
         >
         <a
           href="#modelos"
@@ -257,10 +285,16 @@
           >Modelos</a
         >
         <a
-          href="aplicativos.html"
+          href="#sobre"
           class="mobile-link block text-sm font-medium text-slate-300 hover:text-sky-400 py-1.5"
-          >Aplicativos</a
+          >Processo</a
         >
+        <a
+          href="aplicativos.html"
+          class="block text-sm font-semibold text-sky-400 hover:text-sky-300 py-1.5 flex items-center gap-2"
+        >
+          <i data-lucide="smartphone" class="w-4 h-4"></i> Aplicativos
+        </a>
         <a
           href="#planos"
           class="mobile-link block text-sm font-medium text-slate-300 hover:text-sky-400 py-1.5"
@@ -278,15 +312,14 @@
             target="_blank"
             rel="noopener noreferrer"
             class="p-2.5 rounded-xl border border-[#192640] text-slate-300 hover:text-white"
-            aria-label="Instagram"
           >
             <i data-lucide="instagram" class="w-5 h-5"></i>
           </a>
           <a
-            href="https://wa.me/5511933013125?text=Ol%C3%A1%2C%20vim%20pelo%20portf%C3%B3lio%20da%20FM%20WebDev%20e%20quero%20um%20or%C3%A7amento."
+            href="https://wa.me/5511933013125?text=Olá,%20gostaria%20de%20saber%20mais%20sobre%20a%20criação%20de%20sites."
             target="_blank"
             rel="noopener noreferrer"
-            class="btn-press flex-1 bg-sky-500 hover:bg-sky-400 text-slate-950 text-sm font-semibold px-4 py-2.5 rounded-xl flex items-center justify-center gap-2"
+            class="flex-1 bg-sky-500 hover:bg-sky-400 text-slate-950 text-sm font-semibold px-4 py-2.5 rounded-xl flex items-center justify-center gap-2"
           >
             <i data-lucide="message-circle" class="w-4 h-4"></i> Falar no
             WhatsApp
@@ -297,351 +330,761 @@
 
     <!-- Botão Flutuante WhatsApp -->
     <a
-      href="https://wa.me/5511933013125?text=Ol%C3%A1%2C%20vim%20pelo%20portf%C3%B3lio%20da%20FM%20WebDev%20e%20quero%20um%20or%C3%A7amento."
+      href="https://wa.me/5511933013125?text=Olá,%20vim%20pelo%20portfólio%20e%20gostaria%20de%20um%20orçamento."
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Falar no WhatsApp"
-      class="btn-press fixed bottom-6 right-6 z-50 bg-emerald-500 hover:bg-emerald-400 text-slate-950 p-3.5 rounded-full flex items-center justify-center shadow-lg shadow-emerald-950/80"
+      class="fixed bottom-6 right-6 z-50 bg-emerald-500 hover:bg-emerald-400 text-slate-950 p-3.5 rounded-full flex items-center justify-center shadow-lg shadow-emerald-950/80 transition-transform hover:scale-105"
     >
       <i data-lucide="message-circle" class="w-6 h-6 stroke-[2.2]"></i>
     </a>
 
-    <main>
-      <!-- Hero Section -->
-      <section
-        class="hero-studio-bg pt-32 pb-20 md:pt-44 md:pb-28 px-4 sm:px-6 lg:px-8 border-b border-[#192640]/70"
+    <!-- Hero Section com Fundo Vetorial de Engenharia -->
+    <section
+      class="hero-architecture-bg pt-32 pb-20 md:pt-44 md:pb-28 px-4 sm:px-6 lg:px-8 relative overflow-hidden"
+    >
+      <!-- Camada Vetorial Geométrica Autoral -->
+      <svg
+        class="vector-blueprint-mask absolute inset-0 w-full h-full pointer-events-none select-none"
+        viewBox="0 0 1440 760"
+        fill="none"
+        preserveAspectRatio="xMidYMin slice"
+        aria-hidden="true"
       >
-        <div class="max-w-6xl mx-auto text-center">
-          <div
-            class="inline-flex items-center gap-2 bg-[#0A1120]/95 border border-[#192640] text-slate-300 text-xs font-medium px-3.5 py-1.5 rounded-full mb-7"
+        <line
+          x1="240"
+          y1="0"
+          x2="240"
+          y2="760"
+          stroke="#38BDF8"
+          stroke-opacity="0.06"
+          stroke-width="1"
+        />
+        <line
+          x1="720"
+          y1="0"
+          x2="720"
+          y2="760"
+          stroke="#38BDF8"
+          stroke-opacity="0.08"
+          stroke-width="1"
+        />
+        <line
+          x1="1200"
+          y1="0"
+          x2="1200"
+          y2="760"
+          stroke="#38BDF8"
+          stroke-opacity="0.06"
+          stroke-width="1"
+        />
+        <line
+          x1="0"
+          y1="190"
+          x2="1440"
+          y2="190"
+          stroke="#38BDF8"
+          stroke-opacity="0.05"
+          stroke-width="1"
+        />
+        <line
+          x1="0"
+          y1="430"
+          x2="1440"
+          y2="430"
+          stroke="#38BDF8"
+          stroke-opacity="0.05"
+          stroke-width="1"
+        />
+        <path
+          d="M120 620L520 220L860 390L1320 90"
+          stroke="#38BDF8"
+          stroke-opacity="0.14"
+          stroke-width="1.2"
+        />
+        <path
+          d="M260 680L640 300L980 470L1380 180"
+          stroke="#0EA5E9"
+          stroke-opacity="0.08"
+          stroke-width="1"
+        />
+        <circle cx="520" cy="220" r="4" fill="#38BDF8" fill-opacity="0.25" />
+        <circle cx="860" cy="390" r="4" fill="#38BDF8" fill-opacity="0.25" />
+        <circle cx="1320" cy="90" r="4" fill="#38BDF8" fill-opacity="0.35" />
+      </svg>
+
+      <div class="max-w-6xl mx-auto text-center relative z-10">
+        <div
+          class="inline-flex items-center gap-2 bg-[#0A1120]/95 border border-[#192640] text-slate-300 text-xs font-medium px-3.5 py-1.5 rounded-full mb-7"
+        >
+          <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+          <span>Desenvolvimento Web &amp; Sistemas • Diadema e Região</span>
+        </div>
+
+        <h1
+          class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white max-w-4xl mx-auto leading-[1.12]"
+        >
+          Sites rápidos e profissionais para empresas que querem
+          <span class="text-sky-400">vender mais todos os dias.</span>
+        </h1>
+
+        <p
+          class="mt-6 text-base sm:text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed"
+        >
+          Seu cliente pesquisa no Google ou clica no link do Instagram antes de
+          fechar serviço. Entregamos páginas leves, diretas e prontas para gerar
+          contatos no seu WhatsApp.
+        </p>
+
+        <div
+          class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4"
+        >
+          <a
+            href="#projetos-reais"
+            class="w-full sm:w-auto bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold px-7 py-3.5 rounded-xl transition-colors inline-flex items-center justify-center gap-2"
           >
-            <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+            Ver Projetos e Modelos
+            <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+          </a>
+          <a
+            href="https://wa.me/5511933013125?text=Olá,%20vim%20pelo%20portfólio%20e%20gostaria%20de%20solicitar%20um%20orçamento."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full sm:w-auto bg-[#0A1120]/95 hover:bg-[#101B32] border border-[#192640] text-white font-semibold px-7 py-3.5 rounded-xl transition-colors inline-flex items-center justify-center gap-2"
+          >
+            Solicitar Orçamento
+          </a>
+        </div>
+
+        <!-- Métricas / Garantias Técnicas em Linha -->
+        <div
+          class="mt-16 pt-8 border-t border-[#192640]/80 grid grid-cols-2 md:grid-cols-4 gap-6 text-left max-w-4xl mx-auto"
+        >
+          <div>
+            <span class="block font-display text-xl font-bold text-white"
+              >Até 7 dias</span
+            >
+            <span class="text-xs text-slate-400">Prazo médio de entrega</span>
+          </div>
+          <div>
+            <span class="block font-display text-xl font-bold text-white"
+              >Mobile First</span
+            >
+            <span class="text-xs text-slate-400">Pensado para abrir no 4G</span>
+          </div>
+          <div>
+            <span class="block font-display text-xl font-bold text-white"
+              >SEO Local</span
+            >
+            <span class="text-xs text-slate-400"
+              >Estrutura pronta para o Google</span
+            >
+          </div>
+          <div>
+            <span class="block font-display text-xl font-bold text-white"
+              >Código Limpo</span
+            >
+            <span class="text-xs text-slate-400"
+              >Sem lentidão de construtores</span
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção Bento Grid de Diferenciais -->
+    <section
+      id="recursos"
+      class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-[#192640]/70 relative z-10"
+    >
+      <div class="max-w-2xl mb-14">
+        <span
+          class="text-xs font-semibold uppercase tracking-wider text-sky-400"
+          >Engenharia &amp; Conversão</span
+        >
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">
+          Por que fazer seu site com a FM WebDev
+        </h2>
+        <p class="text-slate-400 text-base mt-3">
+          Nada de templates pesados que travam no celular do cliente. Cada
+          página é construída para carregar rápido e facilitar o contato.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Card 1 (Grande) -->
+        <div
+          class="md:col-span-2 card-studio rounded-2xl p-8 flex flex-col justify-between"
+        >
+          <div>
+            <div
+              class="w-11 h-11 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 mb-6"
+            >
+              <i data-lucide="gauge" class="w-5 h-5"></i>
+            </div>
+            <h3
+              class="font-display text-xl sm:text-2xl font-bold text-white mb-3"
+            >
+              Carregamento Instantâneo &amp; SEO Estruturado
+            </h3>
+            <p class="text-slate-400 text-sm leading-relaxed max-w-xl">
+              Se um site demora mais de 3 segundos para abrir, o cliente fecha e
+              clica no concorrente. Desenvolvemos com código limpo e otimizado
+              para notas máximas no Google PageSpeed, aumentando suas chances de
+              aparecer nas buscas locais.
+            </p>
+          </div>
+          <div
+            class="mt-8 pt-5 border-t border-[#192640] flex flex-wrap items-center gap-6 text-xs text-slate-300"
+          >
+            <span class="inline-flex items-center gap-2"
+              ><i data-lucide="check" class="w-4 h-4 text-sky-400"></i>
+              Certificado de Segurança SSL</span
+            >
+            <span class="inline-flex items-center gap-2"
+              ><i data-lucide="check" class="w-4 h-4 text-sky-400"></i>
+              Indexação no Google</span
+            >
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card-studio rounded-2xl p-8 flex flex-col justify-between">
+          <div>
+            <div
+              class="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mb-6"
+            >
+              <i data-lucide="message-square" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-3">
+              Atalho Direto para o WhatsApp
+            </h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Botões posicionados nos momentos certos da leitura com mensagem
+              pré-preenchida, eliminando barreiras entre o interesse e o
+              orçamento.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card-studio rounded-2xl p-8 flex flex-col justify-between">
+          <div>
+            <div
+              class="w-11 h-11 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 mb-6"
+            >
+              <i data-lucide="smartphone" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-3">
+              100% Adaptado ao Celular
+            </h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Mais de 85% dos acessos locais vêm pelo smartphone. Seu site se
+              ajusta perfeitamente a qualquer tamanho de tela sem textos
+              cortados.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 4 (Grande) -->
+        <div
+          class="md:col-span-2 card-studio rounded-2xl p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6"
+        >
+          <div>
+            <div
+              class="w-11 h-11 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 mb-6"
+            >
+              <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-3">
+              Sistemas &amp; Aplicativos Sob Medida
+            </h3>
+            <p class="text-slate-400 text-sm leading-relaxed max-w-md">
+              Além de sites institucionais, desenvolvemos catálogos digitais,
+              sistemas de agendamento e painéis administrativos simples de
+              operar pelo próprio celular.
+            </p>
+          </div>
+          <div
+            class="bg-[#05080F] border border-[#192640] rounded-xl p-4 space-y-2.5 text-xs text-slate-300 flex-shrink-0"
+          >
+            <div class="flex items-center gap-2">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-sky-400"></i>
+              Catálogo de serviços e preços
+            </div>
+            <div class="flex items-center gap-2">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-sky-400"></i>
+              Mapa e horário de atendimento
+            </div>
+            <div class="flex items-center gap-2">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-sky-400"></i>
+              Manutenção sem dor de cabeça
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. Projetos Reais no Ar -->
+    <section
+      id="projetos-reais"
+      class="py-24 bg-[#070C16] border-t border-[#192640]/70 relative z-10"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div
+          class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-4"
+        >
+          <div>
             <span
-              >FM WebDev • Diadema, SP • Sites, Catálogos e Sistemas Web</span
+              class="text-xs font-semibold uppercase tracking-wider text-emerald-400"
+              >Projetos Entregues</span
             >
+            <h2
+              class="font-display text-3xl sm:text-4xl font-bold text-white mt-2"
+            >
+              Sites no Ar
+            </h2>
+            <p class="mt-2 text-slate-400 text-base">
+              Projetos reais desenvolvidos e publicados em produção para
+              clientes.
+            </p>
           </div>
-
-          <h1
-            class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white max-w-4xl mx-auto leading-[1.12]"
+          <a
+            href="#projetos-autorais"
+            class="text-sm font-semibold text-sky-400 hover:text-sky-300 inline-flex items-center gap-1.5"
           >
-            Sites e Sistemas Feitos para Gerar Clientes de Verdade.
-          </h1>
-
-          <p
-            class="mt-6 text-base sm:text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed"
-          >
-            Desenvolvo páginas rápidas, claras e adaptadas ao celular para
-            comércios e prestadores de serviço transformarem visitas em
-            mensagens diretas no WhatsApp.
-          </p>
-
-          <div
-            class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4"
-          >
-            <a
-              href="#modelos"
-              class="btn-press w-full sm:w-auto bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold px-7 py-3.5 rounded-xl inline-flex items-center justify-center gap-2"
-            >
-              Explorar Modelos <i data-lucide="arrow-down" class="w-4 h-4"></i>
-            </a>
-            <a
-              href="aplicativos.html"
-              class="btn-press w-full sm:w-auto bg-[#0A1120]/95 hover:bg-[#101B32] border border-[#192640] text-white font-semibold px-7 py-3.5 rounded-xl inline-flex items-center justify-center gap-2"
-            >
-              <i data-lucide="smartphone" class="w-4 h-4 text-sky-400"></i> Ver
-              Aplicativos
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <!-- Projetos em Produção e Autorais -->
-      <section
-        id="projetos"
-        class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto"
-      >
-        <div class="max-w-2xl mb-14">
-          <span
-            class="text-xs font-semibold uppercase tracking-wider text-sky-400"
-            >Portfólio em Produção</span
-          >
-          <h2
-            class="font-display text-3xl sm:text-4xl font-bold text-white mt-2"
-          >
-            Projetos Entregues e Autorais
-          </h2>
-          <p class="mt-2 text-slate-400 text-base">
-            Sites e aplicações web publicados no ar, com foco em clareza,
-            desempenho e conversão.
-          </p>
+            Ir para Projetos Autorais
+            <i data-lucide="arrow-down" class="w-4 h-4"></i>
+          </a>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          <!-- EBM Ferragens -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-7">
+          <!-- Cliente Real: EBM Ferragens -->
           <div
-            class="card-studio reveal-item rounded-2xl p-6 flex flex-col justify-between"
+            class="card-studio rounded-2xl overflow-hidden flex flex-col group border-emerald-500/30"
           >
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-4">
-                <span
-                  class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-0.5 rounded"
-                >
-                  Site Comercial
-                </span>
-                <span class="text-[11px] font-mono text-slate-400"
-                  >Ferragens</span
-                >
-              </div>
-              <h3 class="font-display text-xl font-bold text-white mb-2">
-                EBM Ferragens
-              </h3>
-              <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                Site institucional e vitrine de materiais de construção e
-                ferramentas com acesso direto ao WhatsApp da loja.
-              </p>
-            </div>
             <div
-              class="flex items-center justify-between gap-3 pt-4 border-t border-[#192640]"
+              class="bg-[#05080F] px-4 py-3 border-b border-[#192640] flex items-center justify-between gap-2"
             >
-              <a
-                href="https://ebm-ferragens.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-press bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-semibold px-4 py-2.5 rounded-xl inline-flex items-center gap-1.5"
-              >
-                <span>Visitar Site</span>
-                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-              </a>
-              <a
-                href="https://wa.me/5511933013125?text=Ol%C3%A1%2C%20vi%20o%20site%20da%20EBM%20Ferragens%20e%20quero%20um%20site%20para%20minha%20loja."
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-xs font-medium text-slate-300 hover:text-white transition-colors"
-              >
-                Quero um assim
-              </a>
-            </div>
-          </div>
-
-          <!-- TOŪ -->
-          <div
-            class="card-studio reveal-item rounded-2xl p-6 flex flex-col justify-between"
-          >
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-4">
-                <span
-                  class="text-[11px] font-semibold uppercase tracking-wider text-sky-400 bg-sky-500/10 border border-sky-500/20 px-2.5 py-0.5 rounded"
-                >
-                  Catálogo Web
-                </span>
-                <span class="text-[11px] font-mono text-slate-400"
-                  >React &amp; TS</span
-                >
+              <div class="flex items-center gap-1.5 flex-shrink-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
               </div>
-              <h3 class="font-display text-xl font-bold text-white mb-2">
-                TOŪ
-              </h3>
-              <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                Catálogo web em React e TypeScript com navegação de produtos e
-                direcionamento direto para atendimento no WhatsApp.
-              </p>
-            </div>
-            <div
-              class="flex items-center justify-between gap-3 pt-4 border-t border-[#192640]"
-            >
-              <a
-                href="https://tou-ecommerce.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-press bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-semibold px-4 py-2.5 rounded-xl inline-flex items-center gap-1.5"
-              >
-                <span>Visitar Site</span>
-                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-              </a>
-              <a
-                href="https://wa.me/5511933013125?text=Ol%C3%A1%2C%20vi%20o%20projeto%20da%20TO%C5%AA%20no%20portf%C3%B3lio%20e%20quero%20um%20cat%C3%A1logo%20assim."
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-xs font-medium text-slate-300 hover:text-white transition-colors"
-              >
-                Quero um assim
-              </a>
-            </div>
-          </div>
-
-          <!-- ContaCerta -->
-          <div
-            class="card-studio reveal-item rounded-2xl p-6 flex flex-col justify-between"
-          >
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-4">
-                <span
-                  class="text-[11px] font-semibold uppercase tracking-wider text-sky-400 bg-sky-500/10 border border-sky-500/20 px-2.5 py-0.5 rounded"
-                >
-                  Projeto Autoral
-                </span>
-                <span class="text-[11px] font-mono text-slate-400"
-                  >Calculadoras</span
-                >
-              </div>
-              <h3 class="font-display text-xl font-bold text-white mb-2">
-                ContaCerta
-              </h3>
-              <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                Portal de calculadoras financeiras e trabalhistas na web,
-                pensado para consultas rápidas no celular ou computador.
-              </p>
-            </div>
-            <div
-              class="flex items-center justify-between gap-3 pt-4 border-t border-[#192640]"
-            >
-              <a
-                href="https://contacerta-fmwebdev.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-press bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-semibold px-4 py-2.5 rounded-xl inline-flex items-center gap-1.5"
-              >
-                <span>Abrir App</span>
-                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-              </a>
-              <a
-                href="https://wa.me/5511933013125?text=Ol%C3%A1%2C%20vi%20o%20ContaCerta%20e%20quero%20uma%20ferramenta%20web%20para%20meu%20neg%C3%B3cio."
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-xs font-medium text-slate-300 hover:text-white transition-colors"
-              >
-                Quero um assim
-              </a>
-            </div>
-          </div>
-
-          <!-- TempoCerto -->
-          <div
-            class="card-studio reveal-item rounded-2xl p-6 flex flex-col justify-between"
-          >
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-4">
-                <span
-                  class="text-[11px] font-semibold uppercase tracking-wider text-sky-400 bg-sky-500/10 border border-sky-500/20 px-2.5 py-0.5 rounded"
-                >
-                  Projeto Autoral
-                </span>
-                <span class="text-[11px] font-mono text-slate-400"
-                  >Clima &amp; Planejamento</span
-                >
-              </div>
-              <h3 class="font-display text-xl font-bold text-white mb-2">
-                TempoCerto
-              </h3>
-              <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                Aplicação web para consulta de clima e planejamento de
-                compromissos com visualização objetiva e compartilhamento.
-              </p>
-            </div>
-            <div
-              class="flex items-center justify-between gap-3 pt-4 border-t border-[#192640]"
-            >
-              <a
-                href="https://tempo-certo-la4w.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-press bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-semibold px-4 py-2.5 rounded-xl inline-flex items-center gap-1.5"
-              >
-                <span>Abrir App</span>
-                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-              </a>
-              <a
-                href="https://wa.me/5511933013125?text=Ol%C3%A1%2C%20vi%20o%20TempoCerto%20e%20quero%20uma%20aplica%C3%A7%C3%A3o%20web%20sob%20medida."
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-xs font-medium text-slate-300 hover:text-white transition-colors"
-              >
-                Quero um assim
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Modelos Demonstrativos por Segmento -->
-      <section
-        id="modelos"
-        class="py-24 bg-[#070C16] border-t border-[#192640]/70"
-      >
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div
-            class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12"
-          >
-            <div class="max-w-2xl">
               <span
-                class="text-xs font-semibold uppercase tracking-wider text-sky-400"
-                >Demonstrações Prontas</span
+                class="text-[11px] font-mono text-slate-400 bg-[#0A1120] px-2.5 py-0.5 rounded border border-[#192640] truncate"
+                >ebm-ferragens.vercel.app</span
               >
-              <h2
-                class="font-display text-3xl sm:text-4xl font-bold text-white mt-2"
+              <span
+                class="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded flex-shrink-0"
               >
-                Modelos por Segmento
-              </h2>
-              <p class="mt-2 text-slate-400 text-base">
-                Estruturas testadas e adaptáveis com a identidade, serviços e
-                WhatsApp do seu negócio.
-              </p>
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> No
+                Ar
+              </span>
             </div>
 
-            <!-- Filtros rápidos -->
-            <div class="flex flex-wrap gap-2" id="filtro-modelos">
-              <button
-                type="button"
-                data-filter="all"
-                class="filter-btn bg-sky-500 text-slate-950 text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors"
+            <div class="h-52 overflow-hidden relative bg-[#05080F]">
+              <img
+                src="https://images.unsplash.com/photo-1581147036324-c17ac41dfa6c?auto=format&fit=crop&q=80&w=800"
+                alt="Site EBM Ferragens"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-3">
+                  <span
+                    class="text-[11px] font-medium text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-0.5 rounded"
+                    >Cliente Real</span
+                  >
+                  <span
+                    class="text-[11px] font-medium text-slate-300 bg-[#05080F] border border-[#192640] px-2.5 py-0.5 rounded"
+                    >Catálogo &amp; WhatsApp</span
+                  >
+                </div>
+                <h3 class="font-display text-lg font-bold text-white mb-2">
+                  EBM Ferragens
+                </h3>
+                <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                  Site comercial desenvolvido para loja de ferragens e
+                  ferramentas. Apresenta categorias de produtos, localização e
+                  atendimento direto via WhatsApp.
+                </p>
+              </div>
+              <div
+                class="flex items-center justify-between gap-3 pt-4 border-t border-[#192640]"
               >
-                Todos (8)
-              </button>
-              <button
-                type="button"
-                data-filter="servicos"
-                class="filter-btn bg-[#0A1120] text-slate-300 hover:text-white border border-[#192640] text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors"
-              >
-                Serviços &amp; Saúde
-              </button>
-              <button
-                type="button"
-                data-filter="alimentacao"
-                class="filter-btn bg-[#0A1120] text-slate-300 hover:text-white border border-[#192640] text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors"
-              >
-                Alimentação
-              </button>
-              <button
-                type="button"
-                data-filter="auto-estetica"
-                class="filter-btn bg-[#0A1120] text-slate-300 hover:text-white border border-[#192640] text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors"
-              >
-                Auto &amp; Estética
-              </button>
+                <a
+                  href="https://ebm-ferragens.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-semibold px-4 py-2.5 rounded-xl transition-colors inline-flex items-center gap-1.5"
+                >
+                  Visitar Site
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+                <a
+                  href="https://wa.me/5511933013125?text=Olá,%20vi%20o%20site%20da%20EBM%20Ferragens%20e%20quero%20um%20para%20minha%20loja."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-xs font-medium text-slate-300 hover:text-white transition-colors"
+                >
+                  Quero um assim
+                </a>
+              </div>
             </div>
           </div>
 
+          <!-- Projeto: TOŪ -->
           <div
-            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
-            id="grid-modelos"
+            class="card-studio rounded-2xl overflow-hidden flex flex-col group border-emerald-500/30"
           >
-            <!-- 1. Barbearia -->
-            <article
-              data-category="auto-estetica"
-              class="modelo-card card-studio reveal-item rounded-2xl p-6 flex flex-col justify-between"
+            <div
+              class="bg-[#05080F] px-4 py-3 border-b border-[#192640] flex items-center justify-between gap-2"
             >
+              <div class="flex items-center gap-1.5 flex-shrink-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+              </div>
+              <span
+                class="text-[11px] font-mono text-slate-400 bg-[#0A1120] px-2.5 py-0.5 rounded border border-[#192640] truncate"
+                >tou-ecommerce.vercel.app</span
+              >
+              <span
+                class="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded flex-shrink-0"
+              >
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> No
+                Ar
+              </span>
+            </div>
+
+            <div class="h-52 overflow-hidden relative bg-[#05080F]">
+              <img
+                src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&q=80&w=800"
+                alt="Catálogo web TOŪ"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+
+            <div class="p-6 flex-1 flex flex-col justify-between">
               <div>
-                <div
-                  class="w-10 h-10 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 mb-4"
-                >
-                  <i data-lucide="scissors" class="w-5 h-5"></i>
+                <div class="flex flex-wrap items-center gap-2 mb-3">
+                  <span
+                    class="text-[11px] font-medium text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-0.5 rounded"
+                    >Catálogo Web</span
+                  >
+                  <span
+                    class="text-[11px] font-medium text-slate-300 bg-[#05080F] border border-[#192640] px-2.5 py-0.5 rounded"
+                    >React &amp; WhatsApp</span
+                  >
                 </div>
-                <h3 class="font-display text-lg font-bold text-white mb-1.5">
+                <h3 class="font-display text-lg font-bold text-white mb-2">
+                  TOŪ
+                </h3>
+                <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                  Catálogo digital desenvolvido em React e TypeScript com
+                  vitrine de produtos e direcionamento direto para atendimento
+                  via WhatsApp.
+                </p>
+              </div>
+              <div
+                class="flex items-center justify-between gap-3 pt-4 border-t border-[#192640]"
+              >
+                <a
+                  href="https://tou-ecommerce.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-semibold px-4 py-2.5 rounded-xl transition-colors inline-flex items-center gap-1.5"
+                >
+                  Visitar Site
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+                <a
+                  href="https://wa.me/5511933013125?text=Olá,%20vi%20o%20projeto%20da%20TOŪ%20no%20portfólio%20e%20quero%20um%20catálogo%20assim."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-xs font-medium text-slate-300 hover:text-white transition-colors"
+                >
+                  Quero um assim
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Projetos Autorais & Ferramentas Web -->
+    <section
+      id="projetos-autorais"
+      class="py-24 bg-[#05080F] border-t border-[#192640]/70 relative z-10"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div
+          class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-4"
+        >
+          <div>
+            <span
+              class="text-xs font-semibold uppercase tracking-wider text-sky-400"
+              >Criação Própria • FM WebDev</span
+            >
+            <h2
+              class="font-display text-3xl sm:text-4xl font-bold text-white mt-2"
+            >
+              Projetos Autorais
+            </h2>
+            <p class="mt-2 text-slate-400 text-base">
+              Ferramentas e aplicações web criadas do zero por Felipe Martins.
+            </p>
+          </div>
+          <a
+            href="#modelos"
+            class="text-sm font-semibold text-sky-400 hover:text-sky-300 inline-flex items-center gap-1.5"
+          >
+            Ver Modelos Demonstrativos
+            <i data-lucide="arrow-down" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+          <!-- Autoral 1: ContaCerta -->
+          <div
+            class="card-studio rounded-2xl overflow-hidden flex flex-col group border-sky-500/30"
+          >
+            <div
+              class="bg-[#05080F] px-4 py-3 border-b border-[#192640] flex items-center justify-between gap-2"
+            >
+              <div class="flex items-center gap-1.5 flex-shrink-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+              </div>
+              <span
+                class="text-[11px] font-mono text-slate-400 bg-[#0A1120] px-2.5 py-0.5 rounded border border-[#192640] truncate"
+                >contacerta-fmwebdev.vercel.app</span
+              >
+              <span
+                class="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-sky-400 bg-sky-500/10 border border-sky-500/20 px-2 py-0.5 rounded flex-shrink-0"
+              >
+                Autoral
+              </span>
+            </div>
+
+            <div class="h-52 overflow-hidden relative bg-[#05080F]">
+              <img
+                src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&q=80&w=800"
+                alt="Portal ContaCerta de calculadoras financeiras e trabalhistas"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-3">
+                  <span
+                    class="text-[11px] font-medium text-sky-300 bg-sky-500/10 border border-sky-500/20 px-2.5 py-0.5 rounded"
+                    >Projeto Autoral</span
+                  >
+                  <span
+                    class="text-[11px] font-medium text-slate-300 bg-[#0A1120] border border-[#192640] px-2.5 py-0.5 rounded"
+                    >Calculadoras Web</span
+                  >
+                </div>
+                <h3 class="font-display text-lg font-bold text-white mb-2">
+                  ContaCerta
+                </h3>
+                <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                  Portal autoral de calculadoras financeiras e trabalhistas
+                  desenvolvido para consultas rápidas e práticas no navegador.
+                </p>
+              </div>
+              <div
+                class="flex items-center justify-between gap-3 pt-4 border-t border-[#192640]"
+              >
+                <a
+                  href="https://contacerta-fmwebdev.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-semibold px-4 py-2.5 rounded-xl transition-colors inline-flex items-center gap-1.5"
+                >
+                  Abrir ContaCerta
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+                <a
+                  href="https://wa.me/5511933013125?text=Olá,%20vi%20o%20projeto%20autoral%20ContaCerta%20e%20quero%20uma%20ferramenta%20web%20assim."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-xs font-medium text-slate-300 hover:text-white transition-colors"
+                >
+                  Quero uma ferramenta assim
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Autoral 2: TempoCerto -->
+          <div
+            class="card-studio rounded-2xl overflow-hidden flex flex-col group border-sky-500/30"
+          >
+            <div
+              class="bg-[#05080F] px-4 py-3 border-b border-[#192640] flex items-center justify-between gap-2"
+            >
+              <div class="flex items-center gap-1.5 flex-shrink-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+              </div>
+              <span
+                class="text-[11px] font-mono text-slate-400 bg-[#0A1120] px-2.5 py-0.5 rounded border border-[#192640] truncate"
+                >tempo-certo-la4w.vercel.app</span
+              >
+              <span
+                class="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-sky-400 bg-sky-500/10 border border-sky-500/20 px-2 py-0.5 rounded flex-shrink-0"
+              >
+                Autoral
+              </span>
+            </div>
+
+            <div class="h-52 overflow-hidden relative bg-[#05080F]">
+              <img
+                src="https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?auto=format&fit=crop&q=80&w=800"
+                alt="Aplicação web TempoCerto para clima e planejamento"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-3">
+                  <span
+                    class="text-[11px] font-medium text-sky-300 bg-sky-500/10 border border-sky-500/20 px-2.5 py-0.5 rounded"
+                    >Projeto Autoral</span
+                  >
+                  <span
+                    class="text-[11px] font-medium text-slate-300 bg-[#0A1120] border border-[#192640] px-2.5 py-0.5 rounded"
+                    >Clima &amp; Planejamento</span
+                  >
+                </div>
+                <h3 class="font-display text-lg font-bold text-white mb-2">
+                  TempoCerto
+                </h3>
+                <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                  Aplicação web autoral voltada a consulta de clima, organização
+                  de planos e compartilhamento rápido com outras pessoas.
+                </p>
+              </div>
+              <div
+                class="flex items-center justify-between gap-3 pt-4 border-t border-[#192640]"
+              >
+                <a
+                  href="https://tempo-certo-la4w.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-semibold px-4 py-2.5 rounded-xl transition-colors inline-flex items-center gap-1.5"
+                >
+                  Abrir TempoCerto
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+                <a
+                  href="https://wa.me/5511933013125?text=Olá,%20vi%20o%20projeto%20autoral%20TempoCerto%20e%20quero%20uma%20aplicação%20web%20assim."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-xs font-medium text-slate-300 hover:text-white transition-colors"
+                >
+                  Quero uma aplicação assim
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Modelos Demonstrativos por Segmento -->
+    <section
+      id="modelos"
+      class="py-24 bg-[#070C16] border-t border-[#192640]/70 relative z-10"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div
+          class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-4"
+        >
+          <div>
+            <span
+              class="text-xs font-semibold uppercase tracking-wider text-sky-400"
+              >Demonstrações Interativas</span
+            >
+            <h2
+              class="font-display text-3xl sm:text-4xl font-bold text-white mt-2"
+            >
+              Modelos Demonstrativos
+            </h2>
+            <p class="mt-2 text-slate-400 text-base">
+              Exemplos de estrutura e layout prontos para adaptar ao seu
+              segmento.
+            </p>
+          </div>
+          <a
+            href="aplicativos.html"
+            class="text-sm font-semibold text-sky-400 hover:text-sky-300 inline-flex items-center gap-1.5"
+          >
+            Ver também Aplicativos
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+          <!-- 1. Modelo: Barbearia -->
+          <div
+            class="card-studio rounded-2xl overflow-hidden flex flex-col group"
+          >
+            <div
+              class="bg-[#05080F] px-4 py-3 border-b border-[#192640] flex items-center justify-between gap-2"
+            >
+              <div class="flex items-center gap-1.5 flex-shrink-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+              </div>
+              <span
+                class="text-[11px] font-mono text-slate-500 bg-[#0A1120] px-2.5 py-0.5 rounded border border-[#192640] truncate"
+                >fmwebdev.com/barbearia</span
+              >
+              <span
+                class="text-[10px] text-sky-400 font-semibold uppercase tracking-wider flex-shrink-0"
+                >Modelo</span
+              >
+            </div>
+
+            <div class="h-52 overflow-hidden relative bg-[#05080F]">
+              <img
+                src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&q=80&w=800"
+                alt="Modelo de site para Barbearia"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-3">
+                  <span
+                    class="text-[11px] font-medium text-slate-300 bg-[#0A1120] border border-[#192640] px-2.5 py-0.5 rounded"
+                    >Tabela de Preços</span
+                  >
+                  <span
+                    class="text-[11px] font-medium text-slate-300 bg-[#0A1120] border border-[#192640] px-2.5 py-0.5 rounded"
+                    >Agendamento</span
+                  >
+                </div>
+                <h3 class="font-display text-lg font-bold text-white mb-2">
                   Barbearia &amp; Estilo
                 </h3>
                 <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                  Tabela de serviços, combos, barbeiros e chamada direta para
-                  agendamento no WhatsApp.
+                  Página pensada para aumentar o agendamento recorrente. Exibe
+                  cortes, combos, barbeiros, horários e botão direto no
+                  WhatsApp.
                 </p>
               </div>
               <div
@@ -649,38 +1092,74 @@
               >
                 <a
                   href="barbearia.html"
-                  class="text-xs font-semibold text-sky-400 hover:text-sky-300 inline-flex items-center gap-1"
-                >
-                  <span>Demonstração</span>
-                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-                </a>
-                <a
-                  href="https://wa.me/5511933013125?text=Ol%C3%A1%2C%20gostei%20do%20modelo%20de%20Barbearia%20e%20quero%20um%20site%20assim."
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="text-xs text-slate-400 hover:text-white transition-colors"
-                  >Quero um assim</a
+                  class="bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-semibold px-4 py-2.5 rounded-xl transition-colors inline-flex items-center gap-1.5"
                 >
+                  Demonstração
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+                <a
+                  href="https://wa.me/5511933013125?text=Olá,%20gostaria%20de%20um%20site%20parecido%20com%20o%20modelo%20de%20Barbearia."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-xs font-medium text-slate-300 hover:text-white transition-colors"
+                >
+                  Quero um assim
+                </a>
               </div>
-            </article>
+            </div>
+          </div>
 
-            <!-- 2. Oficina -->
-            <article
-              data-category="auto-estetica"
-              class="modelo-card card-studio reveal-item rounded-2xl p-6 flex flex-col justify-between"
+          <!-- 2. Modelo: Oficina -->
+          <div
+            class="card-studio rounded-2xl overflow-hidden flex flex-col group"
+          >
+            <div
+              class="bg-[#05080F] px-4 py-3 border-b border-[#192640] flex items-center justify-between gap-2"
             >
+              <div class="flex items-center gap-1.5 flex-shrink-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+              </div>
+              <span
+                class="text-[11px] font-mono text-slate-500 bg-[#0A1120] px-2.5 py-0.5 rounded border border-[#192640] truncate"
+                >fmwebdev.com/oficina</span
+              >
+              <span
+                class="text-[10px] text-sky-400 font-semibold uppercase tracking-wider flex-shrink-0"
+                >Modelo</span
+              >
+            </div>
+
+            <div class="h-52 overflow-hidden relative bg-[#05080F]">
+              <img
+                src="oficina.jpg"
+                alt="Modelo de site para Oficina Mecânica"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+
+            <div class="p-6 flex-1 flex flex-col justify-between">
               <div>
-                <div
-                  class="w-10 h-10 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 mb-4"
-                >
-                  <i data-lucide="wrench" class="w-5 h-5"></i>
+                <div class="flex flex-wrap items-center gap-2 mb-3">
+                  <span
+                    class="text-[11px] font-medium text-slate-300 bg-[#0A1120] border border-[#192640] px-2.5 py-0.5 rounded"
+                    >Diagnóstico</span
+                  >
+                  <span
+                    class="text-[11px] font-medium text-slate-300 bg-[#0A1120] border border-[#192640] px-2.5 py-0.5 rounded"
+                    >Orçamento Rápido</span
+                  >
                 </div>
-                <h3 class="font-display text-lg font-bold text-white mb-1.5">
+                <h3 class="font-display text-lg font-bold text-white mb-2">
                   Oficina &amp; Mecânica
                 </h3>
                 <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                  Especialidades mecânicas, diagnóstico, localização e pedido de
-                  orçamento rápido para motoristas.
+                  Estrutura feita para passar credibilidade técnica. Lista
+                  serviços mecânicos, processo de aprovação e contato rápido no
+                  WhatsApp.
                 </p>
               </div>
               <div
@@ -688,38 +1167,74 @@
               >
                 <a
                   href="oficina.html"
-                  class="text-xs font-semibold text-sky-400 hover:text-sky-300 inline-flex items-center gap-1"
-                >
-                  <span>Demonstração</span>
-                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-                </a>
-                <a
-                  href="https://wa.me/5511933013125?text=Ol%C3%A1%2C%20gostei%20do%20modelo%20de%20Oficina%20e%20quero%20um%20site%20assim."
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="text-xs text-slate-400 hover:text-white transition-colors"
-                  >Quero um assim</a
+                  class="bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-semibold px-4 py-2.5 rounded-xl transition-colors inline-flex items-center gap-1.5"
                 >
+                  Demonstração
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+                <a
+                  href="https://wa.me/5511933013125?text=Olá,%20gostaria%20de%20um%20site%20parecido%20com%20o%20modelo%20de%20Oficina."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-xs font-medium text-slate-300 hover:text-white transition-colors"
+                >
+                  Quero um assim
+                </a>
               </div>
-            </article>
+            </div>
+          </div>
 
-            <!-- 3. Veterinária -->
-            <article
-              data-category="servicos"
-              class="modelo-card card-studio reveal-item rounded-2xl p-6 flex flex-col justify-between"
+          <!-- 3. Modelo: Clínica Veterinária -->
+          <div
+            class="card-studio rounded-2xl overflow-hidden flex flex-col group"
+          >
+            <div
+              class="bg-[#05080F] px-4 py-3 border-b border-[#192640] flex items-center justify-between gap-2"
             >
+              <div class="flex items-center gap-1.5 flex-shrink-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+              </div>
+              <span
+                class="text-[11px] font-mono text-slate-500 bg-[#0A1120] px-2.5 py-0.5 rounded border border-[#192640] truncate"
+                >fmwebdev.com/veterinaria</span
+              >
+              <span
+                class="text-[10px] text-sky-400 font-semibold uppercase tracking-wider flex-shrink-0"
+                >Modelo</span
+              >
+            </div>
+
+            <div class="h-52 overflow-hidden relative bg-[#05080F]">
+              <img
+                src="https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?auto=format&fit=crop&q=80&w=800"
+                alt="Modelo de site para Clínica Veterinária"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+
+            <div class="p-6 flex-1 flex flex-col justify-between">
               <div>
-                <div
-                  class="w-10 h-10 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 mb-4"
-                >
-                  <i data-lucide="heart-pulse" class="w-5 h-5"></i>
+                <div class="flex flex-wrap items-center gap-2 mb-3">
+                  <span
+                    class="text-[11px] font-medium text-slate-300 bg-[#0A1120] border border-[#192640] px-2.5 py-0.5 rounded"
+                    >Consultas &amp; Vacinas</span
+                  >
+                  <span
+                    class="text-[11px] font-medium text-slate-300 bg-[#0A1120] border border-[#192640] px-2.5 py-0.5 rounded"
+                    >Agendamento</span
+                  >
                 </div>
-                <h3 class="font-display text-lg font-bold text-white mb-1.5">
+                <h3 class="font-display text-lg font-bold text-white mb-2">
                   Clínica Veterinária &amp; Pet
                 </h3>
                 <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                  Consultas, vacinação, banho e tosa e atendimento rápido para
-                  tutores de cães e gatos.
+                  Layout acolhedor focado em confiança e agendamento rápido.
+                  Destaca especialidades clínicas, vacinação, banho &amp; tosa e
+                  horários.
                 </p>
               </div>
               <div
@@ -727,38 +1242,73 @@
               >
                 <a
                   href="veterinaria.html"
-                  class="text-xs font-semibold text-sky-400 hover:text-sky-300 inline-flex items-center gap-1"
-                >
-                  <span>Demonstração</span>
-                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-                </a>
-                <a
-                  href="https://wa.me/5511933013125?text=Ol%C3%A1%2C%20gostei%20do%20modelo%20Veterin%C3%A1rio%20e%20quero%20um%20site%20assim."
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="text-xs text-slate-400 hover:text-white transition-colors"
-                  >Quero um assim</a
+                  class="bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-semibold px-4 py-2.5 rounded-xl transition-colors inline-flex items-center gap-1.5"
                 >
+                  Demonstração
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+                <a
+                  href="https://wa.me/5511933013125?text=Olá,%20gostaria%20de%20um%20site%20parecido%20com%20o%20modelo%20de%20Clínica%20Veterinária."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-xs font-medium text-slate-300 hover:text-white transition-colors"
+                >
+                  Quero um assim
+                </a>
               </div>
-            </article>
+            </div>
+          </div>
 
-            <!-- 4. Restaurante -->
-            <article
-              data-category="alimentacao"
-              class="modelo-card card-studio reveal-item rounded-2xl p-6 flex flex-col justify-between"
+          <!-- 4. Modelo: Restaurante -->
+          <div
+            class="card-studio rounded-2xl overflow-hidden flex flex-col group"
+          >
+            <div
+              class="bg-[#05080F] px-4 py-3 border-b border-[#192640] flex items-center justify-between gap-2"
             >
+              <div class="flex items-center gap-1.5 flex-shrink-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+              </div>
+              <span
+                class="text-[11px] font-mono text-slate-500 bg-[#0A1120] px-2.5 py-0.5 rounded border border-[#192640] truncate"
+                >fmwebdev.com/restaurante</span
+              >
+              <span
+                class="text-[10px] text-sky-400 font-semibold uppercase tracking-wider flex-shrink-0"
+                >Modelo</span
+              >
+            </div>
+
+            <div class="h-52 overflow-hidden relative bg-[#05080F]">
+              <img
+                src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&q=80&w=800"
+                alt="Modelo de site para Restaurante"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+
+            <div class="p-6 flex-1 flex flex-col justify-between">
               <div>
-                <div
-                  class="w-10 h-10 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 mb-4"
-                >
-                  <i data-lucide="utensils" class="w-5 h-5"></i>
+                <div class="flex flex-wrap items-center gap-2 mb-3">
+                  <span
+                    class="text-[11px] font-medium text-slate-300 bg-[#0A1120] border border-[#192640] px-2.5 py-0.5 rounded"
+                    >Cardápio</span
+                  >
+                  <span
+                    class="text-[11px] font-medium text-slate-300 bg-[#0A1120] border border-[#192640] px-2.5 py-0.5 rounded"
+                    >Reservas &amp; Pedidos</span
+                  >
                 </div>
-                <h3 class="font-display text-lg font-bold text-white mb-1.5">
+                <h3 class="font-display text-lg font-bold text-white mb-2">
                   Restaurante &amp; Cozinha
                 </h3>
                 <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                  Destaques do cardápio, pratos do dia, horários de
-                  funcionamento e pedidos ou reservas.
+                  Apresenta pratos principais, sugestão da casa, horários de
+                  funcionamento e pedido ou reserva direto via WhatsApp.
                 </p>
               </div>
               <div
@@ -766,38 +1316,73 @@
               >
                 <a
                   href="restaurante.html"
-                  class="text-xs font-semibold text-sky-400 hover:text-sky-300 inline-flex items-center gap-1"
-                >
-                  <span>Demonstração</span>
-                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-                </a>
-                <a
-                  href="https://wa.me/5511933013125?text=Ol%C3%A1%2C%20gostei%20do%20modelo%20de%20Restaurante%20e%20quero%20um%20site%20assim."
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="text-xs text-slate-400 hover:text-white transition-colors"
-                  >Quero um assim</a
+                  class="bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-semibold px-4 py-2.5 rounded-xl transition-colors inline-flex items-center gap-1.5"
                 >
+                  Demonstração
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+                <a
+                  href="https://wa.me/5511933013125?text=Olá,%20gostaria%20de%20um%20site%20parecido%20com%20o%20modelo%20de%20Restaurante."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-xs font-medium text-slate-300 hover:text-white transition-colors"
+                >
+                  Quero um assim
+                </a>
               </div>
-            </article>
+            </div>
+          </div>
 
-            <!-- 5. Padaria -->
-            <article
-              data-category="alimentacao"
-              class="modelo-card card-studio reveal-item rounded-2xl p-6 flex flex-col justify-between"
+          <!-- 5. Modelo: Padaria -->
+          <div
+            class="card-studio rounded-2xl overflow-hidden flex flex-col group"
+          >
+            <div
+              class="bg-[#05080F] px-4 py-3 border-b border-[#192640] flex items-center justify-between gap-2"
             >
+              <div class="flex items-center gap-1.5 flex-shrink-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+              </div>
+              <span
+                class="text-[11px] font-mono text-slate-500 bg-[#0A1120] px-2.5 py-0.5 rounded border border-[#192640] truncate"
+                >fmwebdev.com/padaria</span
+              >
+              <span
+                class="text-[10px] text-sky-400 font-semibold uppercase tracking-wider flex-shrink-0"
+                >Modelo</span
+              >
+            </div>
+
+            <div class="h-52 overflow-hidden relative bg-[#05080F]">
+              <img
+                src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&q=80&w=800"
+                alt="Modelo de site para Padaria"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+
+            <div class="p-6 flex-1 flex flex-col justify-between">
               <div>
-                <div
-                  class="w-10 h-10 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 mb-4"
-                >
-                  <i data-lucide="croissant" class="w-5 h-5"></i>
+                <div class="flex flex-wrap items-center gap-2 mb-3">
+                  <span
+                    class="text-[11px] font-medium text-slate-300 bg-[#0A1120] border border-[#192640] px-2.5 py-0.5 rounded"
+                    >Vitrine &amp; Café</span
+                  >
+                  <span
+                    class="text-[11px] font-medium text-slate-300 bg-[#0A1120] border border-[#192640] px-2.5 py-0.5 rounded"
+                    >Encomendas</span
+                  >
                 </div>
-                <h3 class="font-display text-lg font-bold text-white mb-1.5">
+                <h3 class="font-display text-lg font-bold text-white mb-2">
                   Padaria &amp; Confeitaria
                 </h3>
                 <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                  Vitrine de pães, cafés, tortas e encomendas sob medida com
-                  envio rápido no WhatsApp.
+                  Destaca fornadas, cafeteria, salgados, bolos e encomendas para
+                  festas ou empresas com solicitação rápida.
                 </p>
               </div>
               <div
@@ -805,38 +1390,73 @@
               >
                 <a
                   href="padaria.html"
-                  class="text-xs font-semibold text-sky-400 hover:text-sky-300 inline-flex items-center gap-1"
-                >
-                  <span>Demonstração</span>
-                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-                </a>
-                <a
-                  href="https://wa.me/5511933013125?text=Ol%C3%A1%2C%20gostei%20do%20modelo%20de%20Padaria%20e%20quero%20um%20site%20assim."
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="text-xs text-slate-400 hover:text-white transition-colors"
-                  >Quero um assim</a
+                  class="bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-semibold px-4 py-2.5 rounded-xl transition-colors inline-flex items-center gap-1.5"
                 >
+                  Demonstração
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+                <a
+                  href="https://wa.me/5511933013125?text=Olá,%20gostaria%20de%20um%20site%20parecido%20com%20o%20modelo%20de%20Padaria."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-xs font-medium text-slate-300 hover:text-white transition-colors"
+                >
+                  Quero um assim
+                </a>
               </div>
-            </article>
+            </div>
+          </div>
 
-            <!-- 6. Farmácia -->
-            <article
-              data-category="servicos"
-              class="modelo-card card-studio reveal-item rounded-2xl p-6 flex flex-col justify-between"
+          <!-- 6. Modelo: Farmácia -->
+          <div
+            class="card-studio rounded-2xl overflow-hidden flex flex-col group"
+          >
+            <div
+              class="bg-[#05080F] px-4 py-3 border-b border-[#192640] flex items-center justify-between gap-2"
             >
+              <div class="flex items-center gap-1.5 flex-shrink-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+              </div>
+              <span
+                class="text-[11px] font-mono text-slate-500 bg-[#0A1120] px-2.5 py-0.5 rounded border border-[#192640] truncate"
+                >fmwebdev.com/farmacia</span
+              >
+              <span
+                class="text-[10px] text-sky-400 font-semibold uppercase tracking-wider flex-shrink-0"
+                >Modelo</span
+              >
+            </div>
+
+            <div class="h-52 overflow-hidden relative bg-[#05080F]">
+              <img
+                src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&q=80&w=800"
+                alt="Modelo de site para Farmácia"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+
+            <div class="p-6 flex-1 flex flex-col justify-between">
               <div>
-                <div
-                  class="w-10 h-10 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 mb-4"
-                >
-                  <i data-lucide="pill" class="w-5 h-5"></i>
+                <div class="flex flex-wrap items-center gap-2 mb-3">
+                  <span
+                    class="text-[11px] font-medium text-slate-300 bg-[#0A1120] border border-[#192640] px-2.5 py-0.5 rounded"
+                    >Cotação &amp; Receita</span
+                  >
+                  <span
+                    class="text-[11px] font-medium text-slate-300 bg-[#0A1120] border border-[#192640] px-2.5 py-0.5 rounded"
+                    >Delivery</span
+                  >
                 </div>
-                <h3 class="font-display text-lg font-bold text-white mb-1.5">
+                <h3 class="font-display text-lg font-bold text-white mb-2">
                   Farmácia &amp; Saúde
                 </h3>
                 <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                  Cotação de medicamentos, itens de perfumaria, envio de receita
-                  e entrega local.
+                  Facilita cotação de medicamentos, envio de receita,
+                  dermocosméticos e solicitação de entrega rápida.
                 </p>
               </div>
               <div
@@ -844,38 +1464,73 @@
               >
                 <a
                   href="farmacia.html"
-                  class="text-xs font-semibold text-sky-400 hover:text-sky-300 inline-flex items-center gap-1"
-                >
-                  <span>Demonstração</span>
-                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-                </a>
-                <a
-                  href="https://wa.me/5511933013125?text=Ol%C3%A1%2C%20gostei%20do%20modelo%20de%20Farm%C3%A1cia%20e%20quero%20um%20site%20assim."
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="text-xs text-slate-400 hover:text-white transition-colors"
-                  >Quero um assim</a
+                  class="bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-semibold px-4 py-2.5 rounded-xl transition-colors inline-flex items-center gap-1.5"
                 >
+                  Demonstração
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+                <a
+                  href="https://wa.me/5511933013125?text=Olá,%20gostaria%20de%20um%20site%20parecido%20com%20o%20modelo%20de%20Farmácia."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-xs font-medium text-slate-300 hover:text-white transition-colors"
+                >
+                  Quero um assim
+                </a>
               </div>
-            </article>
+            </div>
+          </div>
 
-            <!-- 7. Clínica de Estética -->
-            <article
-              data-category="auto-estetica"
-              class="modelo-card card-studio reveal-item rounded-2xl p-6 flex flex-col justify-between"
+          <!-- 7. Modelo: Clínica de Estética -->
+          <div
+            class="card-studio rounded-2xl overflow-hidden flex flex-col group"
+          >
+            <div
+              class="bg-[#05080F] px-4 py-3 border-b border-[#192640] flex items-center justify-between gap-2"
             >
+              <div class="flex items-center gap-1.5 flex-shrink-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+              </div>
+              <span
+                class="text-[11px] font-mono text-slate-500 bg-[#0A1120] px-2.5 py-0.5 rounded border border-[#192640] truncate"
+                >fmwebdev.com/estetica</span
+              >
+              <span
+                class="text-[10px] text-sky-400 font-semibold uppercase tracking-wider flex-shrink-0"
+                >Modelo</span
+              >
+            </div>
+
+            <div class="h-52 overflow-hidden relative bg-[#05080F]">
+              <img
+                src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&q=80&w=800"
+                alt="Modelo de site para Clínica de Estética"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+
+            <div class="p-6 flex-1 flex flex-col justify-between">
               <div>
-                <div
-                  class="w-10 h-10 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 mb-4"
-                >
-                  <i data-lucide="sparkles" class="w-5 h-5"></i>
+                <div class="flex flex-wrap items-center gap-2 mb-3">
+                  <span
+                    class="text-[11px] font-medium text-slate-300 bg-[#0A1120] border border-[#192640] px-2.5 py-0.5 rounded"
+                    >Faciais &amp; Corporais</span
+                  >
+                  <span
+                    class="text-[11px] font-medium text-slate-300 bg-[#0A1120] border border-[#192640] px-2.5 py-0.5 rounded"
+                    >Avaliação</span
+                  >
                 </div>
-                <h3 class="font-display text-lg font-bold text-white mb-1.5">
+                <h3 class="font-display text-lg font-bold text-white mb-2">
                   Clínica de Estética
                 </h3>
                 <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                  Procedimentos faciais e corporais, benefícios e agendamento de
-                  avaliação.
+                  Apresenta protocolos faciais, corporais e relaxantes com foco
+                  em avaliação individual e agendamento.
                 </p>
               </div>
               <div
@@ -883,38 +1538,73 @@
               >
                 <a
                   href="estetica.html"
-                  class="text-xs font-semibold text-sky-400 hover:text-sky-300 inline-flex items-center gap-1"
-                >
-                  <span>Demonstração</span>
-                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-                </a>
-                <a
-                  href="https://wa.me/5511933013125?text=Ol%C3%A1%2C%20gostei%20do%20modelo%20de%20Est%C3%A9tica%20e%20quero%20um%20site%20assim."
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="text-xs text-slate-400 hover:text-white transition-colors"
-                  >Quero um assim</a
+                  class="bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-semibold px-4 py-2.5 rounded-xl transition-colors inline-flex items-center gap-1.5"
                 >
+                  Demonstração
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+                <a
+                  href="https://wa.me/5511933013125?text=Olá,%20gostaria%20de%20um%20site%20parecido%20com%20o%20modelo%20de%20Clínica%20de%20Estética."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-xs font-medium text-slate-300 hover:text-white transition-colors"
+                >
+                  Quero um assim
+                </a>
               </div>
-            </article>
+            </div>
+          </div>
 
-            <!-- 8. Estética Automotiva -->
-            <article
-              data-category="auto-estetica"
-              class="modelo-card card-studio reveal-item rounded-2xl p-6 flex flex-col justify-between"
+          <!-- 8. Modelo: Estética Automotiva & Lava Rápido -->
+          <div
+            class="card-studio rounded-2xl overflow-hidden flex flex-col group"
+          >
+            <div
+              class="bg-[#05080F] px-4 py-3 border-b border-[#192640] flex items-center justify-between gap-2"
             >
+              <div class="flex items-center gap-1.5 flex-shrink-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+              </div>
+              <span
+                class="text-[11px] font-mono text-slate-500 bg-[#0A1120] px-2.5 py-0.5 rounded border border-[#192640] truncate"
+                >fmwebdev.com/estetica-automotiva</span
+              >
+              <span
+                class="text-[10px] text-sky-400 font-semibold uppercase tracking-wider flex-shrink-0"
+                >Modelo</span
+              >
+            </div>
+
+            <div class="h-52 overflow-hidden relative bg-[#05080F]">
+              <img
+                src="https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&q=80&w=800"
+                alt="Modelo de site para Estética Automotiva e Lava Rápido"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+
+            <div class="p-6 flex-1 flex flex-col justify-between">
               <div>
-                <div
-                  class="w-10 h-10 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 mb-4"
-                >
-                  <i data-lucide="car" class="w-5 h-5"></i>
+                <div class="flex flex-wrap items-center gap-2 mb-3">
+                  <span
+                    class="text-[11px] font-medium text-slate-300 bg-[#0A1120] border border-[#192640] px-2.5 py-0.5 rounded"
+                    >Detalhamento &amp; Polimento</span
+                  >
+                  <span
+                    class="text-[11px] font-medium text-slate-300 bg-[#0A1120] border border-[#192640] px-2.5 py-0.5 rounded"
+                    >Agendamento</span
+                  >
                 </div>
-                <h3 class="font-display text-lg font-bold text-white mb-1.5">
-                  Estética Automotiva
+                <h3 class="font-display text-lg font-bold text-white mb-2">
+                  Estética Automotiva &amp; Lava Rápido
                 </h3>
                 <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                  Lavagem detalhada, higienização interna, polimento e
-                  agendamento de serviços automotivos.
+                  Exibe lavagem detalhada, higienização interna, polimento,
+                  combos e agendamento para evitar filas.
                 </p>
               </div>
               <div
@@ -922,118 +1612,321 @@
               >
                 <a
                   href="estetica-automotiva.html"
-                  class="text-xs font-semibold text-sky-400 hover:text-sky-300 inline-flex items-center gap-1"
-                >
-                  <span>Demonstração</span>
-                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-                </a>
-                <a
-                  href="https://wa.me/5511933013125?text=Ol%C3%A1%2C%20gostei%20do%20modelo%20de%20Est%C3%A9tica%20Automotiva%20e%20quero%20um%20site%20assim."
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="text-xs text-slate-400 hover:text-white transition-colors"
-                  >Quero um assim</a
+                  class="bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-semibold px-4 py-2.5 rounded-xl transition-colors inline-flex items-center gap-1.5"
                 >
+                  Demonstração
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+                <a
+                  href="https://wa.me/5511933013125?text=Olá,%20gostaria%20de%20um%20site%20parecido%20com%20o%20modelo%20de%20Estética%20Automotiva."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-xs font-medium text-slate-300 hover:text-white transition-colors"
+                >
+                  Quero um assim
+                </a>
               </div>
-            </article>
+            </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- Planos -->
-      <section
-        id="planos"
-        class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-[#192640]/70"
-      >
+    <!-- Sobre & Processo de Trabalho -->
+    <section
+      id="sobre"
+      class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-[#192640]/70 relative z-10"
+    >
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-20">
+        <div class="lg:col-span-7">
+          <span
+            class="text-xs font-semibold uppercase tracking-wider text-sky-400"
+            >Sobre o Estúdio</span
+          >
+          <h2
+            class="font-display text-3xl sm:text-4xl font-bold text-white mt-2 mb-5"
+          >
+            Engenharia de software aplicada ao comércio local
+          </h2>
+          <p class="text-slate-300 text-base leading-relaxed mb-4">
+            A <strong class="text-white">FM WebDev</strong> foi criada por
+            Felipe Martins em Diadema (SP) com um objetivo prático: oferecer a
+            empresas e autônomos sites com a mesma qualidade técnica de grandes
+            startups, mas com investimento acessível e atendimento direto.
+          </p>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Além do desenvolvimento web comercial, também atuamos com
+            arquitetura de sistemas em Python e desenvolvimento de jogos 3D — o
+            que garante domínio real de código, desempenho e resolução de
+            problemas sem depender de ferramentas engessadas.
+          </p>
+        </div>
+
+        <!-- Card Identidade -->
+        <div class="lg:col-span-5 card-studio rounded-2xl p-7">
+          <div class="flex items-center gap-4 mb-5">
+            <img
+              src="logo.jpg"
+              alt="Logo FM WebDev"
+              class="w-14 h-14 rounded-xl object-cover border border-sky-400/30"
+            />
+            <div>
+              <h3 class="font-display text-lg font-bold text-white">
+                FM WebDev
+              </h3>
+              <p class="text-xs text-sky-400">Engenharia Web &amp; Game Dev</p>
+            </div>
+          </div>
+          <p
+            class="text-slate-300 text-sm leading-relaxed border-l-2 border-sky-400 pl-4 my-4"
+          >
+            "Você cuida de atender bem os seus clientes. Nós cuidamos de toda a
+            parte técnica para o seu negócio ser encontrado na internet."
+          </p>
+          <div
+            class="mt-5 pt-5 border-t border-[#192640] flex items-center justify-between text-xs text-slate-400"
+          >
+            <span class="inline-flex items-center gap-1.5"
+              ><i data-lucide="map-pin" class="w-3.5 h-3.5 text-sky-400"></i>
+              Diadema, SP</span
+            >
+            <a
+              href="https://www.instagram.com/fm.webdev/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-sky-400 hover:underline inline-flex items-center gap-1"
+            >
+              @fm.webdev
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Etapas do Processo -->
+      <div class="mb-10">
+        <h3 class="font-display text-2xl font-bold text-white">
+          Como funciona do início ao ar
+        </h3>
+        <p class="text-slate-400 text-sm mt-1">
+          Processo direto em 4 etapas, sem burocracia.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="card-studio rounded-2xl p-6 relative">
+          <span class="font-mono text-xs text-sky-400 font-semibold"
+            >01 / ALINHAMENTO</span
+          >
+          <h4 class="font-display text-lg font-bold text-white mt-3 mb-2">
+            Conversa Inicial
+          </h4>
+          <p class="text-slate-400 text-xs leading-relaxed">
+            Entendemos seus serviços, diferenciais e o que seu cliente precisa
+            ver logo nos primeiros segundos na página.
+          </p>
+        </div>
+
+        <div class="card-studio rounded-2xl p-6 relative">
+          <span class="font-mono text-xs text-sky-400 font-semibold"
+            >02 / ESTRUTURA</span
+          >
+          <h4 class="font-display text-lg font-bold text-white mt-3 mb-2">
+            Textos e Organização
+          </h4>
+          <p class="text-slate-400 text-xs leading-relaxed">
+            Organizamos suas fotos, logomarca e escrevemos textos claros focados
+            em levar o visitante até o seu WhatsApp.
+          </p>
+        </div>
+
+        <div class="card-studio rounded-2xl p-6 relative">
+          <span class="font-mono text-xs text-sky-400 font-semibold"
+            >03 / CÓDIGO</span
+          >
+          <h4 class="font-display text-lg font-bold text-white mt-3 mb-2">
+            Desenvolvimento
+          </h4>
+          <p class="text-slate-400 text-xs leading-relaxed">
+            Construímos o layout responsivo para celular e computador com foco
+            total em velocidade de carregamento.
+          </p>
+        </div>
+
+        <div class="card-studio rounded-2xl p-6 relative">
+          <span class="font-mono text-xs text-sky-400 font-semibold"
+            >04 / PUBLICAÇÃO</span
+          >
+          <h4 class="font-display text-lg font-bold text-white mt-3 mb-2">
+            Entrega no Ar
+          </h4>
+          <p class="text-slate-400 text-xs leading-relaxed">
+            Você revisa cada detalhe, aprovamos juntos e publicamos o link
+            oficial pronto para divulgar no Google e Instagram.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Planos e Investimento -->
+    <section
+      id="planos"
+      class="py-24 bg-[#070C16] border-t border-[#192640]/70 relative z-10"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-16">
           <span
             class="text-xs font-semibold uppercase tracking-wider text-sky-400"
-            >Investimento Claro</span
+            >Investimento Transparente</span
           >
           <h2
             class="font-display text-3xl sm:text-4xl font-bold text-white mt-2"
           >
-            Modelos de Contratação
+            Planos para o seu momento
           </h2>
           <p class="mt-3 text-slate-400 text-base">
-            Escolha entre entrega pontual ou acompanhamento contínuo com suporte
-            e atualizações.
+            Escolha entre ter o site entregue de uma vez ou contar com nossa
+            gestão mensal contínua.
           </p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
-          <!-- Pacote Essencial -->
+          <!-- Plano Essencial -->
           <div
-            class="card-studio reveal-item rounded-2xl p-8 flex flex-col justify-between"
+            class="card-studio rounded-2xl p-8 flex flex-col justify-between"
           >
             <div>
               <span
                 class="text-xs font-semibold uppercase tracking-wider text-slate-300 bg-[#05080F] border border-[#192640] px-3 py-1 rounded-full"
-                >Projeto Pontual</span
+                >Projeto Único</span
               >
               <h3 class="font-display text-2xl font-bold text-white mt-4 mb-2">
                 Pacote Essencial
               </h3>
               <p class="text-slate-400 text-sm mb-6">
-                Ideal para colocar o site ou landing page do seu negócio no ar
-                com foco em conversão direta.
+                Para quem quer o site institucional pronto, rápido e sem
+                mensalidade de manutenção.
               </p>
-              <ul class="space-y-3 text-slate-300 text-sm mb-8">
+
+              <ul class="space-y-3.5 text-slate-300 text-sm mb-8">
                 <li class="flex items-center gap-3">
                   <i
                     data-lucide="check"
                     class="w-4 h-4 text-sky-400 flex-shrink-0"
                   ></i>
-                  Layout responsivo para celular e computador
+                  Design responsivo (Celular, Tablet e PC)
                 </li>
                 <li class="flex items-center gap-3">
                   <i
                     data-lucide="check"
                     class="w-4 h-4 text-sky-400 flex-shrink-0"
                   ></i>
-                  Botões de contato direto via WhatsApp
+                  Botões estratégicos para WhatsApp
                 </li>
                 <li class="flex items-center gap-3">
                   <i
                     data-lucide="check"
                     class="w-4 h-4 text-sky-400 flex-shrink-0"
                   ></i>
-                  Estrutura inicial de SEO e performance
+                  Configuração inicial de SEO para o Google
+                </li>
+                <li class="flex items-center gap-3">
+                  <i
+                    data-lucide="check"
+                    class="w-4 h-4 text-sky-400 flex-shrink-0"
+                  ></i>
+                  Publicação rápida e entrega do código
                 </li>
               </ul>
             </div>
-            <a
-              href="https://wa.me/5511933013125?text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20o%20Pacote%20Essencial%20da%20FM%20WebDev."
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-press block w-full py-3.5 bg-[#101B32] hover:bg-[#172646] border border-[#192640] text-white font-semibold rounded-xl text-center"
-            >
-              Solicitar Orçamento Essencial
-            </a>
+
+            <div>
+              <div class="font-display text-3xl font-extrabold text-white mb-6">
+                Sob Consulta
+              </div>
+              <a
+                href="https://wa.me/5511933013125?text=Olá,%20tenho%20interesse%20no%20Pacote%20Essencial."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full block text-center bg-[#101B32] hover:bg-[#172646] border border-[#192640] text-white font-semibold py-3.5 rounded-xl transition-colors"
+              >
+                Solicitar Orçamento Essencial
+              </a>
+            </div>
           </div>
 
-          <!-- Parceria Total -->
+          <!-- Plano Parceria Total -->
           <div
-            class="bg-[#0A1120] reveal-item rounded-2xl border-2 border-sky-500 p-8 flex flex-col justify-between relative shadow-xl"
+            class="bg-[#0A1120] rounded-2xl border-2 border-sky-500 p-8 flex flex-col justify-between relative shadow-xl"
           >
             <div
               class="absolute -top-3.5 right-6 bg-sky-500 text-slate-950 text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full"
             >
               Mais Escolhido
             </div>
+
             <div>
               <span
                 class="text-xs font-semibold uppercase tracking-wider text-sky-400 bg-sky-500/10 px-3 py-1 rounded-full"
-                >Acompanhamento Mensal</span
+                >Gestão Completa</span
               >
               <h3 class="font-display text-2xl font-bold text-white mt-4 mb-2">
                 Parceria Total
               </h3>
               <p class="text-slate-400 text-sm mb-6">
-                Site criado + manutenções, ajustes de conteúdo e suporte
-                contínuo sem dor de cabeça.
+                Ideal para quem quer sempre atualizar preços, fotos, promoções e
+                ter suporte técnico sem se preocupar com nada.
               </p>
 
+              <ul class="space-y-3.5 text-slate-300 text-sm mb-8">
+                <li class="flex items-center gap-3">
+                  <i
+                    data-lucide="check"
+                    class="w-4 h-4 text-sky-400 flex-shrink-0"
+                  ></i>
+                  <span
+                    ><strong>Criação do site inclusa</strong> (Fidelidade de 6
+                    meses)</span
+                  >
+                </li>
+                <li class="flex items-center gap-3">
+                  <i
+                    data-lucide="check"
+                    class="w-4 h-4 text-sky-400 flex-shrink-0"
+                  ></i>
+                  Alterações ilimitadas de textos, valores e fotos
+                </li>
+                <li class="flex items-center gap-3">
+                  <i
+                    data-lucide="check"
+                    class="w-4 h-4 text-sky-400 flex-shrink-0"
+                  ></i>
+                  Inclusão de novos serviços ou produtos
+                </li>
+                <li class="flex items-center gap-3">
+                  <i
+                    data-lucide="check"
+                    class="w-4 h-4 text-sky-400 flex-shrink-0"
+                  ></i>
+                  Hospedagem, SSL e suporte direto via WhatsApp
+                </li>
+                <li class="flex items-start gap-3 pt-1">
+                  <i
+                    data-lucide="shield-check"
+                    class="w-4 h-4 text-slate-400 mt-0.5 flex-shrink-0"
+                  ></i>
+                  <span class="text-xs text-slate-400"
+                    ><strong>Hospedagem gerenciada:</strong> Em caso de
+                    cancelamento antes dos 6 meses, a publicação original é
+                    suspensa até a regularização.</span
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <div>
               <div
                 class="mb-6 bg-[#05080F] p-4 rounded-xl border border-[#192640]"
               >
@@ -1043,99 +1936,203 @@
                   >
                   <span class="text-slate-400 text-sm">/ mês</span>
                 </div>
-                <p class="text-xs text-sky-400 font-semibold mt-1.5">
-                  + R$ 300 de setup inicial (fidelidade mínima de 6 meses)
-                </p>
+                <div
+                  class="mt-2.5 pt-2.5 border-t border-[#192640] flex flex-col gap-1 text-xs"
+                >
+                  <div class="flex items-center justify-between">
+                    <span class="text-slate-400"
+                      >Taxa única de criação (setup):</span
+                    >
+                    <span class="font-semibold text-sky-400">R$ 300</span>
+                  </div>
+                  <span class="text-slate-500 text-[11px]"
+                    >Pagamento facilitado: 50% no início e 50% na entrega.</span
+                  >
+                </div>
               </div>
 
-              <ul class="space-y-3 text-slate-300 text-sm mb-8">
-                <li class="flex items-center gap-3">
-                  <i
-                    data-lucide="check"
-                    class="w-4 h-4 text-sky-400 flex-shrink-0"
-                  ></i>
-                  Criação do site inclusa no setup
-                </li>
-                <li class="flex items-center gap-3">
-                  <i
-                    data-lucide="check"
-                    class="w-4 h-4 text-sky-400 flex-shrink-0"
-                  ></i>
-                  Atualizações de textos, fotos, serviços e preços
-                </li>
-                <li class="flex items-center gap-3">
-                  <i
-                    data-lucide="check"
-                    class="w-4 h-4 text-sky-400 flex-shrink-0"
-                  ></i>
-                  Suporte direto via WhatsApp
-                </li>
-              </ul>
-            </div>
-            <a
-              href="https://wa.me/5511933013125?text=Ol%C3%A1%2C%20tenho%20interesse%20na%20Parceria%20Total%20(R%24%20100%2Fm%C3%AAs%20%2B%20R%24%20300%20setup)."
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-press block w-full py-3.5 bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold rounded-xl text-center"
-            >
-              Começar Parceria Total
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <!-- FAQ -->
-      <section id="faq" class="py-24 bg-[#070C16] border-t border-[#192640]/70">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="mb-12">
-            <span
-              class="text-xs font-semibold uppercase tracking-wider text-sky-400"
-              >Perguntas Frequentes</span
-            >
-            <h2
-              class="font-display text-3xl sm:text-4xl font-bold text-white mt-2"
-            >
-              Dúvidas Comuns
-            </h2>
-          </div>
-
-          <div class="space-y-4">
-            <div class="card-studio rounded-2xl p-6">
-              <h3 class="font-display text-base font-bold text-white mb-2">
-                Em quanto tempo o site fica pronto?
-              </h3>
-              <p class="text-slate-400 text-sm leading-relaxed">
-                Para páginas padrão, o prazo médio é de até 7 dias úteis após o
-                envio das informações, fotos e dados de contato do negócio.
-              </p>
-            </div>
-            <div class="card-studio rounded-2xl p-6">
-              <h3 class="font-display text-base font-bold text-white mb-2">
-                Posso escolher um dos modelos demonstrativos como base?
-              </h3>
-              <p class="text-slate-400 text-sm leading-relaxed">
-                Sim. Os modelos servem para você visualizar a estrutura e
-                adaptar cores, textos, serviços, fotos e botões para o seu
-                comércio.
-              </p>
-            </div>
-            <div class="card-studio rounded-2xl p-6">
-              <h3 class="font-display text-base font-bold text-white mb-2">
-                Como funciona o contato após contratar?
-              </h3>
-              <p class="text-slate-400 text-sm leading-relaxed">
-                Todo o alinhamento, envio de materiais e suporte é feito de
-                forma simples e direta pelo WhatsApp com a FM WebDev.
-              </p>
+              <a
+                href="https://www.asaas.com/c/7na27b3ps5jq2pvj"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="block w-full py-3.5 bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold rounded-xl text-center transition-colors"
+              >
+                Assinar Parceria Total
+              </a>
             </div>
           </div>
         </div>
-      </section>
-    </main>
+      </div>
+    </section>
+
+    <!-- Mural de Avaliações -->
+    <section
+      id="avaliacoes"
+      class="py-24 border-t border-[#192640]/70 relative z-10"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-14">
+          <span
+            class="text-xs font-semibold uppercase tracking-wider text-sky-400"
+            >Feedback</span
+          >
+          <h2
+            class="font-display text-3xl sm:text-4xl font-bold text-white mt-2"
+          >
+            Avaliações de Clientes
+          </h2>
+          <p class="mt-2 text-slate-400 text-base">
+            Já desenvolveu seu projeto conosco? Deixe sua avaliação abaixo.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+          <div class="card-studio p-6 sm:p-8 rounded-2xl">
+            <h3 class="font-display text-lg font-bold text-white mb-6">
+              Enviar Depoimento
+            </h3>
+            <form class="space-y-4">
+              <div>
+                <label
+                  for="depoimento-nome"
+                  class="block text-xs font-medium text-slate-400 mb-1.5"
+                  >Seu Nome</label
+                >
+                <input
+                  id="depoimento-nome"
+                  type="text"
+                  placeholder="Ex: Carlos Mendes"
+                  class="w-full bg-[#05080F] border border-[#192640] rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-sky-400 transition-colors"
+                />
+              </div>
+              <div>
+                <label
+                  for="depoimento-empresa"
+                  class="block text-xs font-medium text-slate-400 mb-1.5"
+                  >Empresa ou Negócio</label
+                >
+                <input
+                  id="depoimento-empresa"
+                  type="text"
+                  placeholder="Ex: Auto Center Mendes"
+                  class="w-full bg-[#05080F] border border-[#192640] rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-sky-400 transition-colors"
+                />
+              </div>
+              <div>
+                <label
+                  for="depoimento-comentario"
+                  class="block text-xs font-medium text-slate-400 mb-1.5"
+                  >Comentário</label
+                >
+                <textarea
+                  id="depoimento-comentario"
+                  rows="3"
+                  placeholder="Conte como foi a experiência de criar seu site conosco..."
+                  class="w-full bg-[#05080F] border border-[#192640] rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-sky-400 transition-colors"
+                ></textarea>
+              </div>
+              <button
+                type="button"
+                onclick="
+                  alert(
+                    'Depoimento enviado com sucesso! Obrigado pelo feedback.',
+                  )
+                "
+                class="w-full bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold py-3 rounded-xl transition-colors text-sm"
+              >
+                Publicar Depoimento
+              </button>
+            </form>
+          </div>
+
+          <div
+            class="bg-[#0A1120]/50 p-8 sm:p-12 rounded-2xl border border-dashed border-[#192640] text-center flex flex-col items-center justify-center min-h-[360px]"
+          >
+            <div
+              class="w-12 h-12 rounded-xl bg-[#0A1120] border border-[#192640] flex items-center justify-center text-slate-400 mb-4"
+            >
+              <i data-lucide="message-square-plus" class="w-5 h-5"></i>
+            </div>
+            <p class="text-slate-400 text-sm max-w-xs leading-relaxed">
+              Os depoimentos aprovados aparecem aqui. Seja um dos primeiros
+              parceiros a avaliar.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Perguntas Frequentes (FAQ) -->
+    <section
+      id="faq"
+      class="py-24 border-t border-[#192640]/70 bg-[#070C16] relative z-10"
+    >
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-14">
+          <span
+            class="text-xs font-semibold uppercase tracking-wider text-sky-400"
+            >Tire suas dúvidas</span
+          >
+          <h2
+            class="font-display text-3xl sm:text-4xl font-bold text-white mt-2"
+          >
+            Perguntas Frequentes
+          </h2>
+        </div>
+
+        <div class="space-y-4">
+          <div class="card-studio rounded-2xl p-6">
+            <h3 class="font-display text-base font-bold text-white mb-2">
+              Como funciona o plano mensal (Parceria Total)?
+            </h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Você paga uma taxa única de R$ 300 pela criação e configuração
+              completa do site (50% no início e 50% na entrega). Depois que o
+              site vai ao ar, aplica-se a mensalidade de R$ 100, que já cobre
+              hospedagem, certificado SSL e atualizações sempre que precisar.
+            </p>
+          </div>
+
+          <div class="card-studio rounded-2xl p-6">
+            <h3 class="font-display text-base font-bold text-white mb-2">
+              Existe fidelidade no plano mensal?
+            </h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Sim, o plano Parceria Total possui fidelidade mínima de 6 meses
+              para cobrir o custo reduzido de desenvolvimento inicial. O
+              cancelamento antes desse prazo tem multa proporcional a 50% das
+              mensalidades restantes.
+            </p>
+          </div>
+
+          <div class="card-studio rounded-2xl p-6">
+            <h3 class="font-display text-base font-bold text-white mb-2">
+              Em quanto tempo meu site fica pronto?
+            </h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Assim que você nos envia as informações básicas do seu negócio
+              (fotos, logo, endereço e lista de serviços), entregamos o site
+              publicado em até 7 dias úteis.
+            </p>
+          </div>
+
+          <div class="card-studio rounded-2xl p-6">
+            <h3 class="font-display text-base font-bold text-white mb-2">
+              Posso pedir alterações depois que o site estiver no ar?
+            </h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Com certeza. No plano Parceria Total todas as alterações de
+              preços, telefones, fotos e novos serviços já estão inclusas na
+              mensalidade.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- Rodapé -->
     <footer
-      class="bg-[#05080F] border-t border-[#192640] py-12 px-4 sm:px-6 lg:px-8 text-slate-400 text-sm"
+      class="bg-[#05080F] border-t border-[#192640] py-12 px-4 sm:px-6 lg:px-8 text-slate-400 text-sm relative z-10"
     >
       <div
         class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4"
@@ -1147,16 +2144,11 @@
             class="w-6 h-6 rounded object-cover"
           />
           <span
-            ><strong class="text-white">FM WebDev</strong> &copy; 2026 —
-            Diadema, SP • Todos os direitos reservados.</span
+            ><strong class="text-white">FM WebDev</strong> &copy; 2026 — Todos
+            os direitos reservados.</span
           >
         </div>
-        <div class="flex flex-wrap items-center gap-6 text-xs">
-          <a
-            href="aplicativos.html"
-            class="hover:text-sky-400 transition-colors"
-            >Aplicativos</a
-          >
+        <div class="flex items-center gap-6 text-xs">
           <a href="termos.html" class="hover:text-sky-400 transition-colors"
             >Termos de Uso &amp; Privacidade</a
           >
@@ -1171,93 +2163,23 @@
       </div>
     </footer>
 
+    <!-- Inicialização Lucide Icons + Menu Mobile -->
     <script>
       lucide.createIcons();
 
-      // Menu Mobile
       const menuBtn = document.getElementById("menu-btn");
       const mobileMenu = document.getElementById("mobile-menu");
       const mobileLinks = document.querySelectorAll(".mobile-link");
 
       if (menuBtn && mobileMenu) {
         menuBtn.addEventListener("click", () => {
-          const isHidden = mobileMenu.classList.toggle("hidden");
-          menuBtn.setAttribute("aria-expanded", String(!isHidden));
+          mobileMenu.classList.toggle("hidden");
         });
 
         mobileLinks.forEach((link) => {
           link.addEventListener("click", () => {
             mobileMenu.classList.add("hidden");
-            menuBtn.setAttribute("aria-expanded", "false");
           });
-        });
-      }
-
-      // Filtro de Modelos Demonstrativos
-      const filterBtns = document.querySelectorAll(".filter-btn");
-      const modeloCards = document.querySelectorAll(".modelo-card");
-
-      filterBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const filter = btn.dataset.filter;
-
-          filterBtns.forEach((b) => {
-            b.classList.remove("bg-sky-500", "text-slate-950");
-            b.classList.add(
-              "bg-[#0A1120]",
-              "text-slate-300",
-              "border",
-              "border-[#192640]",
-            );
-          });
-
-          btn.classList.remove(
-            "bg-[#0A1120]",
-            "text-slate-300",
-            "border",
-            "border-[#192640]",
-          );
-          btn.classList.add("bg-sky-500", "text-slate-950");
-
-          modeloCards.forEach((card) => {
-            const match = filter === "all" || card.dataset.category === filter;
-            card.classList.toggle("hidden", !match);
-            if (match) {
-              card.classList.add("is-visible");
-            }
-          });
-        });
-      });
-
-      // Revelação suave na rolagem
-      const reducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)",
-      ).matches;
-      const revealItems = document.querySelectorAll(".reveal-item");
-
-      if (reducedMotion || !("IntersectionObserver" in window)) {
-        revealItems.forEach((el) => el.classList.add("is-visible"));
-      } else {
-        const observer = new IntersectionObserver(
-          (entries, obs) => {
-            entries.forEach((entry) => {
-              if (!entry.isIntersecting) return;
-              const el = entry.target;
-              const delay = Number(el.dataset.delay || 0);
-              setTimeout(() => {
-                el.classList.add("is-visible");
-              }, delay);
-              obs.unobserve(el);
-            });
-          },
-          { threshold: 0.1, rootMargin: "0px 0px -24px 0px" },
-        );
-
-        revealItems.forEach((el, index) => {
-          if (!el.dataset.delay) {
-            el.dataset.delay = String((index % 4) * 55);
-          }
-          observer.observe(el);
         });
       }
     </script>
